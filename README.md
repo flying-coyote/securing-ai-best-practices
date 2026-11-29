@@ -22,7 +22,7 @@ It is not any of the following:
 - a source of exploit steps or payloads, of which it carries none;
 - coverage of AI used by attackers, which `CONTRIBUTING.md` excludes;
 - a researched treatment of every family yet, because the families that route to stubs (assistant oversharing, RAG and vector stores, agent builders, AI an organization ships, and AI incident response) get short documents that name the standard to read meanwhile instead of passing silently as clean;
-- a treatment of four surfaces practitioners will meet that have neither a document nor a stub yet: AI agents that act inside the browser (the browser surface routes only to shadow-AI inventory and tenant-restriction rows today), AI running in CI pipelines, model provenance beyond file formats (`trust_remote_code` loading and model signing), and meeting notetakers. No signal or stub routes to these yet, so a review is silent on them, and that silence is a gap rather than a clean result.
+- a treatment of three surfaces practitioners will meet that have neither a document nor a stub yet: AI agents that act inside the browser (the browser surface routes only to shadow-AI inventory and tenant-restriction rows today), AI running in CI pipelines, and meeting notetakers. No signal or stub routes to these yet, so a review is silent on them, and that silence is a gap rather than a clean result. Model provenance, which this item used to list, is covered in part by [models-you-hold.md](analysis/models-you-hold.md) (the `trust_remote_code` rule and signature verification), which declares signing and attestation in practice as an unmeasured gap.
 
 The terms it uses in a specific sense, from "surface" to "Question Packet", are in [GLOSSARY.md](GLOSSARY.md).
 

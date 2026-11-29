@@ -6,8 +6,16 @@ Enumerate the repository's own declared evidence gaps.
     python3 scripts/list-declared-gaps.py --json
     python3 scripts/list-declared-gaps.py --untracked   # not mentioned in PLAN.md
 
-WHY THIS EXISTS
----------------
+IN THIS REPOSITORY
+------------------
+By default the script reads `analysis/` and `analysis/stubs/`, so the weekly
+review counts the gaps the stubs declare as well as those in the full analysis
+docs. It was adapted from claude-code-project-best-practices (MIT), and the
+dated paragraphs below describe that upstream repository, not this one. This
+repository has no PLAN.md, so `--untracked` keeps every gap here.
+
+WHY THIS EXISTS (upstream record)
+---------------------------------
 `analysis/CANONICAL-DOC-TEMPLATE.md:89` defines a convention for declaring what a
 document does not know:
 
@@ -94,13 +102,14 @@ def scan(root: Path, dirs) -> list[dict]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--root", default=".", help="repository root")
-    ap.add_argument("--dirs", nargs="*", default=["analysis"],
-                    help="directories to scan (default: analysis)")
+    ap.add_argument("--dirs", nargs="*", default=["analysis", "analysis/stubs"],
+                    help="directories to scan (default: analysis analysis/stubs)")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     ap.add_argument("--untracked", action="store_true",
                     help="only gaps whose topic words do not appear in PLAN.md. "
                          "A WEAK heuristic — word overlap, not semantics — so treat "
-                         "a hit as 'probably mentioned somewhere', never as 'tracked'.")
+                         "a hit as 'probably mentioned somewhere', never as 'tracked'. "
+                         "Needs a PLAN.md at the root, which this repository does not have.")
     args = ap.parse_args()
 
     root = Path(args.root).resolve()

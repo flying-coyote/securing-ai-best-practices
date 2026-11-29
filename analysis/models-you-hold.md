@@ -161,6 +161,10 @@ It does not mean SBOM tooling is useless for AI, since in R4 it handled MCP serv
 - 2026-11-24: the `trust_remote_code` policy, the signing practice and the Ray and MLflow bind and authentication check are my judgement (Tier D); the digest home now matches fine-tuned-model-is-a-data-store.md (`unmapped`, not `uid`).
 - 2026-11-10: the practice order, the scanner-as-filter reading and the KEV reading are my judgement (Tier D); `revalidate-by` is just under three months out because the document cites ATLAS IDs.
 - 2026-11-24: this document is frozen reference under the maintained-core split proposed in `revalidation-and-pins.md` ("Maintained and frozen documents"), so it no longer carries `revalidate-by` and its `measurement-claims` dates are reported rather than gated; any offset reasoning above applies again if it rejoins the maintained core.
+- 2026-11-27: three facts recorded without changing the pins, the summary or `last-verified`. Both advisories in (a) and (b) predate this document's 2026-11-10 verification and were not found then.
+  - (a) GitHub advisory GHSA-7972-pg2x-xr59 (CVE-2026-27893, published 2026-03-27, CVSS 3.1 8.8 from the GitHub advisory) reports that two vLLM model implementation files hardcode `trust_remote_code=True` when loading sub-components, "bypassing the user's explicit `--trust-remote-code=False` security opt-out"; it lists vLLM 0.10.1 to before 0.18.0 as affected and 0.18.0 as the first patched version (Tier B, https://github.com/advisories/GHSA-7972-pg2x-xr59, read 2026-11-27). So the `trust_remote_code` policy above depends on the serving engine honouring the opt-out, as well as on the caller setting it (my reading, Tier D).
+  - (b) CERT/CC VU#915947 (CVE-2026-5760, first published 2026-04-20, last revised 2026-04-27) covers a second serving engine, SGLang: "An attacker can create a malicious model for SGLang to achieve RCE." The note traces it to a GGUF `tokenizer.chat_template` rendered at the `/v1/rerank` endpoint and says "The vulnerability arises from the use of jinja2.Environment() without sandboxing in the getjinjaenv() function." It also says "No response or patch was obtained during the coordination process." I did not check SGLang's current patch status (Tier B, https://kb.cert.org/vuls/id/915947, read 2026-11-27). This is the same chat-template class as CVE-2024-34359 above (my reading, Tier D).
+  - (c) KEV re-check on catalogVersion 2026.11.27 (1,808 entries, released 2026-11-27T18:03Z, read 2026-11-27): there is still no entry for Ollama, vLLM, NVIDIA Triton, TorchServe, llama.cpp, LM Studio, LMDeploy, PyTorch, Hugging Face Transformers, SGLang or any NVIDIA product, and the Ray and MLflow entries above are unchanged. AI-adjacent entries the 2026-11-10 reading did not name are GPUStack CVE-2026-102895 (improper authentication, dateAdded 2026-11-09), LiteLLM CVE-2026-40217 (added 2026-11-18) and MONAI Label CVE-2026-133968 (path traversal, added 2026-11-23) (Tier A, CISA KEV JSON feed). The KEV reopen trigger in the note above has not fired.
 
 ## Sources
 
@@ -186,6 +190,8 @@ Tier B, project and vendor documentation of what a feature does (read 2026-11-10
 - huggingface_hub, Manage the cache, https://huggingface.co/docs/huggingface_hub/guides/manage-cache (re-read 2026-11-24)
 - Hugging Face Transformers, Loading models (custom models and `trust_remote_code`), https://huggingface.co/docs/transformers/models, read 2026-11-24
 - sigstore/model-transparency README, https://github.com/sigstore/model-transparency, read 2026-11-24
+- GitHub advisory GHSA-7972-pg2x-xr59 (vLLM, CVE-2026-27893), https://github.com/advisories/GHSA-7972-pg2x-xr59, read 2026-11-27 (Notes only)
+- CERT/CC Vulnerability Note VU#915947 (SGLang, CVE-2026-5760), https://kb.cert.org/vuls/id/915947, read 2026-11-27 (Notes only)
 
 Tier B, first-party lab work and practitioner research
 

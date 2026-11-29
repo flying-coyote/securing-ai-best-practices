@@ -119,7 +119,7 @@ It does not mean a capture is lawful because it matches the conditions above, wh
 - **Gap: UK after the 2025 Act**. DUAA commencement was not re-checked, and the ICO's 2023 monitoring guidance is cited through summaries because its pages returned 403. **Needs**: the ICO guidance read at the primary and the commencement regulations checked on legislation.gov.uk.
 - **Gap: special-category residue**. No Art. 9(2) ground clearly covers health or union details that appear incidentally in a security content log. **Needs**: a supervisory-authority decision or EDPB statement on incidental special-category data in security logs, or the enacted text of the Omnibus exception.
 - **Gap: redaction recall on coding-agent text**. The one large recall figure (69.0%) is on shared chatbot conversations, not coding-agent text. **Needs**: a bench measuring PII and secret redaction recall on coding-agent prompt and tool-call text against human annotation.
-- **Gap: the classifier as a high-risk system**. Whether an insider-risk classifier over prompts is an Annex III 4(b) system is my reading only. **Needs**: Commission guidelines on Annex III or a national authority's reading.
+- **Gap: the classifier as a high-risk system**. Whether an insider-risk classifier over prompts is an Annex III 4(b) system is my reading only. The Commission published draft guidelines on classifying high-risk AI systems under Article 6 on 19 May 2026 for a targeted stakeholder consultation, with a section on the Annex III route (page last updated 23 July 2026; Tier B, draft), so the need for Commission guidance is partly met by a draft, but I have not read the Annex III section and cannot say whether it addresses security tooling. **Needs**: the draft's Annex III section read, then the final guidelines or a national authority's reading.
 - **Gap: device-side exporters**. How ePrivacy Art. 5(3) applies to a laptop-side exporter capturing prompt text from IDE agents or browser AI is untested. **Needs**: a regulator statement on Art. 5(3) and endpoint telemetry.
 
 ## Notes
@@ -130,6 +130,7 @@ It does not mean a capture is lawful because it matches the conditions above, wh
 - Revalidate-by is five months out because final EDPB guidelines or the Omnibus could move a row.
 - 2026-11-24: EDPB Guidelines 1/2024 paragraphs 126 to 127 were checked on 2026-11-10 only by a second model and have not been read at the primary.
 - 2026-11-24: `revalidate-by` moved to 2027-06-03 so that no more than three maintained documents fall due in any 30 days (`revalidation-and-pins.md`, "Maintained and frozen documents"); the reasons above still decide where this document sits in that order.
+- 2026-11-27: the classifier gap now names the Commission's draft guidelines on high-risk classification, read at the library page only; the downloadable Annex III section was not read, and `last-verified` does not move for this note.
 
 ## Sources
 
@@ -149,6 +150,7 @@ Tier B (regulator guidance, EDPB documents and one preprint, read 2026-11-09):
 - Garante provvedimento 364, 6 June 2024, docweb 10026277.
 - ArbVG §96 via ris.bka.gv.at and secondary summaries.
 - Muhamed and Smith, "MOLE", arXiv 2609.06966.
+- European Commission, "Draft Commission guidelines on the classification of high-risk AI systems", digital-strategy.ec.europa.eu library page, published 19 May 2026, last updated 23 July 2026, draft for targeted stakeholder consultation (library page read 2026-11-27; the downloadable sections, including the Annex III one, not read).
 
 Tier B/C (law-firm and press summaries where a primary would not load or was not re-read):
 - ICO, "Monitoring workers", 3 October 2023, via law-firm summaries.
