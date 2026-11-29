@@ -23,7 +23,7 @@ pins:
   - "atlas-d3fend-crosswalk 65cdab0"
 summary-section: "Summary for the review"
 last-verified: 2026-11-10
-revalidate-by: 2027-01-12
+maintenance: frozen
 status: EMERGING
 measurement-claims:
   - claim: "Of the 290 steps in ATLAS v2026.10's 27 Incident case studies, 235 (81.0%) reach some OCSF 1.9.0 field through the ATLAS-to-D3FEND crosswalk and 161 (55.5%) reach a specific one; the specific-versus-generic grades are one author's single pass and Tier D, and with the broad File and UserAccount artifacts set aside (not pre-registered) the specific share is 123 (42.4%); a blind second grader's partial run put the any-field share at 204 (70.3%), so the any-field figure is quoted as 70 to 81 percent"
@@ -61,6 +61,8 @@ measurement-claims:
 Evidence tier: Mixed, with the frameworks, statute and catalogues at A for what they contain, my counts over the public ATLAS and ATT&CK release files at B (first-party counts anyone can repeat from the release), my chain and burn-down computations at D until their outputs are published with a commit hash as Decision 10 asks, two verified lab runs on one host at B for their mechanics and D for the artifact grades, a partial blind re-grade of the first at B for what it measured, and the layer labels and the order of the practices at D.
 
 ## Summary for the review
+
+Frozen reference: not revalidated since 2026-11-10. This document is outside the maintained core (`analysis/revalidation-and-pins.md`, "Maintained and frozen documents"), so the weekly review does not re-check it; read its defaults, figures and pins as of that date and check any you act on against the current source.
 
 A framework reaches the layer it was built for and stops there, so the useful question about any framework an organization claims is which layer that is: a technique taxonomy, a control catalogue, a management system or a statute. The claim I see break most often is the step from "mapped" to "caught", because MITRE ATLAS carries no detection layer, the ATLAS to D3FEND to SP 800-53 chain computes but runs through a thin 800-53 hop, and in planted lab runs a mapped field became a clean detection on 2 of 8 techniques.
 
@@ -190,6 +192,8 @@ The counts have limits. The incident weights are ATLAS-only, 27 incidents, and s
 - 2026-11-24: the incident step splits were re-derived from the v2026.10 release YAML (144 and 146 on the inherited definition, 122 and 168 on the own-reference one); the chain and burn-down counts moved to Tier D until published; the licence action is reworded as this repo's rule; the OWASP numbering claim is held at D because the 2026 entry list was not read.
 - 2026-11-17: the AI 100-2 E2025 paragraph and the AI 600-1 and AI 100-2 pins were added from a reading at the publisher; they change no row, grade or count in this document.
 - 2026-11-10: the "where it stops" column, the layer labels and the order of the practices are my judgement (Tier D).
+- 2026-11-24: this document is frozen reference under the maintained-core split proposed in `revalidation-and-pins.md` ("Maintained and frozen documents"), so it no longer carries `revalidate-by` and its `measurement-claims` dates are reported rather than gated; any offset reasoning above applies again if it rejoins the maintained core.
+- 2026-11-27: ATLAS v2026.11 was published on 2026-11-27, after this document froze, and two of its sentences read differently on it, so they are recorded here while the pins, counts and `last-verified` date stay at v2026.10. The release carries 235 techniques, of which 48 carry an ATT&CK reference, 24 are sub-techniques of one that does and 163 (69.4%) have neither, against 150 of 221 (67.9%) at the pin, and its STIX bundle still holds no data-source, data-component, detection-strategy or analytic object; its 85 case studies are typed 29 Incident, 50 Exercise and 6 Research, against 27 and 50 at the pin (Tier A, `ATLAS-2026.11.yaml` and `stix-atlas.json` at https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11, re-derived 2026-11-27 with the counting that reproduces the v2026.10 figures). The incident-step shares, chain, burn-down and interdiction figures were not re-run. AML.T0079, cited above, had its description text changed at v2026.11 and was not re-read. BSI states there are no technical differences between BS ISO/IEC 42001:2023 and BS EN ISO/IEC 42001:2026 (Tier B, https://knowledge.bsigroup.com/products/information-technology-artificial-intelligence-management-system-1, read 2026-11-27), and this document's adoption note keeps its label until the maintainer rules. BSI announced ISO/IEC 27090:2026, Cybersecurity. Artificial intelligence (AI). Addressing security threats and compromises to AI systems, on 2026-10-27 (Tier B, a national standards body's press release, https://www.bsigroup.com/en-GB/insights-and-media/media-centre/press-releases/2026/october/new-international-guidance-to-help-organizations-protect-ai-from-security-threats/, read 2026-11-27; the ISO text is unread), and it is not added to the table or the pins.
 
 ## Sources
 

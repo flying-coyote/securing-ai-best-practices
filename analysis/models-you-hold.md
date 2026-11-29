@@ -13,7 +13,7 @@ pins:
   - "Ollama, llama.cpp server (master), vLLM (latest) and LM Studio documentation as read 2026-11-10"
 summary-section: "Summary for the review"
 last-verified: 2026-11-10
-revalidate-by: 2027-02-03
+maintenance: frozen
 status: EMERGING
 measurement-claims:
   - claim: "Pointed at six artifacts (a named GGUF file, the same weights in Ollama's store, a safetensors directory, an npm and a pip MCP server, a VS Code extension), Syft, Trivy, ai-bom and cyclonedx-bom found 4 of 6 in some form and 1 of 6 typed as an AI artifact under the pre-registered name match (3 of 6 found without the non-pre-registered Trivy rootfs mode); a lenient path rule added at scoring raises that to 5 of 6 and 2 of 6; no tool saw the Ollama store and no model component carried a usable PURL or CPE; one host, one fixture set, 3 identical runs"
@@ -47,6 +47,8 @@ measurement-claims:
 Evidence tier: Mixed, with NVD CVE records, the CISA KEV catalogue, MITRE ATLAS v2026.10 and peer-reviewed backdoor research at A, two verified lab runs on one host and runtime project documentation of their own defaults at B, vendor research and exposure counts I could not re-read at C with the bias flagged, and the order of the practices at D.
 
 ## Summary for the review
+
+Frozen reference: not revalidated since 2026-11-10. This document is outside the maintained core (`analysis/revalidation-and-pins.md`, "Maintained and frozen documents"), so the weekly review does not re-check it; read its defaults, figures and pins as of that date and check any you act on against the current source.
 
 An organization that holds model weights takes on the controls a hosted provider would otherwise run, and the first finding is that the tooling a security team already owns does not see the weights as AI: in lab run R4 one of six artifacts was typed as an AI artifact under the pre-registered match, no model got an identifier a vulnerability matcher can use, and the Ollama store was seen by no tool. So the work starts with an inventory keyed on a hash of the weights, then the format and loader rules, then the runtime's documented defaults, which leave authentication off in each of the three runtimes whose documentation states it.
 
@@ -158,6 +160,11 @@ It does not mean SBOM tooling is useless for AI, since in R4 it handled MCP serv
 - 2026-11-10: lab numbers were re-derived from the RESULTS files at 91e44df, CVEs from the NVD API, runtime rows from each project's page, ATLAS IDs from the v2026.10 release file and CoSAI statements from the YAML at 622605a1.
 - 2026-11-24: the `trust_remote_code` policy, the signing practice and the Ray and MLflow bind and authentication check are my judgement (Tier D); the digest home now matches fine-tuned-model-is-a-data-store.md (`unmapped`, not `uid`).
 - 2026-11-10: the practice order, the scanner-as-filter reading and the KEV reading are my judgement (Tier D); `revalidate-by` is just under three months out because the document cites ATLAS IDs.
+- 2026-11-24: this document is frozen reference under the maintained-core split proposed in `revalidation-and-pins.md` ("Maintained and frozen documents"), so it no longer carries `revalidate-by` and its `measurement-claims` dates are reported rather than gated; any offset reasoning above applies again if it rejoins the maintained core.
+- 2026-11-27: three facts recorded without changing the pins, the summary or `last-verified`. Both advisories in (a) and (b) predate this document's 2026-11-10 verification and were not found then.
+  - (a) GitHub advisory GHSA-7972-pg2x-xr59 (CVE-2026-27893, published 2026-03-27, CVSS 3.1 8.8 from the GitHub advisory) reports that two vLLM model implementation files hardcode `trust_remote_code=True` when loading sub-components, "bypassing the user's explicit `--trust-remote-code=False` security opt-out"; it lists vLLM 0.10.1 to before 0.18.0 as affected and 0.18.0 as the first patched version (Tier B, https://github.com/advisories/GHSA-7972-pg2x-xr59, read 2026-11-27). So the `trust_remote_code` policy above depends on the serving engine honouring the opt-out, as well as on the caller setting it (my reading, Tier D).
+  - (b) CERT/CC VU#915947 (CVE-2026-5760, first published 2026-04-20, last revised 2026-04-27) covers a second serving engine, SGLang: "An attacker can create a malicious model for SGLang to achieve RCE." The note traces it to a GGUF `tokenizer.chat_template` rendered at the `/v1/rerank` endpoint and says "The vulnerability arises from the use of jinja2.Environment() without sandboxing in the getjinjaenv() function." It also says "No response or patch was obtained during the coordination process." I did not check SGLang's current patch status (Tier B, https://kb.cert.org/vuls/id/915947, read 2026-11-27). This is the same chat-template class as CVE-2024-34359 above (my reading, Tier D).
+  - (c) KEV re-check on catalogVersion 2026.11.27 (1,808 entries, released 2026-11-27T18:03Z, read 2026-11-27): there is still no entry for Ollama, vLLM, NVIDIA Triton, TorchServe, llama.cpp, LM Studio, LMDeploy, PyTorch, Hugging Face Transformers, SGLang or any NVIDIA product, and the Ray and MLflow entries above are unchanged. AI-adjacent entries the 2026-11-10 reading did not name are GPUStack CVE-2026-102895 (improper authentication, dateAdded 2026-11-09), LiteLLM CVE-2026-40217 (added 2026-11-18) and MONAI Label CVE-2026-133968 (path traversal, added 2026-11-23) (Tier A, CISA KEV JSON feed). The KEV reopen trigger in the note above has not fired.
 
 ## Sources
 
@@ -183,6 +190,8 @@ Tier B, project and vendor documentation of what a feature does (read 2026-11-10
 - huggingface_hub, Manage the cache, https://huggingface.co/docs/huggingface_hub/guides/manage-cache (re-read 2026-11-24)
 - Hugging Face Transformers, Loading models (custom models and `trust_remote_code`), https://huggingface.co/docs/transformers/models, read 2026-11-24
 - sigstore/model-transparency README, https://github.com/sigstore/model-transparency, read 2026-11-24
+- GitHub advisory GHSA-7972-pg2x-xr59 (vLLM, CVE-2026-27893), https://github.com/advisories/GHSA-7972-pg2x-xr59, read 2026-11-27 (Notes only)
+- CERT/CC Vulnerability Note VU#915947 (SGLang, CVE-2026-5760), https://kb.cert.org/vuls/id/915947, read 2026-11-27 (Notes only)
 
 Tier B, first-party lab work and practitioner research
 
