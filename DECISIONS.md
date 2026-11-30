@@ -64,7 +64,7 @@ Amended 2026-11-24 by maintainer ruling (PR #3): the Tier A sentence now names o
 
 The first two questions are size band and rent-or-own profile. A small organization that rents its AI gets a branch defined as data in routing.yaml (`interview-branches.small-org`: eight surface questions, then only the `asks` rows those answers make eligible, then one 'anything else?'), measured at about twenty questions on the small-org fixtures; every other profile gets every eligible row. route.py prints the count as `questions-asked`, and CI holds the targets to it.
 
-Measured on 2026-11-24, `scripts/route.py` counts 22 and 21 questions (`questions-asked`) on the two small-org fixtures and 75 and 64 on the two full-branch fixtures, and nobody has timed a run with a person answering.
+Measured on 2026-11-24, `scripts/route.py` counts 22 and 21 questions (`questions-asked`) on the two small-org fixtures and 75 and 64 on the two full-branch fixtures, and nobody has timed a run with a person answering. Re-measured on 2026-11-29, after the browser-agent and meeting-notetaker rows joined the branch's `asks`, the counts are 23 and 23 on the small-org fixtures and 77 and 65 on the full-branch fixtures.
 
 Amended 2026-11-24 by maintainer ruling (PR #3): the branch is now data that route.py reads, and the "about twelve questions" claim gave way to the measured count.
 
@@ -203,9 +203,32 @@ What would prove it wrong: correction releases arriving often enough that practi
 
 How the evidence would arrive: practitioners' trust is visible only through issues, so the observable proxy is the count of correction releases between monthly releases in `RELEASES.md`. The second clause is checkable without anyone's help, by running the fixture check at each correction tag against the tag it corrects.
 
+## Decision 18: Agent-drafted commitments and comparisons are confirmed before release
+
+- date: 2026-11-29
+- status: Proposed, pending the maintainer (not in effect until confirmed)
+- executed:
+
+Any sentence that commits the maintainer to something (a response time, a support window, a reporting channel) and any sentence that says two sources agree, converge or point the same way is confirmed before the release that first carries it, by the maintainer for a commitment and by reading both sources at the cited passage for an agreement, and the confirmation is recorded in `analysis/VERIFICATION-LOG.md`. The same applies to a correction of such a sentence, because a pass that fixes one defect can introduce another. The reason is that sentences of this kind are where a drafting agent's errors are hardest to see: on 2026-11-29 the first instruction in `SECURITY.md` still named GitHub's private vulnerability reporting while the repository setting read as disabled through the GitHub API, a commitment no check had compared with the setting, and the weekly review gained a step that compares the two.
+
+What would prove it wrong: a release in which each such sentence was confirmed and a reviewer still finds one that the sources do not support, which would show the check is not catching the class.
+
+How the evidence would arrive: through issues and outside reviews, the only channels the repo has.
+
 ## Staged defaults
 
 Decisions 12 and 15 are applied as defaults and stay open until I confirm or change them. Both were staged on 2026-11-09, the date each entry carries, and neither had been confirmed as of 2026-11-24. Each is in effect as written; if one changes, the change is a new numbered entry that supersedes it.
+
+Rulings due as of 2026-11-29, each open since the date given and each running on the default shown until it is made. This repo sets no deadline for a ruling, so none is given.
+
+- Decision 14, whether the stub set may grow (open since 2026-11-29). Two stubs were added on 2026-11-29, `analysis/stubs/browser-agents.md` and `analysis/stubs/meeting-notetakers.md`, on this default: a family the README declared silent may get a stub when it has at least one control read at the publisher and one declared gap, and a stub may carry tiered actions, as the first five already do with three to seven each. Merging the pull request that carries them applies the default; a different ruling is a new numbered entry.
+- The tag exception under Maintainer exceptions (open since 2026-11-11): the reason v2026.12 was cut in November, and whether the next routing-changing release is v2027.01. Default: v2027.01, which is when the 2026-11-29 routing change can ship.
+- Tier for drafts and beta lists (open since 2026-11-24, in `SOURCES.md` under "Tier disagreements"), now including the OWASP MCP Top 10 beta. Default: B until final.
+- Tier for vendor prescriptive guidance (open since 2026-11-24, same place). Default: B for what it prescribes, C for any figure.
+- Tier for vendor security advisories and coordination-centre notes (open since 2026-11-29). Default: B, with KEV and NVD records at A.
+- The Summary budget (open since 2026-11-29). Each of the eight researched documents whose Summary the 2026-11-29 edits changed has a Summary over the template's budget of about 350 words. Default: keep the budget as a target, hold each new action to one sentence, and trim at each document's next revalidation.
+- Whether a correction release may carry fact corrections that sit in the same tree as a routing change (open since 2026-11-29). Default: no, since Decision 17 says a correction release moves no golden, so the 2026-11-29 count corrections reach a pinned block with the next monthly release.
+- Decision 18 above (proposed 2026-11-29). Default: not in effect until confirmed.
 
 ## Maintainer exceptions
 

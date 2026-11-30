@@ -217,6 +217,8 @@ Each row here is graded B for how its citing documents use it, which for the AI 
 | OWASP Agent Observability Standard, "Trace with OCSF" | OWASP | commit `9a9bc37`, as pinned by lab run R2 | https://aos.owasp.org/spec/trace/extend_ocsf | landing-ai-events-in-ocsf | 2026-11-10 | an OCSF mapping that puts most agent facts in `unmapped` |
 | Secure Controls Framework terms and conditions | Secure Controls Framework | read 2026-11-09 | https://securecontrolsframework.com/terms-and-conditions | frameworks-and-what-they-reach | 2026-11-09 | licence facts only |
 | BSI press release announcing ISO/IEC 27090:2026 | BSI | dated London, 27 October 2026 | https://www.bsigroup.com/en-GB/insights-and-media/media-centre/press-releases/2026/october/new-international-guidance-to-help-organizations-protect-ai-from-security-threats/ | frameworks-and-what-they-reach (2026-11-27 Note only) | 2026-11-27 | a national standards body's announcement, cited for the standard's title and date; the ISO/IEC 27090 text was not read, and the standard is not added to any table or pin |
+| OWASP MCP Top 10 | OWASP | project page at phase 3, beta release and pilot testing, entries MCP01:2025 to MCP10:2025, no version or date on the page; read 2026-11-29 | https://owasp.org/www-project-mcp-top-10/ | mcp-servers-and-manifest-drift, ABSORPTION-MAP | 2026-11-29 | a beta list, held at B until final under the open ruling on drafts (Tier disagreements); the pairing of its entries with this repo's signals is Tier D |
+| OWASP Secure Coding with AI Cheat Sheet | OWASP | no date or version on the page; OWASP/CheatSheetSeries commit `d07bd82` (2026-11-28), the last commit to touch the cheat sheet as of the read date, 2026-11-29 | https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html | ABSORPTION-MAP (candidate only) | 2026-11-29 | fourteen numbered sections; Sections 4, 6 and 11 read in full, the rest by heading |
 
 ## Statute, regulation and court text (Tier A)
 
@@ -297,6 +299,7 @@ This is not legal advice; these dossiers record what was read, not what it means
 | `t8c-trifecta-detection` | thirteen detection rules over planted agent exfiltration chains and benign lookalikes in a synthetic OCSF 1.9.0 store (T8c) | evaluating-ai-in-the-soc | `91e44df` |
 | `ai-analyst-preregs` | pre-registrations R3 and R11 for AI-analyst evaluation, frozen 2026-11-09 and not run | evaluating-ai-in-the-soc | `91e44df` |
 | `BENCHMARKING-METHODOLOGY.md` section 10 | the lab's method for LLM arms (lines 157 to 203) | evaluating-ai-in-the-soc | `91e44df` |
+| `BENCHMARKING-METHODOLOGY.md` section 11 | the rule that a result must be able to fail, adopted 2026-11-17, with its five questions and `claim_kind` values | evaluating-ai-in-the-soc | `028280f` (an ancestor of lab master, read 2026-11-29) |
 | `ocsf-attack-coverage`, `ocsf-airgap-agent` | earlier OCSF coverage and air-gapped agent runs | evaluating-ai-in-the-soc | `91e44df` |
 | `ocsf-deterministic-mapper`, `ocsf-mapping-oracle` | June 2026 mapping runs against OCSF 1.8.0 | landing-ai-events-in-ocsf | `91e44df` |
 | `ocsf-parquet-determinism`, `parquet-checksum-integrity`, `parquet-determinism-encryption`, `spec-vs-emitted-integrity` | June 2026 Parquet reproducibility, checksum, encryption and spec-versus-emitted runs (the last Tier B/C, replayed from published vendor specs) | tamper-evident-record | `91e44df` |
@@ -491,6 +494,11 @@ Every row here is Tier B for what the product does, read on the date given, and 
 | Cognition | Windsurf guide for enterprise admins | 2026-11-09 | mcp-servers-and-manifest-drift |
 | LiteLLM | MCP; proxy virtual keys and logging | 2026-11-09 | mcp-servers-and-manifest-drift, ai-apis-and-the-gateway |
 | Cloudflare | detecting MCP traffic in Gateway logs; AI Gateway logging; "MCP security updates" blog (2026-08-14, read 2026-11-10) | 2026-11-09 and 2026-11-10 | ai-apis-and-the-gateway |
+| Anthropic, 2026-11-29 reads | Claude in Chrome admin controls (support.claude.com article 13065128); "Message your other Claude Code sessions" (code.claude.com/docs/en/cross-session-messaging); "MCP servers can now ship skills, run tasks, and more with Claude" (claude.com, dated 2026-11-24); Claude Code changelog sections 2.1.325, 2.1.326, 2.1.331 and 2.1.332 | 2026-11-29 | stubs/browser-agents, agent-identity-and-delegation, mcp-servers-and-manifest-drift, coding-agent-hooks-and-policy |
+| Microsoft, 2026-11-29 read | Teams, "Manage external bots and their access to meetings hosted in your organization" (updated 2026-11-24) | 2026-11-29 | stubs/meeting-notetakers |
+| Google, 2026-11-29 read | Chrome Enterprise and Education Help, "Gemini in Chrome" (answer 16291696, no date on the page) | 2026-11-29 | stubs/browser-agents |
+| Perplexity | "Managing Comet Assistant permissions" (last modified 2026-09-07); "Comet Telemetry" (last modified 2026-09-14) | 2026-11-29 | stubs/browser-agents |
+| BerriAI LiteLLM, security advisory | GHSA-wxxx-gvqv-xp7p, CVE-2026-40217, read through the GitHub repository and global advisory APIs; its patched-version field and description name different releases (1.83.10 and 1.83.11) | 2026-11-29 | ai-apis-and-the-gateway |
 
 ## Vendor claims, vendor studies and secondary coverage (Tier C, bias flagged)
 
@@ -546,6 +554,7 @@ Where documents grade the same source differently, the dossier carries the tier 
 - `prompt-capture-and-the-law.md` grades EDPB, WP29, CNIL and Garante guidance B, where CONTRIBUTING's table would allow A for regulator text; the stricter grade fits non-binding and consultation documents, and the dossier follows the document.
 - The OpenAI Compliance API help article is B in `saas-embedded-ai-and-vendor-terms.md` and C in `telemetry-by-surface.md`, both for the same excerpt-only reading (see Unverified).
 - BSI's catalogue entry for BS EN ISO/IEC 42001:2026 is C in `revalidation-and-pins.md`, which keeps its adoption note at C while iso.org is unread, and B in the 2026-11-27 Note in `frameworks-and-what-they-reach.md`.
+- Vendor security advisories (GHSA records published by a project) are carried at B in the 2026-11-29 edits to `ai-apis-and-the-gateway.md` and `mcp-servers-and-manifest-drift.md`, as vendor documentation of what a flaw and its fix are, while a KEV or NVD record is A; whether advisories and coordination-centre notes stay at B is open for a maintainer ruling and changes no grade until it is made.
 
 Open for a maintainer ruling as of 2026-11-24, and changing no grade until it is made: whether a consortium paper approved by its governing board but still printing "Status: Draft" (CoSAI's MCP Security paper above) and a preliminary or public draft (NIST IR 8596, NIST SP 2400-102) are graded A or B, where the suggested default is B until the final version is published; and whether vendor prescriptive guidance (a model vendor's page saying what customers should do, as opposed to what its feature does) is B or C. A ruling either way amends Decision 4 in `DECISIONS.md` and clears the rows above that turn on it.
 
@@ -582,3 +591,6 @@ Claims or sources that could not be confirmed against a primary on the last pass
 | Bhatt, Narajala and Habler, "ETDI" (CARS 2025) | mcp-servers-and-manifest-drift | 2026-11-24 | its row records the abstract only |
 | Greshake et al. (ACM AISec 2023), Dietrich et al. (CCS 2018) and Boucher et al., "Bad Characters" | stubs/rag-stores, telemetry-is-an-injection-surface, configure-before-you-buy | 2026-11-24 | neither the row nor the citing document records how much was read, so these are listed until a read is recorded |
 | Plan-tier, retention and default-state rows in rent-or-own-sized-to-the-org | rent-or-own-sized-to-the-org | 2026-11-24 | the document cites vendor admin documentation read 2026-11-09 but gives no row-level URL until ai-config-pointers is public, so the rows cannot be re-checked from this repo |
+| ISO/IEC 27090:2026 text | none beyond the 2026-11-27 Note in frameworks-and-what-they-reach, which cites BSI's press release for the title and date | 2026-11-29 | the standard's text was not read; BSI's release is dated 27 October 2026 and BSI's catalogue page gives "Published: 31 Oct 2026" for the standard, both read 2026-11-29 |
+| European Commission Code of Practice on AI-generated content (text) and the draft Article 50 guidelines | revalidation-and-pins cites the policy page only | 2026-11-29 | the Code's text and the draft guidelines were not read |
+| Each browser-agent vendor's audit-log documentation | stubs/browser-agents names the gap | 2026-11-29 | not read; the admin pages in the stub's table were read, and an audit page elsewhere could change its last column |

@@ -110,6 +110,8 @@ WR=$(mktemp -d)
 
    `pins_behind` is reported and never gated, since a document one release behind is a revalidation task rather than a broken build. `pins_doc=FAIL` forces `DRIFT`, because `analysis/revalidation-and-pins.md` is the document every review prints. The scheduled `check-source-accessibility` job writes the same probe into the standing issue each Monday, so the optional run here is for a week when that issue looks stale. The CISA KEV pin is bumped by hand in this step, by reading the current `catalogVersion` from the feed and updating the pin and its row in the pins document, because the catalogue changes several times a week and is deliberately kept out of the newest-known versions file.
 
+   Read the published security-advisory lists of the coding agents and MCP SDKs the documents name, and the KEV feed's entries added since the last run, and record any new entry that touches a product a document names in the standing issue with its identifier, publication date and the document it bears on. This step reads and records; it changes no document and files no new issue (Decision 9).
+
 6. SOURCES freshness.
 
    ```bash
@@ -243,6 +245,8 @@ WR=$(mktemp -d)
     A stale branch is a remote branch older than seven days carrying patches that `main` does not. Squash merges change patch identity, so a branch whose work was squash-merged still shows patches here, which is why the loop also counts merged PRs from it; a branch with a merged PR is reap-able once you have looked, and one without is unmerged work someone should decide about. With delete-branch-on-merge on, either kind should be rare, and any non-zero `stale_branches` forces `DRIFT`.
 
     `scan_days` over 92 forces `DRIFT`. When no scan file exists yet, `scan_days` prints `none`, and that forces `DRIFT` only once `repo_days` passes 92, so a new repository is not flagged for a sweep it could not yet have run.
+
+    Read the repository's private-vulnerability-reporting setting through the GitHub API and compare it with the first paragraph of "How to report" in `SECURITY.md`; if the paragraph names a channel the setting says is off, record it as a blocker in step 13.
 
 13. Identify blockers and set next week's priorities. List anything steps 2 to 12 flagged that this pass did not fix, any document waiting on a source or a lab result, and any declared gap from step 10 that became closable. This repo keeps no plan file, so the priorities go into the session's hand-off summary and, for every `DRIFT` item, into the log entry step 14 writes.
 

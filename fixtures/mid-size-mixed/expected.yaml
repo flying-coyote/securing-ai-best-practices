@@ -20,7 +20,7 @@ not-run:
 - S13
 surfaces-not-checked:
 - S3
-questions-asked: 75
+questions-asked: 77
 derived:
 - profile-own-heavy
 - own-heavy-small-org
@@ -372,6 +372,12 @@ docs:
 question-packets:
   IT administrator:
   - key: surface-S3
+    why: not checked
+  collaboration-suite administrator:
+  - key: meeting-notetaker-policy-unset
+    why: not checked
+  engineering platform team:
+  - key: mcp-audience-unchecked
     why: not checked
   identity team:
   - key: agent-identity-owner-absent

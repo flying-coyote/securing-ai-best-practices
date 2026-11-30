@@ -70,7 +70,7 @@ signals:                               # routing keys
 
 Rendered from `routing.yaml`. Each row's interview question and its why are in that file. `#` is the row's position in `routing.yaml`, the last tie-breaker in the Priority rubric: within a band and a sequence group, and at equal factor sum, the lower number comes first. Weight: PROBLEM produces an action and is the only weight that can take a top-action slot in the Next 30 days section; REVIEW is listed under Prioritized actions after the PROBLEM rows, in the same order, with the matched answer quoted, and becomes a PROBLEM only where its escalation says so; INVENTORY enables other rows and fetches nothing on its own. Priority shows the band and the four factor scores (reach + stakes + reversibility + blast). Confidence is the row's own: the tier label the backing doc's Summary states for the action this row triggers, as written, and the convergence in brackets; "from the doc's frontmatter" marks a row whose doc states no tier for it. Collected: I interview, E export or reducer output, D derived by the stated predicate.
 
-Small-org branch (`interview-branches.small-org` in `routing.yaml`): after the two first questions, ask the surface questions for S1, S2, S3, S4, S6, S7, S8, S10, then only these rows, each where its surfaces make it eligible: `saas-ai-toggles-unreviewed`, `oauth-grants-unreviewed`, `grounding-permissions-unreviewed`, `plan-tier-below-audit`, `audit-log-off-<platform>`, `coding-agent-managed-tier-absent`, `agent-static-secrets`, `ai-gateway-absent`, `agent-publish-approval-absent`, `agent-builder-self-hosted-exposed`, `inference-runtime-default-bind`, `ai-aup-absent`, `agent-kill-switch-absent`. Offer everything else as one "anything else?" question. Target: about twenty questions: the two first questions, the eight surface questions and the asks those answers make eligible, then one 'anything else?' question for every other row and surface (listed under not-asked), with the negative guards batched into one line. Measured by route.py's questions-asked: 22 on fixtures/small-org-short, 21 on fixtures/small-org-renter. No time is claimed, because nothing measures it.
+Small-org branch (`interview-branches.small-org` in `routing.yaml`): after the two first questions, ask the surface questions for S1, S2, S3, S4, S6, S7, S8, S10, then only these rows, each where its surfaces make it eligible: `saas-ai-toggles-unreviewed`, `oauth-grants-unreviewed`, `grounding-permissions-unreviewed`, `plan-tier-below-audit`, `audit-log-off-<platform>`, `coding-agent-managed-tier-absent`, `agent-static-secrets`, `ai-gateway-absent`, `agent-publish-approval-absent`, `agent-builder-self-hosted-exposed`, `inference-runtime-default-bind`, `ai-aup-absent`, `agent-kill-switch-absent`, `browser-agent-unscoped`, `meeting-notetaker-policy-unset`. Offer everything else as one "anything else?" question. Target: about twenty questions: the two first questions, the eight surface questions and the asks those answers make eligible, then one 'anything else?' question for every other row and surface (listed under not-asked), with the negative guards batched into one line. Measured by route.py's questions-asked: 23 on fixtures/small-org-short, 23 on fixtures/small-org-renter. No time is claimed, because nothing measures it.
 
 ### profile
 
@@ -92,11 +92,11 @@ Question Packets for this family go to: IT administrator.
 
 | # | Key | Collected | Weight, priority | Confidence | Conditions | Routes to |
 |---|---|---|---|---|---|---|
-| 6 | `surface-S1` | I | INVENTORY | Tier D (single-source) | enables `saas-ai-toggles-unreviewed`, `vendor-training-optout-unknown`, `ai-subprocessor-review-absent`, `oauth-grants-unreviewed`, `grounding-permissions-unreviewed`, `plan-tier-below-audit` | `analysis/surface-ownability.md` |
+| 6 | `surface-S1` | I | INVENTORY | Tier D (single-source) | enables `saas-ai-toggles-unreviewed`, `vendor-training-optout-unknown`, `ai-subprocessor-review-absent`, `oauth-grants-unreviewed`, `grounding-permissions-unreviewed`, `plan-tier-below-audit`, `meeting-notetaker-policy-unset` | `analysis/surface-ownability.md` |
 | 7 | `surface-S2` | I | INVENTORY | Tier D (single-source) | enables `audit-log-off-<platform>`, `content-channel-off`, `content-channel-on`, `plan-tier-below-audit`, `vendor-training-optout-unknown`, `grounding-permissions-unreviewed`, `sensitivity-labels-absent`, `restricted-search-unset` | `analysis/surface-ownability.md` |
-| 8 | `surface-S3` | I | INVENTORY | Tier D (single-source) | enables `shadow-ai-method-none`, `shadow-ai-method-network-only`, `tenant-restriction-absent`, `audit-log-off-<platform>` | `analysis/surface-ownability.md` |
+| 8 | `surface-S3` | I | INVENTORY | Tier D (single-source) | enables `shadow-ai-method-none`, `shadow-ai-method-network-only`, `tenant-restriction-absent`, `audit-log-off-<platform>`, `browser-agent-unscoped`, `browser-agent-record-absent` | `analysis/surface-ownability.md` |
 | 9 | `surface-S4` | I | INVENTORY | Tier D (single-source) | enables `coding-agent-managed-tier-absent`, `hook-fail-open`, `hooks-user-disableable`, `mcp-allowlist-absent`, `mcp-unpinned`, `mcp-remote`, `agent-static-secrets`, `plan-tier-below-audit`, `audit-log-off-<platform>` | `analysis/surface-ownability.md` |
-| 10 | `surface-S5` | I | INVENTORY | Tier D (single-source) | enables `mcp-allowlist-absent`, `mcp-unpinned`, `mcp-remote`, `mcp-manifest-snapshot-absent`, `agent-static-secrets`, `nhi-inventory-absent`, `audit-log-off-<platform>`, `agent-identity-owner-absent` | `analysis/surface-ownability.md` |
+| 10 | `surface-S5` | I | INVENTORY | Tier D (single-source) | enables `mcp-allowlist-absent`, `mcp-unpinned`, `mcp-remote`, `mcp-manifest-snapshot-absent`, `mcp-audience-unchecked`, `agent-static-secrets`, `nhi-inventory-absent`, `audit-log-off-<platform>`, `agent-identity-owner-absent` | `analysis/surface-ownability.md` |
 | 11 | `surface-S6` | I | INVENTORY | Tier D (single-source) | enables `agent-publish-approval-absent`, `maker-credential-agents`, `agent-external-sharing-unreviewed`, `connector-sprawl-unreviewed`, `agent-builder-self-hosted-exposed`, `nhi-inventory-absent`, `agent-identity-owner-absent` | `analysis/surface-ownability.md` |
 | 12 | `surface-S7` | I | INVENTORY | Tier D (single-source) | enables `agent-publish-approval-absent`, `connector-sprawl-unreviewed`, `audit-log-off-<platform>`, `cloud-trail-default-only`, `ai-gateway-absent`, `gateway-token-store-unreviewed`, `output-handling-unreviewed`, `pre-release-eval-absent`, `abuse-monitoring-absent`, `agent-identity-owner-absent`, `shipped-feature-tool-scope-unreviewed`, `shipped-feature-tenant-isolation-unknown` | `analysis/surface-ownability.md` |
 | 13 | `surface-S8` | I | INVENTORY | Tier D (single-source) | enables `ai-gateway-absent`, `gateway-token-store-unreviewed`, `cloud-trail-default-only`, `agent-static-secrets`, `output-handling-unreviewed`, `pre-release-eval-absent`, `abuse-monitoring-absent`, `shipped-feature-tool-scope-unreviewed`, `shipped-feature-tenant-isolation-unknown` | `analysis/surface-ownability.md` |
@@ -161,8 +161,8 @@ Question Packets for this family go to: incident response lead.
 | # | Key | Collected | Weight, priority | Confidence | Conditions | Routes to |
 |---|---|---|---|---|---|---|
 | 55 | `agent-kill-switch-absent` | I | PROBLEM, High (1+2+1+2=6) | Tier A for the practice; nothing measured here (single-source) |  | `analysis/stubs/ai-incident-response.md` |
-| 114 | `ai-playbook-absent` | I | REVIEW, Medium (0+1+1+1=3) | Tier A (single-source) |  | `analysis/stubs/ai-incident-response.md` |
-| 115 | `model-rollback-untested` | I | REVIEW, Medium (0+0+1+2=3) | Tier A for the practice; nothing measured here (single-source) |  | `analysis/stubs/ai-incident-response.md` |
+| 115 | `ai-playbook-absent` | I | REVIEW, Medium (0+1+1+1=3) | Tier A (single-source) |  | `analysis/stubs/ai-incident-response.md` |
+| 116 | `model-rollback-untested` | I | REVIEW, Medium (0+0+1+2=3) | Tier A for the practice; nothing measured here (single-source) |  | `analysis/stubs/ai-incident-response.md` |
 
 ### coding-agent
 
@@ -184,7 +184,8 @@ Question Packets for this family go to: engineering platform team.
 | 60 | `mcp-unpinned` | E/I | REVIEW, Medium (2+1+0+1=4) | Tier D for the practice, B for the exposure (single-source) |  | `analysis/mcp-servers-and-manifest-drift.md` |
 | 61 | `mcp-remote` | E/I | REVIEW, Medium (2+1+0+1=4) | Tier B for caller and decision logging, D for header logging (single-source) |  | `analysis/mcp-servers-and-manifest-drift.md` |
 | 62 | `mcp-manifest-snapshot-absent` | I | REVIEW, Medium (2+1+0+1=4) | Tier B, D for the operating conditions (single-source) |  | `analysis/mcp-servers-and-manifest-drift.md` |
-| 63 | `mcp-spec-pre-2026-07` | I | INVENTORY | Tier B (single-source) |  | `analysis/landing-ai-events-in-ocsf.md`, `analysis/mcp-servers-and-manifest-drift.md` |
+| 63 | `mcp-audience-unchecked` | I | REVIEW, Medium (1+2+1+1=5) | Tier B (vendor advisory) (single-source) |  | `analysis/mcp-servers-and-manifest-drift.md` |
+| 64 | `mcp-spec-pre-2026-07` | I | INVENTORY | Tier B (single-source) |  | `analysis/landing-ai-events-in-ocsf.md`, `analysis/mcp-servers-and-manifest-drift.md` |
 
 ### shadow-ai
 
@@ -192,10 +193,10 @@ Question Packets for this family go to: IT administrator.
 
 | # | Key | Collected | Weight, priority | Confidence | Conditions | Routes to |
 |---|---|---|---|---|---|---|
-| 64 | `shadow-ai-method-none` | I | PROBLEM, Medium (1+1+1+1=4) | Tier B, first-party lab (single-source) |  | `analysis/inventory-and-shadow-ai.md` |
-| 65 | `shadow-ai-method-network-only` | I | REVIEW, Medium (1+1+0+1=3) | Tier B, first-party lab (single-source) |  | `analysis/inventory-and-shadow-ai.md` |
-| 66 | `oauth-grants-unreviewed` | I/E | PROBLEM, Medium (1+1+1+1=4); escalates: High when any AI-category grant carries mail or file scopes [when `ai-grants-mail-or-file-scope`] | Tier B, with Tier A for why it matters (single-source) |  | `analysis/inventory-and-shadow-ai.md` |
-| 67 | `tenant-restriction-absent` | I | REVIEW, Low (1+1+0+0=2) | Tier B (single-source) |  | `analysis/inventory-and-shadow-ai.md` |
+| 65 | `shadow-ai-method-none` | I | PROBLEM, Medium (1+1+1+1=4) | Tier B, first-party lab (single-source) |  | `analysis/inventory-and-shadow-ai.md` |
+| 66 | `shadow-ai-method-network-only` | I | REVIEW, Medium (1+1+0+1=3) | Tier B, first-party lab (single-source) |  | `analysis/inventory-and-shadow-ai.md` |
+| 67 | `oauth-grants-unreviewed` | I/E | PROBLEM, Medium (1+1+1+1=4); escalates: High when any AI-category grant carries mail or file scopes [when `ai-grants-mail-or-file-scope`] | Tier B, with Tier A for why it matters (single-source) |  | `analysis/inventory-and-shadow-ai.md` |
+| 68 | `tenant-restriction-absent` | I | REVIEW, Low (1+1+0+0=2) | Tier B (single-source) |  | `analysis/inventory-and-shadow-ai.md` |
 
 ### saas
 
@@ -203,10 +204,10 @@ Question Packets for this family go to: SaaS owners and procurement.
 
 | # | Key | Collected | Weight, priority | Confidence | Conditions | Routes to |
 |---|---|---|---|---|---|---|
-| 68 | `saas-ai-toggles-unreviewed` | I | PROBLEM, Medium (1+1+1+1=4) | Tier B for what each setting does, D for the cadence (single-source) |  | `analysis/saas-embedded-ai-and-vendor-terms.md` |
-| 69 | `vendor-training-optout-unknown` | I | PROBLEM, Medium (1+1+2+1=5) | Tier B (single-source) |  | `analysis/saas-embedded-ai-and-vendor-terms.md` |
-| 70 | `ai-subprocessor-review-absent` | I | REVIEW, Medium (1+1+1+0=3) | Tier A for the obligation (single-source) |  | `analysis/saas-embedded-ai-and-vendor-terms.md` |
-| 71 | `plan-tier-below-audit` | I | PROBLEM, Medium (1+1+2+1=5) | Tier B (single-source) |  | `analysis/rent-or-own-sized-to-the-org.md` |
+| 69 | `saas-ai-toggles-unreviewed` | I | PROBLEM, Medium (1+1+1+1=4) | Tier B for what each setting does, D for the cadence (single-source) |  | `analysis/saas-embedded-ai-and-vendor-terms.md` |
+| 70 | `vendor-training-optout-unknown` | I | PROBLEM, Medium (1+1+2+1=5) | Tier B (single-source) |  | `analysis/saas-embedded-ai-and-vendor-terms.md` |
+| 71 | `ai-subprocessor-review-absent` | I | REVIEW, Medium (1+1+1+0=3) | Tier A for the obligation (single-source) |  | `analysis/saas-embedded-ai-and-vendor-terms.md` |
+| 72 | `plan-tier-below-audit` | I | PROBLEM, Medium (1+1+2+1=5) | Tier B (single-source) |  | `analysis/rent-or-own-sized-to-the-org.md` |
 
 ### artifacts
 
@@ -214,12 +215,12 @@ Question Packets for this family go to: ML platform team.
 
 | # | Key | Collected | Weight, priority | Confidence | Conditions | Routes to |
 |---|---|---|---|---|---|---|
-| 72 | `model-artifacts-held` | I | INVENTORY | Tier B (single-source) |  | `analysis/models-you-hold.md` |
-| 73 | `model-store-unscanned` | I | PROBLEM, Medium (0+1+1+1=3) | Tier B for T5, A for the bypass CVEs (single-source) |  | `analysis/models-you-hold.md` |
-| 74 | `pickle-formats-present` | I | PROBLEM, High (1+2+1+2=6) | Tier A for the CVEs, D for the policy order (single-source) |  | `analysis/models-you-hold.md` |
-| 75 | `inference-runtime-default-bind` | I | PROBLEM, Medium (1+2+0+1=4); escalates: High when the runtime is internet-reachable [when `runtime-internet-reachable`] | Tier B (single-source) |  | `analysis/models-you-hold.md` |
-| 76 | `fine-tuned-models` | I | REVIEW, Medium (0+2+2+0=4) | Tier A for memorization, D for the rule (single-source) |  | `analysis/fine-tuned-model-is-a-data-store.md` |
-| 77 | `training-record-absent` | I | REVIEW, Medium (0+1+2+0=3) | Tier D for the record, A for why it is needed (single-source) |  | `analysis/fine-tuned-model-is-a-data-store.md` |
+| 73 | `model-artifacts-held` | I | INVENTORY | Tier B (single-source) |  | `analysis/models-you-hold.md` |
+| 74 | `model-store-unscanned` | I | PROBLEM, Medium (0+1+1+1=3) | Tier B for T5, A for the bypass CVEs (single-source) |  | `analysis/models-you-hold.md` |
+| 75 | `pickle-formats-present` | I | PROBLEM, High (1+2+1+2=6) | Tier A for the CVEs, D for the policy order (single-source) |  | `analysis/models-you-hold.md` |
+| 76 | `inference-runtime-default-bind` | I | PROBLEM, Medium (1+2+0+1=4); escalates: High when the runtime is internet-reachable [when `runtime-internet-reachable`] | Tier B (single-source) |  | `analysis/models-you-hold.md` |
+| 77 | `fine-tuned-models` | I | REVIEW, Medium (0+2+2+0=4) | Tier A for memorization, D for the rule (single-source) |  | `analysis/fine-tuned-model-is-a-data-store.md` |
+| 78 | `training-record-absent` | I | REVIEW, Medium (0+1+2+0=3) | Tier D for the record, A for why it is needed (single-source) |  | `analysis/fine-tuned-model-is-a-data-store.md` |
 
 ### governance
 
@@ -227,14 +228,14 @@ Question Packets for this family go to: risk or compliance owner.
 
 | # | Key | Collected | Weight, priority | Confidence | Conditions | Routes to |
 |---|---|---|---|---|---|---|
-| 78 | `ai-aup-absent` | I | PROBLEM, Medium (0+1+1+2=4) | Tier A that a policy is expected; Tier D for the content (single-source) |  | `analysis/ai-use-policy-and-intake.md` |
-| 79 | `ai-tool-intake-absent` | I | PROBLEM, Medium (0+1+1+2=4) | Tier A for third-party structure; Tier D for the form (single-source) |  | `analysis/ai-use-policy-and-intake.md`, `analysis/configure-before-you-buy.md` |
-| 80 | `ai-owner-unnamed` | I | REVIEW, Medium (0+0+1+2=3) | Tier A for the structure (single-source) |  | `analysis/ai-use-policy-and-intake.md` |
-| 81 | `incumbent-inventory-absent` | I | PROBLEM, Medium (0+1+0+2=3) | Tier B for the agency precedent; Tier D for the three-column shape (single-source) |  | `analysis/configure-before-you-buy.md` |
-| 82 | `vendor-evaluation-in-progress` | I | REVIEW, Medium (0+1+1+1=3) | Tier D for the ask; Tier B for why sensor position decides reach (single-source) |  | `analysis/reading-vendor-claims.md`, `analysis/build-buy-and-the-high-priest.md` |
-| 83 | `custom-build-planned` | I | REVIEW, Medium (0+1+1+1=3) | Tier D, resting on Tier A debt and truck-factor evidence (single-source) |  | `analysis/build-buy-and-the-high-priest.md` |
-| 84 | `vendor-terms-unknown` | I | REVIEW, Medium (1+1+1+1=4) | Tier B (single-source) |  | `analysis/saas-embedded-ai-and-vendor-terms.md` |
-| 85 | `coverage-view-absent` | I | REVIEW, Low (0+0+0+2=2) | Tier B facts, D grades (single-source) |  | `analysis/incumbent-tool-coverage.md` |
+| 79 | `ai-aup-absent` | I | PROBLEM, Medium (0+1+1+2=4) | Tier A that a policy is expected; Tier D for the content (single-source) |  | `analysis/ai-use-policy-and-intake.md` |
+| 80 | `ai-tool-intake-absent` | I | PROBLEM, Medium (0+1+1+2=4) | Tier A for third-party structure; Tier D for the form (single-source) |  | `analysis/ai-use-policy-and-intake.md`, `analysis/configure-before-you-buy.md` |
+| 81 | `ai-owner-unnamed` | I | REVIEW, Medium (0+0+1+2=3) | Tier A for the structure (single-source) |  | `analysis/ai-use-policy-and-intake.md` |
+| 82 | `incumbent-inventory-absent` | I | PROBLEM, Medium (0+1+0+2=3) | Tier B for the agency precedent; Tier D for the three-column shape (single-source) |  | `analysis/configure-before-you-buy.md` |
+| 83 | `vendor-evaluation-in-progress` | I | REVIEW, Medium (0+1+1+1=3) | Tier D for the ask; Tier B for why sensor position decides reach (single-source) |  | `analysis/reading-vendor-claims.md`, `analysis/build-buy-and-the-high-priest.md` |
+| 84 | `custom-build-planned` | I | REVIEW, Medium (0+1+1+1=3) | Tier D, resting on Tier A debt and truck-factor evidence (single-source) |  | `analysis/build-buy-and-the-high-priest.md` |
+| 85 | `vendor-terms-unknown` | I | REVIEW, Medium (1+1+1+1=4) | Tier B (single-source) |  | `analysis/saas-embedded-ai-and-vendor-terms.md` |
+| 86 | `coverage-view-absent` | I | REVIEW, Low (0+0+0+2=2) | Tier B facts, D grades (single-source) |  | `analysis/incumbent-tool-coverage.md` |
 
 ### frameworks
 
@@ -242,15 +243,15 @@ Question Packets for this family go to: risk or compliance owner.
 
 | # | Key | Collected | Weight, priority | Confidence | Conditions | Routes to |
 |---|---|---|---|---|---|---|
-| 86 | `framework-claimed-atlas` | I | INVENTORY | Tier A for each framework's own scope, D for the labels (single-source) |  | `analysis/frameworks-and-what-they-reach.md` |
-| 87 | `framework-claimed-owasp` | I | INVENTORY | Tier A for each framework's own scope, D for the labels (single-source) |  | `analysis/frameworks-and-what-they-reach.md` |
-| 88 | `framework-claimed-nist-ai-rmf` | I | INVENTORY | Tier A for each framework's own scope, D for the labels (single-source) |  | `analysis/frameworks-and-what-they-reach.md` |
-| 89 | `framework-claimed-iso-42001` | I | INVENTORY | Tier A for each framework's own scope, D for the labels (single-source) |  | `analysis/frameworks-and-what-they-reach.md` |
-| 90 | `framework-claimed-cosai` | I | INVENTORY | Tier A for each framework's own scope, D for the labels (single-source) |  | `analysis/frameworks-and-what-they-reach.md` |
-| 91 | `framework-claimed-eu-ai-act` | I | INVENTORY | Tier A for each framework's own scope, D for the labels (single-source) |  | `analysis/frameworks-and-what-they-reach.md` |
-| 92 | `framework-claimed-scf` | I | INVENTORY | Tier A for each framework's own scope, D for the labels (single-source) |  | `analysis/frameworks-and-what-they-reach.md` |
-| 93 | `mapping-treated-as-coverage` | I | PROBLEM, Medium (0+1+0+2=3) | Tier B (single-source) |  | `analysis/frameworks-and-what-they-reach.md` |
-| 94 | `owasp-ids-2025` | I | INVENTORY | Tier A for the edition (single-source) |  | `analysis/frameworks-and-what-they-reach.md`, `analysis/revalidation-and-pins.md` |
+| 87 | `framework-claimed-atlas` | I | INVENTORY | Tier A for each framework's own scope, D for the labels (single-source) |  | `analysis/frameworks-and-what-they-reach.md` |
+| 88 | `framework-claimed-owasp` | I | INVENTORY | Tier A for each framework's own scope, D for the labels (single-source) |  | `analysis/frameworks-and-what-they-reach.md` |
+| 89 | `framework-claimed-nist-ai-rmf` | I | INVENTORY | Tier A for each framework's own scope, D for the labels (single-source) |  | `analysis/frameworks-and-what-they-reach.md` |
+| 90 | `framework-claimed-iso-42001` | I | INVENTORY | Tier A for each framework's own scope, D for the labels (single-source) |  | `analysis/frameworks-and-what-they-reach.md` |
+| 91 | `framework-claimed-cosai` | I | INVENTORY | Tier A for each framework's own scope, D for the labels (single-source) |  | `analysis/frameworks-and-what-they-reach.md` |
+| 92 | `framework-claimed-eu-ai-act` | I | INVENTORY | Tier A for each framework's own scope, D for the labels (single-source) |  | `analysis/frameworks-and-what-they-reach.md` |
+| 93 | `framework-claimed-scf` | I | INVENTORY | Tier A for each framework's own scope, D for the labels (single-source) |  | `analysis/frameworks-and-what-they-reach.md` |
+| 94 | `mapping-treated-as-coverage` | I | PROBLEM, Medium (0+1+0+2=3) | Tier B (single-source) |  | `analysis/frameworks-and-what-they-reach.md` |
+| 95 | `owasp-ids-2025` | I | INVENTORY | Tier A for the edition (single-source) |  | `analysis/frameworks-and-what-they-reach.md`, `analysis/revalidation-and-pins.md` |
 
 ### soc
 
@@ -258,9 +259,9 @@ Question Packets for this family go to: SOC manager.
 
 | # | Key | Collected | Weight, priority | Confidence | Conditions | Routes to |
 |---|---|---|---|---|---|---|
-| 95 | `ai-in-soc-present` | I | INVENTORY | Tier B for the method, D for the threshold of trust (single-source) |  | `analysis/evaluating-ai-in-the-soc.md` |
-| 96 | `ai-analyst-ungraded` | I | PROBLEM, Medium (1+1+1+1=4) | Tier B for the method, D for the threshold of trust (single-source) |  | `analysis/evaluating-ai-in-the-soc.md` |
-| 97 | `containment-pre-authorized-broad` | I | PROBLEM, High (1+2+1+2=6) | Tier D (single-source) |  | `analysis/evaluating-ai-in-the-soc.md` |
+| 96 | `ai-in-soc-present` | I | INVENTORY | Tier B for the method, D for the threshold of trust (single-source) |  | `analysis/evaluating-ai-in-the-soc.md` |
+| 97 | `ai-analyst-ungraded` | I | PROBLEM, Medium (1+1+1+1=4) | Tier B for the method, D for the threshold of trust (single-source) |  | `analysis/evaluating-ai-in-the-soc.md` |
+| 98 | `containment-pre-authorized-broad` | I | PROBLEM, High (1+2+1+2=6) | Tier D (single-source) |  | `analysis/evaluating-ai-in-the-soc.md` |
 
 ### assistant-oversharing
 
@@ -268,9 +269,9 @@ Question Packets for this family go to: collaboration-suite administrator.
 
 | # | Key | Collected | Weight, priority | Confidence | Conditions | Routes to |
 |---|---|---|---|---|---|---|
-| 98 | `grounding-permissions-unreviewed` | I | PROBLEM, Medium (0+2+1+2=5) | Tier B (single-source) |  | `analysis/stubs/assistant-oversharing.md` |
-| 99 | `sensitivity-labels-absent` | I | REVIEW, Medium (0+2+0+1=3) | Tier B (single-source) |  | `analysis/stubs/assistant-oversharing.md` |
-| 100 | `restricted-search-unset` | I | REVIEW, Medium (0+1+0+2=3) | Tier B (single-source) |  | `analysis/stubs/assistant-oversharing.md` |
+| 99 | `grounding-permissions-unreviewed` | I | PROBLEM, Medium (0+2+1+2=5) | Tier B (single-source) |  | `analysis/stubs/assistant-oversharing.md` |
+| 100 | `sensitivity-labels-absent` | I | REVIEW, Medium (0+2+0+1=3) | Tier B (single-source) |  | `analysis/stubs/assistant-oversharing.md` |
+| 101 | `restricted-search-unset` | I | REVIEW, Medium (0+1+0+2=3) | Tier B (single-source) |  | `analysis/stubs/assistant-oversharing.md` |
 
 ### rag
 
@@ -278,9 +279,9 @@ Question Packets for this family go to: team that runs the RAG store.
 
 | # | Key | Collected | Weight, priority | Confidence | Conditions | Routes to |
 |---|---|---|---|---|---|---|
-| 101 | `rag-acl-propagation-unknown` | I | PROBLEM, Medium (0+2+1+1=4) | Tier A for the practice (single-source) |  | `analysis/stubs/rag-stores.md` |
-| 102 | `ingestion-integrity-unreviewed` | I | REVIEW, Medium (1+1+0+1=3) | Tier A (single-source) |  | `analysis/stubs/rag-stores.md` |
-| 103 | `embeddings-outside-governance` | I | REVIEW, Medium (0+2+1+0=3) | Tier A (single-source) |  | `analysis/stubs/rag-stores.md` |
+| 102 | `rag-acl-propagation-unknown` | I | PROBLEM, Medium (0+2+1+1=4) | Tier A for the practice (single-source) |  | `analysis/stubs/rag-stores.md` |
+| 103 | `ingestion-integrity-unreviewed` | I | REVIEW, Medium (1+1+0+1=3) | Tier A (single-source) |  | `analysis/stubs/rag-stores.md` |
+| 104 | `embeddings-outside-governance` | I | REVIEW, Medium (0+2+1+0=3) | Tier A (single-source) |  | `analysis/stubs/rag-stores.md` |
 
 ### agent-builders
 
@@ -288,11 +289,11 @@ Question Packets for this family go to: low-code platform administrator.
 
 | # | Key | Collected | Weight, priority | Confidence | Conditions | Routes to |
 |---|---|---|---|---|---|---|
-| 104 | `agent-publish-approval-absent` | I | PROBLEM, Medium (1+1+1+1=4) | Tier A for the control, B and C for the platform settings (single-source) |  | `analysis/stubs/agent-builders.md` |
-| 105 | `maker-credential-agents` | I | REVIEW, Medium (0+2+0+1=3) | Tier A, B and C (single-source) |  | `analysis/stubs/agent-builders.md` |
-| 106 | `agent-external-sharing-unreviewed` | I | REVIEW, Medium (2+1+0+0=3) | Tier B (single-source) |  | `analysis/stubs/agent-builders.md` |
-| 107 | `connector-sprawl-unreviewed` | I | REVIEW, Medium (0+1+0+2=3) | Tier A, B and C (single-source) |  | `analysis/stubs/agent-builders.md` |
-| 108 | `agent-builder-self-hosted-exposed` | I | PROBLEM, Medium (1+2+1+1=5); escalates: High when the builder is internet-reachable [when `builder-internet-reachable`] | Tier A for the KEV and ATLAS record, D for the check (single-source) |  | `analysis/stubs/agent-builders.md` |
+| 105 | `agent-publish-approval-absent` | I | PROBLEM, Medium (1+1+1+1=4) | Tier A for the control, B and C for the platform settings (single-source) |  | `analysis/stubs/agent-builders.md` |
+| 106 | `maker-credential-agents` | I | REVIEW, Medium (0+2+0+1=3) | Tier A, B and C (single-source) |  | `analysis/stubs/agent-builders.md` |
+| 107 | `agent-external-sharing-unreviewed` | I | REVIEW, Medium (2+1+0+0=3) | Tier B (single-source) |  | `analysis/stubs/agent-builders.md` |
+| 108 | `connector-sprawl-unreviewed` | I | REVIEW, Medium (0+1+0+2=3) | Tier A, B and C (single-source) |  | `analysis/stubs/agent-builders.md` |
+| 109 | `agent-builder-self-hosted-exposed` | I | PROBLEM, Medium (1+2+1+1=5); escalates: High when the builder is internet-reachable [when `builder-internet-reachable`] | Tier A for the KEV and ATLAS record, D for the check (single-source) |  | `analysis/stubs/agent-builders.md` |
 
 ### ai-you-ship
 
@@ -300,11 +301,28 @@ Question Packets for this family go to: product engineering lead.
 
 | # | Key | Collected | Weight, priority | Confidence | Conditions | Routes to |
 |---|---|---|---|---|---|---|
-| 109 | `output-handling-unreviewed` | I | PROBLEM, Medium (2+1+0+1=4) | Tier A for the risk category (single-source) |  | `analysis/stubs/ai-you-ship.md` |
-| 110 | `pre-release-eval-absent` | I | REVIEW, Medium (2+0+0+1=3) | Tier A (single-source) |  | `analysis/stubs/ai-you-ship.md` |
-| 111 | `abuse-monitoring-absent` | I | REVIEW, Medium (2+1+0+1=4) | Tier A for the actions, D for the choice of first signal (single-source) |  | `analysis/stubs/ai-you-ship.md` |
-| 112 | `shipped-feature-tool-scope-unreviewed` | I | REVIEW, Medium (2+1+1+1=5) | Tier Mixed, from the doc's frontmatter (single-source) |  | `analysis/stubs/ai-you-ship.md` |
-| 113 | `shipped-feature-tenant-isolation-unknown` | I | REVIEW, High (1+2+2+1=6) | Tier Mixed, from the doc's frontmatter (single-source) |  | `analysis/stubs/ai-you-ship.md` |
+| 110 | `output-handling-unreviewed` | I | PROBLEM, Medium (2+1+0+1=4) | Tier A for the risk category (single-source) |  | `analysis/stubs/ai-you-ship.md` |
+| 111 | `pre-release-eval-absent` | I | REVIEW, Medium (2+0+0+1=3) | Tier A (single-source) |  | `analysis/stubs/ai-you-ship.md` |
+| 112 | `abuse-monitoring-absent` | I | REVIEW, Medium (2+1+0+1=4) | Tier A for the actions, D for the choice of first signal (single-source) |  | `analysis/stubs/ai-you-ship.md` |
+| 113 | `shipped-feature-tool-scope-unreviewed` | I | REVIEW, Medium (2+1+1+1=5) | Tier Mixed, from the doc's frontmatter (single-source) |  | `analysis/stubs/ai-you-ship.md` |
+| 114 | `shipped-feature-tenant-isolation-unknown` | I | REVIEW, High (1+2+2+1=6) | Tier Mixed, from the doc's frontmatter (single-source) |  | `analysis/stubs/ai-you-ship.md` |
+
+### browser-agents
+
+Question Packets for this family go to: IT administrator.
+
+| # | Key | Collected | Weight, priority | Confidence | Conditions | Routes to |
+|---|---|---|---|---|---|---|
+| 117 | `browser-agent-unscoped` | I | REVIEW, Medium (2+1+1+0=4) | Tier B (vendor admin documentation) (single-source) |  | `analysis/stubs/browser-agents.md` |
+| 118 | `browser-agent-record-absent` | I | REVIEW, Low (0+1+1+0=2) | Tier D (single-source) |  | `analysis/stubs/browser-agents.md` |
+
+### meeting-notetakers
+
+Question Packets for this family go to: collaboration-suite administrator.
+
+| # | Key | Collected | Weight, priority | Confidence | Conditions | Routes to |
+|---|---|---|---|---|---|---|
+| 119 | `meeting-notetaker-policy-unset` | I | REVIEW, Low (1+1+0+0=2) | Tier B (vendor documentation of one suite's policy), D for the choice of value (single-source) |  | `analysis/stubs/meeting-notetakers.md` |
 
 ### Special keys (fetch nothing)
 

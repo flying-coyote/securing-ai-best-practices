@@ -107,11 +107,11 @@ interview-branches:
     # surfaces asked one by one; the rent-or-own default names one managed build platform (S7), and S6 and S10 are rented-band surfaces a small org often has
     families: [S1, S2, S3, S4, S6, S7, S8, S10]
     # the only rows asked on this branch, each only where its surfaces make it eligible; scripts/route.py reads this list
-    asks: [saas-ai-toggles-unreviewed, oauth-grants-unreviewed, grounding-permissions-unreviewed, plan-tier-below-audit, audit-log-off-<platform>, coding-agent-managed-tier-absent, agent-static-secrets, ai-gateway-absent, agent-publish-approval-absent, agent-builder-self-hosted-exposed, inference-runtime-default-bind, ai-aup-absent, agent-kill-switch-absent]
-    target: "about twenty questions: the two first questions, the eight surface questions and the asks those answers make eligible, then one 'anything else?' question for every other row and surface (listed under not-asked), with the negative guards batched into one line. Measured by route.py's questions-asked: 22 on fixtures/small-org-short, 21 on fixtures/small-org-renter. No time is claimed, because nothing measures it."
+    asks: [saas-ai-toggles-unreviewed, oauth-grants-unreviewed, grounding-permissions-unreviewed, plan-tier-below-audit, audit-log-off-<platform>, coding-agent-managed-tier-absent, agent-static-secrets, ai-gateway-absent, agent-publish-approval-absent, agent-builder-self-hosted-exposed, inference-runtime-default-bind, ai-aup-absent, agent-kill-switch-absent, browser-agent-unscoped, meeting-notetaker-policy-unset]
+    target: "about twenty questions: the two first questions, the eight surface questions and the asks those answers make eligible, then one 'anything else?' question for every other row and surface (listed under not-asked), with the negative guards batched into one line. Measured by route.py's questions-asked: 23 on fixtures/small-org-short, 23 on fixtures/small-org-renter. No time is claimed, because nothing measures it."
   full:
     selected-when: "any other combination"
-    target: "every eligible interview row, one surface family at a time, plus a follow-up for each escalation input of a selected row. Measured by route.py's questions-asked: 75 on fixtures/mid-size-mixed and 64 on fixtures/own-heavy-regulated, so the count grows with the surfaces present."
+    target: "every eligible interview row, one surface family at a time, plus a follow-up for each escalation input of a selected row. Measured by route.py's questions-asked: 77 on fixtures/mid-size-mixed and 65 on fixtures/own-heavy-regulated, so the count grows with the surfaces present."
   top-actions: {small-org: 5, full: 7}
 
 # The role a Question Packet is addressed to, per routing family. A row's
@@ -134,6 +134,8 @@ family-owners:
   rag: "team that runs the RAG store"
   agent-builders: "low-code platform administrator"
   ai-you-ship: "product engineering lead"
+  browser-agents: "IT administrator"
+  meeting-notetakers: "collaboration-suite administrator"
 
 # Observations: counts and facts that are not routing keys themselves but that
 # reducers print or the interview records, and that escalations read. A
@@ -244,7 +246,7 @@ signals:
     question: "Does the organization run AI features inside SaaS applications you already pay for? (yes, no, or not sure)"
     method: [I]
     weight: INVENTORY
-    enables: [saas-ai-toggles-unreviewed, vendor-training-optout-unknown, ai-subprocessor-review-absent, oauth-grants-unreviewed, grounding-permissions-unreviewed, plan-tier-below-audit]
+    enables: [saas-ai-toggles-unreviewed, vendor-training-optout-unknown, ai-subprocessor-review-absent, oauth-grants-unreviewed, grounding-permissions-unreviewed, plan-tier-below-audit, meeting-notetaker-policy-unset]
     docs: [analysis/surface-ownability.md]
     evidence: {tier: "D", convergence: single-source}
     why: "Enables the S1 family rows. The CoSAI component map decides which parts of this surface are the organization's to secure."
@@ -262,7 +264,7 @@ signals:
     question: "Does the organization run AI in the browser (built-in assistants and extensions)? (yes, no, or not sure)"
     method: [I]
     weight: INVENTORY
-    enables: [shadow-ai-method-none, shadow-ai-method-network-only, tenant-restriction-absent, audit-log-off-<platform>]
+    enables: [shadow-ai-method-none, shadow-ai-method-network-only, tenant-restriction-absent, audit-log-off-<platform>, browser-agent-unscoped, browser-agent-record-absent]
     docs: [analysis/surface-ownability.md]
     evidence: {tier: "D", convergence: single-source}
     why: "Enables the S3 family rows. The CoSAI component map decides which parts of this surface are the organization's to secure."
@@ -280,7 +282,7 @@ signals:
     question: "Does the organization run or host MCP servers and agent tools for shared use? (yes, no, or not sure)"
     method: [I]
     weight: INVENTORY
-    enables: [mcp-allowlist-absent, mcp-unpinned, mcp-remote, mcp-manifest-snapshot-absent, agent-static-secrets, nhi-inventory-absent, audit-log-off-<platform>, agent-identity-owner-absent]
+    enables: [mcp-allowlist-absent, mcp-unpinned, mcp-remote, mcp-manifest-snapshot-absent, mcp-audience-unchecked, agent-static-secrets, nhi-inventory-absent, audit-log-off-<platform>, agent-identity-owner-absent]
     docs: [analysis/surface-ownability.md]
     evidence: {tier: "D", convergence: single-source}
     why: "Enables the S5 family rows. The CoSAI component map decides which parts of this surface are the organization's to secure."
@@ -843,6 +845,17 @@ signals:
     docs: [analysis/mcp-servers-and-manifest-drift.md]
     evidence: {tier: "B, D for the operating conditions", convergence: single-source}
     why: "Tool-description changes on a remote or registry-served server show up as a diff once the manifest is deterministic, and without the snapshot a changed description reaches the agent unseen."
+  - key: mcp-audience-unchecked
+    family: mcp
+    question: "For MCP servers you host behind an authorization server that also issues tokens for other services, has anyone confirmed the server validates the token audience? (No selects this key.)"
+    method: [I]
+    weight: REVIEW
+    priority:
+      band: Medium
+      factors: {reach: 1, stakes: 2, reversibility: 1, blast: 1}
+    docs: [analysis/mcp-servers-and-manifest-drift.md]
+    evidence: {tier: "B (vendor advisory)", convergence: single-source}
+    why: "One SDK's audience check ships switched off in its patched releases, so a patched version does not show the check is on."
   - key: mcp-spec-pre-2026-07
     family: mcp
     question: "Do any MCP clients or servers negotiate a protocol revision earlier than 2026-07-28? (Asked of whoever holds the client and server version inventory; no shipped reducer reports it.)"
@@ -1339,7 +1352,7 @@ signals:
       escalate-if: [builder-internet-reachable]
     docs: [analysis/stubs/agent-builders.md]
     evidence: {tier: "A for the KEV and ATLAS record, D for the check", convergence: single-source}
-    why: "CISA KEV 2026.11.09 lists exploited vulnerabilities in self-hosted builders, and a builder keeps model keys and connector tokens behind one credential store, so internet reach, patch state and authentication are checked before the governance settings."
+    why: "CISA KEV 2026.11.27 lists exploited vulnerabilities in self-hosted builders, and a builder keeps model keys and connector tokens behind one credential store, so internet reach, patch state and authentication are checked before the governance settings."
 
   # --- ai-you-ship ---
   - key: output-handling-unreviewed
@@ -1421,6 +1434,43 @@ signals:
     docs: [analysis/stubs/ai-incident-response.md]
     evidence: {tier: "A for the practice; nothing measured here", convergence: single-source}
     why: "A rollback that has never run is a hope, and model changes are frequent on rented surfaces."
+
+  # --- browser-agents ---
+  - key: browser-agent-unscoped
+    family: browser-agents
+    question: "Are browser AI agents allowed to act on any site, with no admin allowlist or blocklist? (Yes selects this key.)"
+    method: [I]
+    weight: REVIEW
+    priority:
+      band: Medium
+      factors: {reach: 2, stakes: 1, reversibility: 1, blast: 0}
+    docs: [analysis/stubs/browser-agents.md]
+    evidence: {tier: "B (vendor admin documentation)", convergence: single-source}
+    why: "A browser agent acts through the user's signed-in sessions, so site scope is the control the admin tier offers; the stub declares the gap."
+  - key: browser-agent-record-absent
+    family: browser-agents
+    question: "For each browser AI agent in use, do you have any record of the actions it took? (No selects this key.)"
+    method: [I]
+    weight: REVIEW
+    priority:
+      band: Low
+      factors: {reach: 0, stakes: 1, reversibility: 1, blast: 0}
+    docs: [analysis/stubs/browser-agents.md]
+    evidence: {tier: "D", convergence: single-source}
+    why: "None of the admin pages read documents an action log, so the review records the gap and does not read silence as clean."
+
+  # --- meeting-notetakers ---
+  - key: meeting-notetaker-policy-unset
+    family: meeting-notetakers
+    question: "Has anyone set the meeting platform's policy for external notetaker bots on purpose? (No selects this key.)"
+    method: [I]
+    weight: REVIEW
+    priority:
+      band: Low
+      factors: {reach: 1, stakes: 1, reversibility: 0, blast: 0}
+    docs: [analysis/stubs/meeting-notetakers.md]
+    evidence: {tier: "B (vendor documentation of one suite's policy), D for the choice of value", convergence: single-source}
+    why: "A third party's recorder joins meetings unless the organizer's policy says otherwise, and the default leaves the decision to whoever admits from the lobby."
 
 special-keys:
   - key: "audit-always-fetch"
