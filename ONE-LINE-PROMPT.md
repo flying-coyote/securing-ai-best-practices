@@ -45,12 +45,12 @@ Run the review in your organization's sanctioned business or enterprise assistan
 
 ## What a run costs
 
-The question and document counts below are what `scripts/route.py` gives for the four synthetic fixtures in `fixtures/` (its `questions-asked` figure, and the doc list including the four documents read on every review), measured on 2026-11-24. Nobody has timed a run with a person answering or measured the context an agent uses, so those columns say so rather than guessing.
+The question and document counts below are what `scripts/route.py` gives for the four synthetic fixtures in `fixtures/` (its `questions-asked` figure, and the doc list including the four documents read on every review), measured on 2026-11-29. Nobody has timed a run with a person answering or measured the context an agent uses, so those columns say so rather than guessing.
 
 | Interview branch | Questions | Practitioner minutes | Docs routed | Context used |
 |---|---|---|---|---|
-| Small-org (under about 1,000 people with no sector regulator, and no self-hosted models, fine-tunes or RAG stores) | 22 and 21 on the two small-org fixtures | not measured | 12 and 18 | not measured |
-| Full (any other profile) | 75 and 64 on the two full-branch fixtures; it grows with the surfaces present | not measured | 24 and 18 | not measured |
+| Small-org (under about 1,000 people with no sector regulator, and no self-hosted models, fine-tunes or RAG stores) | 23 and 23 on the two small-org fixtures | not measured | 12 and 18 | not measured |
+| Full (any other profile) | 77 and 65 on the two full-branch fixtures; it grows with the surfaces present | not measured | 24 and 18 | not measured |
 
 ## Structured Output Format
 

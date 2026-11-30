@@ -19,7 +19,7 @@ not-run:
 - S12
 - S13
 surfaces-not-checked: []
-questions-asked: 21
+questions-asked: 23
 derived:
 - profile-rent-heavy
 top-actions:
@@ -241,11 +241,17 @@ docs:
 - analysis/what-to-log-and-what-it-costs.md
 - analysis/prompt-capture-and-the-law.md
 question-packets:
+  IT administrator:
+  - key: browser-agent-unscoped
+    why: not checked
   SaaS owners and procurement:
   - key: ai-subprocessor-review-absent
     why: not checked
   - key: plan-tier-below-audit
     why: believed only
+  collaboration-suite administrator:
+  - key: meeting-notetaker-policy-unset
+    why: not checked
   engineering platform team:
   - key: mcp-allowlist-absent
     why: believed only
@@ -262,7 +268,7 @@ question-packets:
     why: not checked
   security lead:
   - key: anything-else
-    why: one question covering the 14 rows and surfaces this branch does not ask, listed under not-asked
+    why: one question covering the 15 rows and surfaces this branch does not ask, listed under not-asked
   - key: how-do-you-know
     why: 'one question for everything answered as not run: S5, S6, S7, S9, S10, S11, S12, S13'
 clean:
@@ -298,3 +304,4 @@ not-asked:
 - restricted-search-unset
 - shipped-feature-tool-scope-unreviewed
 - shipped-feature-tenant-isolation-unknown
+- browser-agent-record-absent

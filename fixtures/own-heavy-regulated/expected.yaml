@@ -19,7 +19,7 @@ not-run:
 - S8
 - S12
 surfaces-not-checked: []
-questions-asked: 64
+questions-asked: 65
 derived:
 - profile-own-heavy
 top-actions:
@@ -279,6 +279,9 @@ question-packets:
   SOC manager:
   - key: containment-pre-authorized-broad
     why: believed only
+  collaboration-suite administrator:
+  - key: meeting-notetaker-policy-unset
+    why: not checked
   identity team:
   - key: ai-gateway-absent
     why: not checked
