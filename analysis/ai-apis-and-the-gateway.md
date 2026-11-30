@@ -6,7 +6,7 @@ surfaces: [S5, S7, S8, S9]
 pins:
   - "CISA KEV catalogVersion 2026.11.09"
   - "MCP specification 2026-07-28"
-  - "OCSF 1.9.0"
+  - "OCSF 1.10.0 (re-read at release commit 2d20903 on 2026-11-30; lab run R6 wrote 1.9.0 records)"
   - "OWASP API Security Top 10 2023"
   - "CoSAI secure-ai-tooling 622605a1"
 summary-section: "Summary for the review"
@@ -156,6 +156,7 @@ It does not mean a KEV-listed product should be avoided as a category, since the
 - 2026-11-24: the Summary's thesis now says what the KEV record and the lab show (exploited products; a tool error inside a successful response), the logging bullet separates the SDK result (B) from the gateway extension (D), an egress-deny action and a key-custody clause were added, and the default-state table gained the Vertex request-response row and the `bedrock-mantle` note that `configure-before-you-buy.md` carries, with both documents now naming the Azure page the same way. The `replication` value on each measurement claim is `same-host`, because each run's verifier re-ran it on the original host.
 - The OWASP API mapping is one author's reading and has not been reviewed by a second reader.
 - 2026-11-29: the crown-jewel action gained the clause on test, playground and custom-code endpoints, the KEV paragraph gained the fourth LiteLLM entry from catalogVersion 2026.11.27 and the vendor advisory (both read 2026-11-29), and the section "Which layer the egress record covers" and two gaps were added at Tier D; the action's tier label is unchanged, no routing row moves, and the pin stays at 2026.11.09 because only the LiteLLM entries were re-read.
+- 2026-11-30: OCSF revalidation after the 1.10.0 release. This document makes no OCSF schema claim of its own and cites the schema for the R6 bench, whose synthetic records were 1.9.0 and stay described that way; the release adds `ai_capability` and `ai_status` to `ai_operation` and leaves `message_context`, which carries the token counts the metadata tier keeps, unchanged (re-read at `2d20903`). The pin moves to 1.10.0, no number changes, and `last-verified` does not move.
 
 ## Sources
 
@@ -166,7 +167,7 @@ Tier A
 - Model Context Protocol specification 2026-07-28, changelog and basic/authorization, read 2026-11-09, https://modelcontextprotocol.io/specification/2026-07-28
 - OWASP API Security Top 10 2023, read 2026-11-09, https://api-security.owasp.org/editions/2023/en/0x11-t10
 - CoSAI, secure-ai-tooling risk map, commit 622605a1, `risk-map/yaml/components.yaml`, `risks.yaml`, `controls.yaml`, read 2026-11-09, https://github.com/cosai-oasis/secure-ai-tooling
-- OCSF 1.9.0 schema, https://schema.ocsf.io
+- OCSF schema, https://schema.ocsf.io, 1.9.0 for the R6 records; the 1.10.0 release, https://github.com/ocsf/ocsf-schema/releases/tag/1.10 (commit `2d20903`), read 2026-11-30
 
 Tier B, vendor documentation of what a feature does (all read 2026-11-09 unless dated otherwise)
 

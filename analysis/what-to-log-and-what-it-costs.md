@@ -4,7 +4,7 @@ convergence: single-source
 applies-to-signals: [content-channel-off, content-channel-on, prompt-capture-tier-none, prompt-capture-tier-metadata, prompt-capture-tier-hash, prompt-capture-tier-delta, prompt-capture-tier-full]
 surfaces: [S2, S4, S5, S7, S8, S9, S10]
 pins:
-  - "OCSF 1.9.0"
+  - "OCSF 1.10.0 (message_context and ai_operation re-read at release commit 2d20903 on 2026-11-30; lab run R6 wrote 1.9.0 records)"
 summary-section: "Summary for the review"
 last-verified: 2026-11-10
 revalidate-by: 2027-01-08
@@ -49,7 +49,7 @@ Keeping full prompt text is cheap in object storage and expensive everywhere els
 
 ## Why this matters
 
-Agent telemetry is the first log source I've worked with where the most forensically useful fields are also the largest and the most privacy-exposed, because the prompt, the tool arguments and outputs and the delegation chain are the record of intent, and they are also where pasted secrets and personal data live. OCSF 1.9.0 gave that record a standard home, the `ai_operation` profile with a `message_context` object whose `prompt_text` is "the verbatim instruction, query, or context" given to the model (Tier A, OCSF 1.9.0 schema, read 2026-11-09), so "should we keep the prompt" has become a column a pipeline either populates or leaves null. The instinct I hear most is to log metadata, drop the text and call it a cost decision. The lab measured whether the cost half of that holds, and it mostly doesn't, which moves the decision to where it belongs.
+Agent telemetry is the first log source I've worked with where the most forensically useful fields are also the largest and the most privacy-exposed, because the prompt, the tool arguments and outputs and the delegation chain are the record of intent, and they are also where pasted secrets and personal data live. OCSF 1.9.0 gave that record a standard home, the `ai_operation` profile with a `message_context` object whose `prompt_text` is "the verbatim instruction, query, or context" given to the model (Tier A, OCSF 1.9.0 schema, read 2026-11-09, and unchanged in 1.10.0 at the release commit `2d20903`, re-read 2026-11-30), so "should we keep the prompt" has become a column a pipeline either populates or leaves null. The instinct I hear most is to log metadata, drop the text and call it a cost decision. The lab measured whether the cost half of that holds, and it mostly doesn't, which moves the decision to where it belongs.
 
 The default state of the platforms is already metadata. The content channel is a second, separately enabled path on almost every sanctioned surface, and `analysis/telemetry-by-surface.md` carries the full table; the rows below are the ones this doc leans on.
 
@@ -128,11 +128,12 @@ It does not mean storage is free, because the bill excludes SIEM ingest licensin
 - The price claim revalidates earlier than the byte claims because AWS list prices were read 2026-06-10. Every lab source is cited at lab master commit `91e44df`, which carries the runs.
 - 2026-11-24: the T2 claim in `measurement-claims` now carries the run date (2026-11-10 UTC) and the revalidation date used in `telemetry-by-surface.md`, which is the claim's home; the two had carried different dates. The same day the US sentence under "What this does not mean" was replaced by a pointer to the law document, which is where this repo's reading of non-EU law lives, and a content-store protection action and the purpose of the hash tier were added to the summary.
 - The trigger list, the buffer design and the reconstruction rule are my judgement as of 2026-11-10 and carry Tier D until a bench closes the gaps above.
+- 2026-11-30: OCSF revalidation after the 1.10.0 release (2026-11-20). The `message_context` object, the `prompt_text` description quoted above and the `ai_operation` profile's 1.9.0 attributes were re-read at the release commit `2d20903` and are unchanged; 1.10.0 adds `ai_capability` and `ai_status` to the profile, which this document does not rely on. The pin moves to 1.10.0, the R6 records stay described as 1.9.0 because that is what the run wrote, no tier or number changes, and `last-verified` does not move.
 
 ## Sources
 
 Tier A
-- OCSF 1.9.0 schema, `message_context` object and `ai_operation` profile, schema.ocsf.io, read 2026-11-09.
+- OCSF 1.9.0 schema, `message_context` object and `ai_operation` profile, schema.ocsf.io, read 2026-11-09; re-read in 1.10.0 at https://github.com/ocsf/ocsf-schema/tree/1.10 (commit `2d20903`) on 2026-11-30, with the `message_context` attributes and the `prompt_text` description unchanged.
 - Regulation (EU) 2016/679, Recital 49 and Articles 5, 6(1)(f), 17, EUR-Lex CELEX 32016R0679, read 2026-11-09.
 - Bărbulescu v. Romania, ECtHR Grand Chamber, application 61496/08, 5 September 2017, §121, HUDOC item 001-177082.
 - Garfinkel, "De-Identification of Personal Information", NIST IR 8053, 2015, 10.6028/NIST.IR.8053, §3.2.

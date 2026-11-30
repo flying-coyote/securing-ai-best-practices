@@ -5,7 +5,7 @@ applies-to-signals: [audit-always-fetch, profile-override-own-by-mandate, profil
 surfaces: [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13]
 pins:
   - "CoSAI secure-ai-tooling risk-map @ 622605a1"
-  - "MITRE ATLAS v2026.10"
+  - "MITRE ATLAS v2026.11"
   - "OCSF 1.10.0"
   - "MCP specification 2026-07-28"
   - "CISA KEV catalogVersion 2026.11.09"
@@ -198,6 +198,7 @@ The sequence is not a maturity score, and a regulated organization that owns a s
 - Revalidate-by is about two and a half months out, inside the three-month ceiling for ATLAS-dependent documents, because ATLAS releases and the 2026-12-02 trigger fall inside the window and this is one of the four documents every review reads. The three AI Act dates in the trigger table were read at the Official Journal text on 2026-11-24; the same amendment puts a second event on 2026-12-02 that the table does not carry, the start of application of the new Article 5(1) points (ba) and (bb) with Article 5(1a) and (1b) (Art. 113, third paragraph, point (a)), which I have not analysed. Products in the trigger table are examples of a trigger kind; nothing here says any named organization runs any product.
 - 2026-11-24: CJEU C-65/23 is cited for a Tier D reading, and the judgment itself has not been read at the primary; the 2026-11-10 check of it was by a second model only (`VERIFICATION-LOG.md`).
 - 2026-11-29: the LiteLLM count in row 7 moved from three to four after a read of the CISA KEV feed at catalogVersion 2026.11.27 on 2026-11-29 (the fourth entry, CVE-2026-40217, was added 2026-11-18). That entry met the re-decision trigger this document listed for a fourth LiteLLM entry, which reopens rows 1, 5 and 14 of the decision table; those rows were not re-read for this correction, so the re-read stays due, and the trigger's Event cell now names a further entry. `last-verified` does not move.
+- 2026-11-30: ATLAS revalidation after v2026.11 (2026-11-27). This document cites no ATLAS technique, mitigation or case-study ID (checked by grep, and `routing.yaml` carries none either), and its two ATLAS statements still hold: a mapping is a cross-reference rather than a detection result, and ATLAS has shipped about monthly (v2026.08 to v2026.11 on 2026-09-01, 2026-09-15, 2026-10-28 and 2026-11-27, read from the atlas-data release list). The pin moves to v2026.11 and `last-verified` does not move.
 
 ## Sources
 
@@ -210,7 +211,7 @@ Tier A
 - CISA Known Exploited Vulnerabilities catalog, catalogVersion 2026.11.09: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
 - OCSF schema 1.9.0: https://schema.ocsf.io/; 1.10.0 release notes and `categories.json` at the release commit `2d20903` (no AI category or agent class), https://github.com/ocsf/ocsf-schema/releases/tag/1.10, read 2026-11-24
 - MCP specification 2026-07-28: https://modelcontextprotocol.io/specification
-- MITRE ATLAS v2026.10: https://atlas.mitre.org/
+- MITRE ATLAS v2026.11 (released 2026-11-27): https://atlas.mitre.org/; the atlas-data release list, https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11, read 2026-11-30
 
 These five moved from Tier B on 2026-11-24 to match `evidence-tiers.md`, which grades open framework projects and a government catalogue read whole at A.
 
