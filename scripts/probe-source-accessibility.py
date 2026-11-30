@@ -12,6 +12,10 @@ newest commit that touches the pinned file (has it moved?):
 
   MITRE ATLAS              pinned release page; newest atlas-data release tag
   OCSF                     pinned release page; newest ocsf-schema release tag
+                           (OCSF tagged release 1.10.0 as `1.10`, so a tag that
+                           names the pinned release with trailing zero parts
+                           dropped counts as the pin, for the page and for the
+                           moved test, and is written in the pin's own form)
   MCP specification        the pinned revision's specification page
   CoSAI secure-ai-tooling  repository page; whether risk-map/yaml/components.yaml
                            changed between the pinned commit and main
@@ -137,9 +141,47 @@ def same_form(newest: str, pinned: str) -> str:
     return newest
 
 
+def release_key(v: str) -> tuple[int, ...] | None:
+    """Numeric release parts with trailing zero parts dropped, so '1.10' and
+    '1.10.0' compare equal while 'v2026.10' and 'v2026.1' stay different; None
+    for anything that is not dot-separated numbers."""
+    parts = v[1:] if v[:1] == "v" and v[1:2].isdigit() else v
+    if not re.fullmatch(r"\d+(\.\d+)*", parts):
+        return None
+    nums = [int(x) for x in parts.split(".")]
+    while len(nums) > 1 and nums[-1] == 0:
+        nums.pop()
+    return tuple(nums)
+
+
+def same_release(a: str, b: str) -> bool:
+    """Equal, or the same numeric release written two ways (OCSF tagged 1.10.0
+    as `1.10`, while the pin says 1.10.0)."""
+    ka, kb = release_key(a), release_key(b)
+    return a == b or (ka is not None and ka == kb)
+
+
+def tag_forms(ver: str) -> list[str]:
+    """The pinned version, then the same release with trailing '.0' parts
+    dropped, which is how an upstream that tags `1.10` names release 1.10.0."""
+    forms = [ver]
+    short = ver
+    while re.search(r"\d\.0$", short):
+        short = short[:-2]
+        forms.append(short)
+    return forms
+
+
 def probe(name: str, ver: str, spec: dict) -> dict:
     row = {"name": name, "pinned": ver, "page": spec["page"].format(ver=ver)}
     code = http_status(row["page"])
+    if classify(code) == "broken" and "release_repo" in spec:
+        for alt in tag_forms(ver)[1:]:
+            alt_page = spec["page"].format(ver=alt)
+            alt_code = http_status(alt_page)
+            if classify(alt_code) != "broken":
+                row["page"], code = alt_page, alt_code
+                break
     row["http"] = code
     row["page_state"] = classify(code)
     row["newest"] = None
@@ -149,7 +191,7 @@ def probe(name: str, ver: str, spec: dict) -> dict:
     try:
         if "release_repo" in spec:
             tag = gh_api(f"repos/{spec['release_repo']}/releases/latest")["tag_name"]
-            row["newest"] = same_form(tag, ver)
+            row["newest"] = ver if same_release(tag, ver) else same_form(tag, ver)
             row["moved"] = row["newest"] != ver
         elif "commit_path" in spec:
             repo, branch, path = spec["commit_path"]

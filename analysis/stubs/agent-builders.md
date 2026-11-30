@@ -83,6 +83,7 @@ A blocked connector or an authenticated channel does not make an agent safe to r
 - The ai-config-pointers set is a separate repository, the platforms layer beside this one (Decision 12), and it is not yet public, so this document calls it forthcoming and carries no link to it; its pages will be linked, never copied, once it has a public address.
 - The CoSAI control descriptions are paraphrased, and the KEV count was re-derived from catalogue 2026.11.09 on 2026-11-10.
 - 2026-11-24: this document is frozen reference under the maintained-core split proposed in `revalidation-and-pins.md` ("Maintained and frozen documents"), so it no longer carries `revalidate-by` and its `measurement-claims` dates are reported rather than gated; any offset reasoning above applies again if it rejoins the maintained core.
+- 2026-11-30: case studies CS0070 and CS0057 are identical, field for field, in the v2026.10 and v2026.11 ATLAS YAML release assets, so the incident paragraph holds on v2026.11; this document is frozen, so its pin stays at v2026.10 and `last-verified` does not move.
 
 ## Sources
 

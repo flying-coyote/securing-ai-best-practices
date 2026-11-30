@@ -151,6 +151,13 @@ def test_probe_tally() -> None:
     check("refused=1" in line, "probe: a planted 403 counts as refused, which keeps the issue open", line)
     line = mod.tally_line([not_pinned])
     check("unknown=1" in line, "probe: a probe with no pin counts as unknown", line)
+    check(mod.same_release("1.10", "1.10.0") and mod.same_release("v1.9.0", "1.9.0"),
+          "probe: a release tagged without its trailing zero part (OCSF `1.10`) counts as the 1.10.0 pin")
+    check(not mod.same_release("v2026.10", "v2026.1") and not mod.same_release("1.1", "1.10")
+          and not mod.same_release("1.11", "1.10.0"),
+          "probe: different releases stay different (v2026.10 is not v2026.1, 1.11 is past 1.10.0)")
+    check(mod.tag_forms("1.10.0") == ["1.10.0", "1.10"] and mod.tag_forms("v2026.10") == ["v2026.10"],
+          "probe: the pinned page falls back to the short tag form only when the pin ends in .0")
     wf = (ROOT / ".github" / "workflows" / "checks.yml").read_text(encoding="utf-8")
     check("fields('source-urls-probed')" in wf and "'unknown'" in wf and "expired-claims" in wf,
           "probe: the standing issue reads both tally lines by name, unknown included, and the expiry tally")

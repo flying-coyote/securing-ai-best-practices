@@ -10,7 +10,7 @@ applies-to-signals:
   - content-lands-laptop
 surfaces: [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13]
 pins:
-  - "OCSF 1.9.0"
+  - "OCSF 1.10.0 (release notes and ai_operation re-read at release commit 2d20903 on 2026-11-30)"
 summary-section: "Summary for the review"
 last-verified: 2026-11-10
 revalidate-by: 2027-03-09
@@ -131,7 +131,7 @@ The table is also not a ranking. A platform with more cells filled is not the mo
 
 ## Gaps
 
-- **Gap: G1, mapped A-grade interactions**. Only the Claude Code half of a real interaction has been captured; what an assistant audit record (Purview `CopilotInteraction`) and a managed-platform invocation record (Bedrock `ModelInvocationLog`) look like once mapped to OCSF 1.9.0 `ai_operation`, and what each loses, is unmeasured. **Needs**: a pre-registered capture of one scripted interaction from a licensed Microsoft 365 tenant and a Bedrock lab account, mapped with the same rubric and independently verified.
+- **Gap: G1, mapped A-grade interactions**. Only the Claude Code half of a real interaction has been captured; what an assistant audit record (Purview `CopilotInteraction`) and a managed-platform invocation record (Bedrock `ModelInvocationLog`) look like once mapped to OCSF 1.10.0 `ai_operation`, and what each loses, is unmeasured. **Needs**: a pre-registered capture of one scripted interaction from a licensed Microsoft 365 tenant and a Bedrock lab account, mapped with the same rubric and independently verified.
 - **Gap: G4, Foundry content in RequestResponse**. Whether Foundry's `RequestResponse` resource log carries prompt text rests on the absence of a documented field and a third-party integration's reading. **Needs**: a one-hour pre-registered capture of a diagnostic log on a lab Foundry resource.
 - **Gap: G21, unreadable primaries**. The ChatGPT Enterprise rows rest on secondary sources because OpenAI's Compliance API help article and enterprise announcement returned HTTP 403, and so does the Salesforce session-tracing default; the Claude Enterprise Compliance API retention figure, Okta's System Log retention and the current Foundry tracing content-recording default were not read directly either. **Needs**: a desk pass that reads each page directly and updates the rows with a new last-checked date.
 - **Gap: Vertex request-response logging status and measurement**. The feature carried a Pre-GA banner on 2026-11-09 and the lab's Vertex arm did not run. **Needs**: a re-read when the banner changes, and the Vertex arm of the platform-telemetry bench run on a billing-enabled lab project.
@@ -147,12 +147,13 @@ The table is also not a ranking. A platform with more cells filled is not the mo
 - 2026-11-24: S1 was regraded from D / E to C / E, because the surface's best record is the SaaS app's own audit trail, which the ladder grades C where it is admin-only or lacks a usable caller (Salesforce's generative AI audit collection, once switched on, would reach A for that one product). This is my judgement (Tier D) and is flagged for the maintainer. The managed-settings lock in the summary is now labelled unmeasured, matching the managed-tier gap in `tamper-evident-record.md`; the Gemini Enterprise row now says the default is not stated in words, and this table is the home for that default, which `saas-embedded-ai-and-vendor-terms.md` links.
 - Microsoft's `ModelTransparencyDetails` field is described inconsistently on its own page (one section says model name is not available for Microsoft 365 Copilot, a later one says it is when a user picks a model), so the table does not claim the record names the model; test a tenant before relying on either reading.
 - 2026-11-29: one Tier D sentence was added after the managed-platform paragraph, saying the owned invocation record and the vendor-side transcript are alternatives on that path; no grade, lab number or routing row changed, and `last-verified` does not move.
+- 2026-11-30: OCSF revalidation after the 1.10.0 release, read at the release notes and the commit `2d20903`. This document's OCSF claims are the absence of native OCSF emission in the sources read (Tier D, which a schema release does not touch) and the G1 gap, whose mapping target now names 1.10.0, the release a new capture would map to; 1.10.0 adds `ai_capability` and `ai_status` to `ai_operation` and removes nothing from it. The pin moves to 1.10.0, no grade changes, and `last-verified` does not move.
 
 ## Sources
 
 Tier A
 
-- OCSF 1.9.0 schema and changelog, https://schema.ocsf.io and https://github.com/ocsf/ocsf-schema/blob/main/CHANGELOG.md, read 2026-11-09.
+- OCSF 1.9.0 schema and changelog, https://schema.ocsf.io and https://github.com/ocsf/ocsf-schema/blob/main/CHANGELOG.md, read 2026-11-09; OCSF 1.10.0 release notes, https://github.com/ocsf/ocsf-schema/releases/tag/1.10 (commit `2d20903`), read 2026-11-30.
 - Gruber and Hilgert, "Foundations for Investigations of Agentic AI Systems from the Forensic Analysis of OpenClaw", Digital Threats: Research and Practice (ACM), 2026, doi:10.1145/3848419.
 - Mireshghallah et al., "Trust No Bot: Discovering Personal Disclosures in Human-LLM Conversations in the Wild", COLM 2024, arXiv:2407.11438.
 
