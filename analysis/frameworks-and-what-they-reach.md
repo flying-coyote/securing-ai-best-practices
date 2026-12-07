@@ -149,9 +149,13 @@ NIST AI RMF 1.0 (NIST AI 100-1, January 2023) organizes AI risk management into 
 
 NIST's adversarial machine learning taxonomy, AI 100-2 E2025 (final 2025-03-24, with a corrected PDF on 2025-04-01), is the one NIST text in this set that names attacks rather than governance outcomes, and its generative AI part gives a shared vocabulary that the other frameworks do not: supply chain attacks with data and model poisoning (§3.2), direct prompting attacks, which include jailbreaks (§3.3), indirect prompt injection (§3.4) and the security of agents (§3.5), with the attack classes of §3.2 to §3.4 carrying `NISTAML` identifiers and §3.5 a short discussion of agent security (Tier A, read at nvlpubs.nist.gov 2026-11-17). It is a taxonomy and terminology rather than a control set, so it reaches the naming of a finding and not whether anything would catch it, and CSRC lists a successor, NIST SP 2400-102 E2026, as an initial public draft published 2026-11-09 with comments due 2026-12-18 (Tier A, CSRC, read 2026-11-17). [revalidation-and-pins.md](revalidation-and-pins.md) pins E2025 and records the draft going final as a reopen trigger.
 
+For mapping depth, AI 600-1 is usable at the level of its suggested actions, each carrying an identifier of the form GV-1.1-001 (function, subcategory, then a sequence number), and my count from the PDF text is 198 action rows (GV 57, MP 39, MS 59, MG 43), which anyone can repeat but which depends on the text extraction not dropping a row (Tier A for the document, D for the count, read 2026-12-07 at nvlpubs.nist.gov). A mapping at that level says which action a control answers and still says nothing about whether it fires.
+
 ### ISO/IEC 42001
 
 ISO/IEC 42001:2023 is a certifiable management-system standard for AI, adopted in Europe as EN ISO/IEC 42001:2026, valid from 2026-04-01, which a national body's catalogue lists with ISO/IEC 42001:2023 as its base document (Tier A for the standard, C for the adoption note, read from that catalogue because iso.org returned 403; I have not confirmed the adoption is textually identical). A certificate supports the claim that an AI management system is run and audited within its stated scope, and says nothing about technical coverage, much as an ISO/IEC 27001 certificate says nothing about whether a given detection fires. The review should read the scope statement before crediting a certificate to a surface, as [saas-embedded-ai-and-vendor-terms.md](saas-embedded-ai-and-vendor-terms.md) asks of vendors.
+
+For mapping depth, the standard's Annex A is the control set to map to, and a public secondary description counts 38 controls in nine areas numbered A.2 to A.10 under ten control objectives; the standard itself is paywalled and iso.org returned 403, so I have not read the annex and hold this at Tier B (a secondary source, GAICC, read 2026-12-07). Controls are selected through the Statement of Applicability, so a mapping should record which Annex A controls the organization selected before it credits any of them.
 
 ### CoSAI secure-ai-tooling
 
@@ -185,6 +189,7 @@ The counts have limits. The incident weights are ATLAS-only, 27 incidents, and s
 ## Notes
 
 - 2026-11-10: `surfaces` lists all thirteen because no surface's `enables` list in `routing.yaml` names a frameworks-family key, and framework alignment applies to whichever surfaces an organization runs.
+- 2026-12-07: the AI 600-1 action-row count and the ISO/IEC 42001 Annex A depth paragraph were added from the NIST PDF and one secondary description, read that day; this document is frozen, so each addition carries its own read date and `last-verified` and the Frozen banner do not move.
 - 2026-11-10, revised 2026-11-24: `revalidate-by` is two months out because the document cites ATLAS IDs and counts, more of them than any other document here, so it takes the earliest slot when the ATLAS-dependent documents were spread across January and early February 2027 to keep them from expiring in one week.
 - 2026-11-10: M1 ran as a partial run (grader complete, adjudication refused at a quota floor), so it sits beside the 55.5% without lifting it out of Tier D; whether a partial M1 is enough is a maintainer decision, not taken here.
 - 2026-11-10: lab citations point at sdw-lab-benchmarks master at 91e44df; the crosswalk is cited at 65cdab0, its initial public release.
@@ -215,6 +220,7 @@ Tier A
 
 Tier B, first-party lab work and datasets
 
+- GAICC, "ISO 42001 Annex A controls", https://gaicc.org/blog/iso-42001-annex-a-controls/, a secondary description of a paywalled standard, read 2026-12-07 (Tier B, secondary).
 - sdw-lab-benchmarks at 91e44df, `atlas-ocsf-observables/` (R1), `m1-r1-blind-regrade/` (M1) and `t4-interdiction/` (T4), each with RESULTS.md and VERIFICATION.md, https://github.com/flying-coyote/sdw-lab-benchmarks; R1 and T4 on one host over synthetic backgrounds, M1 a blind re-grade by one model (Gemini 3.8 Flash, three passes), pre-registrations frozen by the agent and not reviewed by the maintainer, all VERIFIED-WITH-FIXES, M1 partial.
 - atlas-d3fend-crosswalk at 65cdab0, README, crosswalk CSVs and `VERSION-DIFF-2026-11.md`, https://github.com/flying-coyote/atlas-d3fend-crosswalk (MIT); upstream coordination at https://github.com/d3fend/d3fend-ontology/issues/606.
 - My overlap counts over the ATLAS and ATT&CK release files, re-derivable by anyone from the public YAML and bundles (incident step splits re-derived 2026-11-24).
