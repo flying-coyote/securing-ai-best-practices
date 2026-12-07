@@ -47,6 +47,8 @@ CoSAI names the risk as Sensitive Data Disclosure and notes that agentic systems
 
 Two points from the vendor text change how a review should read these rows. Microsoft documents both interim controls as temporary and says neither changes permissions, so a user who already has access keeps it and an open document can still be summarised (Tier B, Restricted Content Discovery page, read 2026-11-10). And because Restricted SharePoint Search can no longer be newly enabled, a "No" on `restricted-search-unset` in a Microsoft tenant now points at Restricted Content Discovery and the licence it needs.
 
+A permissions mistake is not the only way grounded retrieval exposes data. EchoLeak, CVE-2025-32711, was an AI command injection in Microsoft 365 Copilot that NVD scores 9.3 under Microsoft's CVSS 3.1 vector and 7.5 under NVD's own (published 2025-06-11, Tier A for the record), and the academic write-up describes one crafted email chaining a classifier bypass, reference-style Markdown that evaded link redaction, auto-fetched images and an allowed Teams proxy to reach exfiltration without user action (Tier B as a preprint, arXiv 2509.10540, submitted 2025-09-06, both read 2026-12-07). That is the case for treating the assistant as an egress path as well as a reader, which a permissions cleanup does not address. The delay figure in the Restricted Content Discovery row is also narrower than it reads: Microsoft says that on sites over 500,000 items an update "could take more than a week" to be reflected in search and Copilot, which describes the setting taking effect and says nothing about how long a corrected permission takes to show up in answers, so I would not borrow it as a propagation time. To get that number, measure permission propagation in a non-production tenant (change a permission, then record how long the assistant takes to stop citing or start citing the item), and label any production window as my estimate (Tier D) rather than reusing the Microsoft figure. For the default oversharing report, sites outside the top 100 need an assessment of their own, and I would pair that with the canary tests this family's gap names, at the level of asserting which planted item an assistant returns to a low-privilege user and which it does not (Tier D).
+
 The fuller rows (console paths, licence wording, routing to a SIEM) will be in the Microsoft 365 Copilot, Microsoft Purview and Google Workspace pages of the forthcoming ai-config-pointers set, a separate repository that is not yet public and is not linked here until it is.
 
 ## What this does not mean
@@ -61,12 +63,20 @@ It does not mean the assistant leaks data a user could not otherwise open, since
 
 - Convergence stays `single-source` because no published standard at the pinned commit prescribes a grounding-source permissions review; the CoSAI controls are adjacent, not prescriptive.
 - No `measurement-claims` rows, because the family has no lab result; the vendor defaults above are dated table rows, not re-runnable claims.
+- 2026-12-07: the paragraph on EchoLeak, the propagation-time caveat and the measurement approach was added from the NVD record, arXiv 2509.10540 and the Restricted Content Discovery and DSPM pages, each read on that date; it adds no signal or grade, so `last-verified` does not move.
 - `revalidate-by` is about four months out because one row is a control Microsoft is retiring, with new enablement already blocked, the DSPM row is documented on a classic page that Microsoft says a new DSPM replaces, and vendor defaults move on release cycles.
 
 ## Sources
 
 Tier A
 - CoSAI, secure-ai-tooling `risk-map/yaml/controls.yaml` and `risks.yaml` at commit `622605a1`, https://github.com/cosai-oasis/secure-ai-tooling (controlAgentPluginPermissions, controlUserDataManagement, riskSensitiveDataDisclosure).
+
+- NIST NVD, CVE-2025-32711, https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-32711, read 2026-12-07.
+
+
+Tier B, preprint
+
+- Reddy and Gujral, "EchoLeak: The First Real-World Zero-Click Prompt Injection Exploit in a Production LLM System", arXiv 2509.10540, https://arxiv.org/abs/2509.10540, a preprint read at the abstract on 2026-12-07.
 
 Tier B (vendor documentation of what a feature does; all read 2026-11-10)
 - Microsoft Learn, "Data, Privacy, and Security for Microsoft Copilot", https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy

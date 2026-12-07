@@ -2,7 +2,7 @@
 
 One dossier per source the analysis documents rely on: what it is, who publishes it, its evidence tier, the version or date this repo is pinned to, which documents cite it, and when it was last checked. The tier rules are in `CONTRIBUTING.md` and `analysis/evidence-tiers.md`. Upstream, the [security-data-literature-review](https://github.com/flying-coyote/security-data-literature-review) is the broader bibliography, and a dossier here cites its entry where one exists rather than repeating it.
 
-Last curated: 2026-11-29, when the sources cited by the dated 2026-11-27 notes and rows were added (vendor advisories, a CERT/CC note, the Claude Code changelog, three vendor pages, two Commission pages and two BSI pages) and the MITRE ATLAS, CISA KEV and ISO/IEC 42001 dossiers took the new pins and the BSI catalogue read; each new entry carries the read date its citing document records and says what was not read. On 2026-11-24 the four research, preprint, practitioner and vendor-claim tables gained a "Last checked" column, the abstract-only and unnoted rows were added to Unverified, and the CoSAI Agentic IAM dossier's §5.1 note was brought in line with its citing document; no source was re-read for this pass. The file began as a first fill on 2026-11-10, built from the Sources section of each routable document and stub (the README's count line gives how many), first for the documents of the initial draft and then, on the same date, for those written after them, so a dossier's "Last checked" is the read date the citing document records and not a fresh fetch for this file. In the four tables that gained the column on 2026-11-24, a date appears only where the row or the citing document's Sources entry records one, and "not recorded" means neither does, which says nothing either way about whether the source was read; those rows are the first candidates for the next curation pass. Entries added on 2026-11-17 (the MCP Security Best Practices page, two CoSAI Workstream 4 papers, NIST AI 100-2 E2025 and its successor draft, and three model-vendor guidance pages) were each read at the publisher on that date. Cross-references to literature-review entries are not added yet. Document paths below drop the `analysis/` prefix, and a stub is written `stubs/<name>`.
+Last curated: 2026-12-07, when the sources behind the 2026-12-07 Notes were added; earlier curation 2026-11-29, when the sources cited by the dated 2026-11-27 notes and rows were added (vendor advisories, a CERT/CC note, the Claude Code changelog, three vendor pages, two Commission pages and two BSI pages) and the MITRE ATLAS, CISA KEV and ISO/IEC 42001 dossiers took the new pins and the BSI catalogue read; each new entry carries the read date its citing document records and says what was not read. On 2026-11-24 the four research, preprint, practitioner and vendor-claim tables gained a "Last checked" column, the abstract-only and unnoted rows were added to Unverified, and the CoSAI Agentic IAM dossier's §5.1 note was brought in line with its citing document; no source was re-read for this pass. The file began as a first fill on 2026-11-10, built from the Sources section of each routable document and stub (the README's count line gives how many), first for the documents of the initial draft and then, on the same date, for those written after them, so a dossier's "Last checked" is the read date the citing document records and not a fresh fetch for this file. In the four tables that gained the column on 2026-11-24, a date appears only where the row or the citing document's Sources entry records one, and "not recorded" means neither does, which says nothing either way about whether the source was read; those rows are the first candidates for the next curation pass. Entries added on 2026-11-17 (the MCP Security Best Practices page, two CoSAI Workstream 4 papers, NIST AI 100-2 E2025 and its successor draft, and three model-vendor guidance pages) were each read at the publisher on that date. Cross-references to literature-review entries are not added yet. Document paths below drop the `analysis/` prefix, and a stub is written `stubs/<name>`.
 
 ## How a dossier reads
 
@@ -98,7 +98,7 @@ The sources several documents share get a full dossier. Sources a single documen
 - Tier: B as cited
 - Pinned: release of 2025-12-09
 - URL: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
-- Cited by: revalidation-and-pins, frameworks-and-what-they-reach
+- Cited by: revalidation-and-pins, frameworks-and-what-they-reach, mcp-servers-and-manifest-drift (ASI04, read 2026-12-07)
 - Last checked: 2026-11-09
 
 ### NIST AI Risk Management Framework 1.0 (NIST AI 100-1)
@@ -116,7 +116,7 @@ The sources several documents share get a full dossier. Sources a single documen
 - Tier: A
 - Pinned: July 2024
 - URL: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
-- Cited by: stubs/ai-you-ship, frameworks-and-what-they-reach, revalidation-and-pins (pinned there since 2026-11-17)
+- Cited by: stubs/ai-you-ship, frameworks-and-what-they-reach, revalidation-and-pins (pinned there since 2026-11-17); action-ID and row counts in frameworks-and-what-they-reach (2026-12-07, my extraction, Tier D)
 - Last checked: 2026-11-17 (nist.gov landing page "Created July 26, 2024, Updated April 8, 2026"; PDF re-read)
 - Notes: actions MS-2.7-007, MS-4.2-001, MG-3.1-004, MG-4.1-002 and MG-4.3-001 to -003; thin on output handling as a software-integration problem, so the stub reads OWASP first for that signal.
 
@@ -152,7 +152,7 @@ The sources several documents share get a full dossier. Sources a single documen
 - Tier: A
 - Pinned: 1.10.0 (release `1.10`, published 2026-11-20, commit `2d20903`; the `v1.10.0` tag sits on the next commit, `9695d9b`, a post-release bump to 1.11.0-dev with no schema change), for `ai_capability`, `ai_status`, `delegation`, `ai_agent` and `ai_model` in landing-ai-events-in-ocsf, mcp-servers-and-manifest-drift, agent-identity-and-delegation, models-you-hold, fine-tuned-model-is-a-data-store and decision-sequence; 1.10.0 also pins what-to-log-and-what-it-costs, telemetry-by-surface and ai-apis-and-the-gateway since their re-read on 2026-11-30; 1.9.0 (2026-08-03) still pins the frozen documents that read `record_integrity`, `metadata` and the lab runs' records against it; main was read at `d1cbd61` (1.10.0-dev) on 2026-11-10 and first at `6461440`, and the AI objects' attribute sets at `d1cbd61` match the release apart from the added `ai_agent.uuid`
 - URL: https://schema.ocsf.io/ and https://github.com/ocsf/ocsf-schema
-- Cited by: telemetry-by-surface, what-to-log-and-what-it-costs, decision-sequence, reading-vendor-claims, revalidation-and-pins, build-buy-and-the-high-priest (pin), models-you-hold (`ai_model`), landing-ai-events-in-ocsf, telemetry-is-an-injection-surface (`metadata`), tamper-evident-record (`record_integrity`), incumbent-tool-coverage, frameworks-and-what-they-reach, mcp-servers-and-manifest-drift (`ai_capability`), fine-tuned-model-is-a-data-store (`ai_model`), agent-identity-and-delegation (`delegation`), ai-apis-and-the-gateway
+- Cited by: telemetry-by-surface, what-to-log-and-what-it-costs, decision-sequence, reading-vendor-claims, revalidation-and-pins, build-buy-and-the-high-priest (pin), models-you-hold (`ai_model`), landing-ai-events-in-ocsf, telemetry-is-an-injection-surface (`metadata`), tamper-evident-record (`record_integrity`), incumbent-tool-coverage, frameworks-and-what-they-reach, mcp-servers-and-manifest-drift (`ai_capability`), fine-tuned-model-is-a-data-store (`ai_model`), agent-identity-and-delegation (`delegation`), ai-apis-and-the-gateway, agent-identity-and-delegation (`delegation` requirement levels, read 2026-12-07 at the schema page and docs.ocsf.io)
 - Last checked: 2026-11-30
 - Notes: on 2026-11-30 every object, profile and class the repo cites was compared as parsed JSON between tag `1.9.0` and `2d20903` (the release reformatted every file, so a plain diff marks all of them changed); beyond the AI objects, the changes to cited files are `digital_signature.value` (#1709), List (5) and a reworded description on API Activity (#1816), `received_time`, `log_facility` and reworded timing descriptions on `metadata` and `logger`, and `additional_firewall_rules` with reworded descriptions on the Security Control profile (#1786); objects the repo does not cite were not read against the release. The 1.10.0 release notes and the AI objects at `2d20903` read 2026-11-24 with `gh`; #1754 still open and draft at `08d6f53` that day. Issue #1754 read 2026-11-09 for revalidation-and-pins; pull request #1754, the draft AI Agent Activity event class, read at `08d6f53` on 2026-11-10 (open and draft, so Tier B in landing-ai-events-in-ocsf), and merge dates of pull requests #1488, #1641, #1665, #1674, #1704 and #1729 read the same day. The `record_integrity` profile and its objects came in with pull requests #1661 and #1662 (CHANGELOG at v1.9.0).
 
@@ -162,7 +162,7 @@ The sources several documents share get a full dossier. Sources a single documen
 - Tier: A
 - Pinned: revision 2026-07-28
 - URL: https://modelcontextprotocol.io/specification/2026-07-28
-- Cited by: decision-sequence, revalidation-and-pins, mcp-servers-and-manifest-drift (changelog, Authorization, Deprecated features, Security Best Practices), landing-ai-events-in-ocsf (changelog), ai-apis-and-the-gateway (changelog, Authorization), agent-identity-and-delegation (Security Best Practices, Token Passthrough)
+- Cited by: decision-sequence, revalidation-and-pins, mcp-servers-and-manifest-drift (changelog, Authorization, Deprecated features, Security Best Practices), landing-ai-events-in-ocsf (changelog), ai-apis-and-the-gateway (changelog, Authorization), agent-identity-and-delegation (Security Best Practices, Token Passthrough); Authorization and Security Best Practices audience and 403/401 wording in mcp-servers-and-manifest-drift (2026-12-07)
 - Last checked: 2026-11-17 (Security Best Practices and the Authorization page's Dynamic Client Registration note; landing-ai-events-in-ocsf 2026-11-10; the others 2026-11-09)
 - Notes: the Security Best Practices page for revision 2026-07-28 (https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices, which redirects to the `docs/2026-07-28/tutorials/security/` path) has eleven attack and mitigation sections, three of them new over 2025-11-25, and replaces Session Hijacking with State Handle Hijacking because the revision has no protocol-level sessions.
 
@@ -190,12 +190,14 @@ The sources several documents share get a full dossier. Sources a single documen
 | Source | Pinned | URL | Cited by | Last checked | Notes |
 |---|---|---|---|---|---|
 | IETF RFC 8693, OAuth 2.0 Token Exchange | 2020, §4.1 and §5 | https://www.rfc-editor.org/rfc/rfc8693 | agent-identity-and-delegation | 2026-11-09 | the `act` claim |
+| IETF RFC 8707, Resource Indicators for OAuth 2.0 | 2020 | https://www.rfc-editor.org/rfc/rfc8707.html | mcp-servers-and-manifest-drift, agent-identity-and-delegation | 2026-12-07 | audience-restriction SHOULD and the multi-audience warning |
+| IETF OAuth WG, Transaction Tokens, draft-ietf-oauth-transaction-tokens-11 | Internet-Draft, 30 July 2026 | https://datatracker.ietf.org/doc/draft-ietf-oauth-transaction-tokens/ | agent-identity-and-delegation | 2026-12-07 | a draft, so a reopen trigger; the mapping to agent delegation fields is Tier D |
 | IETF RFC 9700, Best Current Practice for OAuth 2.0 Security | 2025, §2.3 and §4.10.1 | https://www.rfc-editor.org/rfc/rfc9700 | agent-identity-and-delegation | 2026-11-09 | |
 | IETF RFC 8785, JSON Canonicalization Scheme | June 2020 | https://www.rfc-editor.org/rfc/rfc8785 | tamper-evident-record | 2026-11-10 | Informational, independent stream |
 | IETF RFC 9162, Certificate Transparency Version 2.0 | December 2021 | https://www.rfc-editor.org/rfc/rfc9162 | tamper-evident-record | 2026-11-10 | Experimental |
 | OWASP API Security Top 10 2023 | 2023 edition | https://api-security.owasp.org/editions/2023/en/0x11-t10 | ai-apis-and-the-gateway | 2026-11-09 | the mapping onto gateway review is Tier D in the document |
 | NVD records for CVE-2025-32434, CVE-2025-1716, CVE-2025-10155, CVE-2024-3660, CVE-2024-34359, CVE-2026-7482 and CVE-2026-22778 | as read | https://nvd.nist.gov/vuln/detail/<CVE-ID> | models-you-hold | 2026-11-10 | |
-| CVE-2025-32711 record | published 2025-06-11 | https://www.cve.org/CVERecord?id=CVE-2025-32711 | incumbent-tool-coverage | 2026-11-09 | B as cited |
+| CVE-2025-32711 record | published 2025-06-11 | https://www.cve.org/CVERecord?id=CVE-2025-32711 | incumbent-tool-coverage, stubs/assistant-oversharing (NVD scores, 2026-12-07) | 2026-11-09 | B as cited |
 | GitHub advisory GHSA-7972-pg2x-xr59 (vLLM, CVE-2026-27893) | published 2026-03-27; affected 0.10.1 to before 0.18.0 | https://github.com/advisories/GHSA-7972-pg2x-xr59 | models-you-hold (Notes only) | 2026-11-27 | Tier B; cited at the GitHub advisory page rather than OSV; the vLLM patch itself was not read |
 | CERT/CC Vulnerability Note VU#915947 (SGLang, CVE-2026-5760) | first published 2026-04-20, revised 2026-04-27 | https://kb.cert.org/vuls/id/915947 | models-you-hold (Notes only) | 2026-11-27 | Tier B; SGLang's current patch status was not checked |
 | Claude Code security advisory GHSA-gfvf-j8jh-jxxw | published 2026-09-29 in the repository; fixed in 2.1.260 | https://github.com/anthropics/claude-code/security/advisories/GHSA-gfvf-j8jh-jxxw | coding-agent-hooks-and-policy | 2026-11-27 | Tier B, vendor advisory; cited at the repository advisory page because it is absent from the global GitHub Advisory Database (not found there on 2026-11-29) |
@@ -345,6 +347,7 @@ This is not legal advice; these dossiers record what was read, not what it means
 | Source | Venue | Identifier | Cited by | Last checked | Notes |
 |---|---|---|---|---|---|
 | Nasr, Carlini et al., "The Attacker Moves Second" | USENIX Security 2026 | arXiv 2510.09023 | reading-vendor-claims, decision-sequence, build-buy-and-the-high-priest, telemetry-is-an-injection-surface | not recorded | figures from arXiv v1 (§5.3, Table 7, App. G.1); authors affiliated with model vendors, flagged in decision-sequence |
+| Łucki et al., "An Adversarial Perspective on Machine Unlearning for AI Safety" | TMLR | arXiv 2409.18025 | fine-tuned-model-is-a-data-store | 2026-12-07 | abstract and quoted sentences read at arXiv; the venue is as the arXiv record lists it |
 | Mireshghallah et al., "Trust No Bot" | COLM 2024 | arXiv 2407.11438 | inventory-and-shadow-ai, prompt-capture-and-the-law, telemetry-by-surface | not recorded | |
 | Zhan, Fang, Panchal and Kang, adaptive attacks on indirect prompt injection defences | Findings of NAACL 2025 | doi:10.18653/v1/2025.findings-naacl.395 | coding-agent-hooks-and-policy, reading-vendor-claims, telemetry-is-an-injection-surface | not recorded | |
 | Debenedetti et al., "Defeating Prompt Injections by Design" (CaMeL) | IEEE SaTML 2026 | doi:10.1109/satml68715.2026.00040 | coding-agent-hooks-and-policy | not recorded | |
@@ -439,6 +442,10 @@ This is not legal advice; these dossiers record what was read, not what it means
 | Yeboah-Duako and Datta, "Permissions on the Loose" | arXiv 2607.02875 | agent-identity-and-delegation | not recorded | |
 | Nian et al., "Auditable Agents" | arXiv 2604.05485 | agent-identity-and-delegation | not recorded | |
 | Prakash, "AIP: Agent Identity Protocol" | arXiv 2603.24775 | agent-identity-and-delegation | not recorded | |
+| Reddy and Gujral, "EchoLeak: The First Real-World Zero-Click Prompt Injection Exploit in a Production LLM System" | arXiv 2509.10540 | stubs/assistant-oversharing | 2026-12-07 | abstract read |
+| Che et al., "Model Tampering Attacks Enable More Rigorous Evaluations of LLM Capabilities" | arXiv 2502.05209 | fine-tuned-model-is-a-data-store | 2026-12-07 | abstract and quoted sentences read |
+| Deeb and Roger (unlearning and fine-tuning recovery) | arXiv 2410.08827 | fine-tuned-model-is-a-data-store | 2026-12-07 | abstract read; 88% figure from the abstract |
+| Anthropic Fellows, neuron-basis applications and theory posts | https://alignment.anthropic.com/2026/neuron-basis-applications/ | fine-tuned-model-is-a-data-store | 2026-12-07 | 14 of 23 models, scoped to the unlearning checkpoints; results cover 8 to 32 billion parameter models |
 
 ## Practitioner and historical sources
 
@@ -499,6 +506,13 @@ Every row here is Tier B for what the product does, read on the date given, and 
 | Google, 2026-11-29 read | Chrome Enterprise and Education Help, "Gemini in Chrome" (answer 16291696, no date on the page) | 2026-11-29 | stubs/browser-agents |
 | Perplexity | "Managing Comet Assistant permissions" (last modified 2026-09-07); "Comet Telemetry" (last modified 2026-09-14) | 2026-11-29 | stubs/browser-agents |
 | BerriAI LiteLLM, security advisory | GHSA-wxxx-gvqv-xp7p, CVE-2026-40217, read through the GitHub repository and global advisory APIs; its patched-version field and description name different releases (1.83.10 and 1.83.11) | 2026-11-29 | ai-apis-and-the-gateway |
+| Postmark (ActiveCampaign) | "Information regarding malicious postmark-mcp package", https://postmarkapp.com/blog/information-regarding-malicious-postmark-mcp-package | 2026-12-07 | mcp-servers-and-manifest-drift |
+| OSV | MAL-2025-47604, https://osv.dev/vulnerability/MAL-2025-47604 (open-ended range from 1.0.16) | 2026-12-07 | mcp-servers-and-manifest-drift |
+| Model Context Protocol project | MCP Registry About and Authentication, https://modelcontextprotocol.io/registry/about and https://modelcontextprotocol.io/registry/authentication | 2026-12-07 | mcp-servers-and-manifest-drift |
+| Anthropic | claude-code-action `docs/security.md`, https://github.com/anthropics/claude-code-action/blob/main/docs/security.md; Claude Code Docs managed MCP (`env` block and URL caveats) | 2026-12-07 | coding-agent-hooks-and-policy, mcp-servers-and-manifest-drift |
+| GitHub | Docs workflow syntax (`permissions`), OpenID Connect, and Copilot cloud agent "Risks and mitigations" | 2026-12-07 (syntax page first 100,000 of about 237,000 characters) | coding-agent-hooks-and-policy |
+| Microsoft | Restricted Content Discovery (updated 2026-10-31), DSPM for AI classic (updated 2026-06-25) and Copilot privacy pages | 2026-12-07 | stubs/assistant-oversharing |
+| Google Workspace | Generative AI privacy hub, https://knowledge.workspace.google.com/admin/gemini/generative-ai-in-google-workspace-privacy-hub | 2026-12-07 | stubs/assistant-oversharing |
 
 ## Vendor claims, vendor studies and secondary coverage (Tier C, bias flagged)
 
@@ -528,6 +542,10 @@ Every row here is Tier B for what the product does, read on the date given, and 
 | Dantuluri and Sundi, "Delegation Without Trust", arXiv 2609.00267 | agent-identity-and-delegation | not recorded | VotalAI authors |
 | Vendor homepages and releases for non-human-to-human identity ratios and acquisitions (Astrix, Token Security, Palo Alto Networks Idira, Cyera, SailPoint, Cisco, Snowflake, Okta) | agent-identity-and-delegation | not recorded | marketing ratios, not tested |
 | Sysdig's per-day LLMjacking cost figure; a vendor's published $13 per active day coding-agent usage average, as carried in the R6 results | ai-apis-and-the-gateway | not recorded | vendor figures, used for order of magnitude only |
+| Anthropic, honeytokens research (https://www.anthropic.com/research/honeytokens) | coding-agent-hooks-and-policy | 2026-12-07 | model vendor evaluating its own sandbox, replayed against deliberately weakened sandboxes; counts 1,209 of 1,294, split 1,112, 86 and 11 |
+| Aikido Security, "PromptPwnd" (2025-12-04) | coding-agent-hooks-and-policy | 2026-12-07 | security vendor with an interest in the finding |
+| Snyk, postmark-mcp write-up (2025-09-25) | mcp-servers-and-manifest-drift | 2026-12-07 | hedges the BCC as alleged; vendor and OSV are the firmer sources |
+| GAICC, ISO 42001 Annex A controls (https://gaicc.org/blog/iso-42001-annex-a-controls/) | frameworks-and-what-they-reach | 2026-12-07 | secondary description of a paywalled standard; held at B although it sits in this table as a vendor-adjacent secondary source |
 
 ## Tier D, the author's judgement
 
@@ -554,6 +572,7 @@ Where documents grade the same source differently, the dossier carries the tier 
 - `prompt-capture-and-the-law.md` grades EDPB, WP29, CNIL and Garante guidance B, where CONTRIBUTING's table would allow A for regulator text; the stricter grade fits non-binding and consultation documents, and the dossier follows the document.
 - The OpenAI Compliance API help article is B in `saas-embedded-ai-and-vendor-terms.md` and C in `telemetry-by-surface.md`, both for the same excerpt-only reading (see Unverified).
 - BSI's catalogue entry for BS EN ISO/IEC 42001:2026 is C in `revalidation-and-pins.md`, which keeps its adoption note at C while iso.org is unread, and B in the 2026-11-27 Note in `frameworks-and-what-they-reach.md`.
+- OWASP's lists are graded A for the category they name in `evidence-tiers.md`, while the 2026-12-07 paragraph in `mcp-servers-and-manifest-drift.md` cites ASI04 at B because the OWASP GenAI site footer provides content "without warranty of service or accuracy"; a maintainer ruling is needed on which governs.
 - Vendor security advisories (GHSA records published by a project) are carried at B in the 2026-11-29 edits to `ai-apis-and-the-gateway.md` and `mcp-servers-and-manifest-drift.md`, as vendor documentation of what a flaw and its fix are, while a KEV or NVD record is A; whether advisories and coordination-centre notes stay at B is open for a maintainer ruling and changes no grade until it is made.
 
 Open for a maintainer ruling as of 2026-11-24, and changing no grade until it is made: whether a consortium paper approved by its governing board but still printing "Status: Draft" (CoSAI's MCP Security paper above) and a preliminary or public draft (NIST IR 8596, NIST SP 2400-102) are graded A or B, where the suggested default is B until the final version is published; and whether vendor prescriptive guidance (a model vendor's page saying what customers should do, as opposed to what its feature does) is B or C. A ruling either way amends Decision 4 in `DECISIONS.md` and clears the rows above that turn on it.
