@@ -111,7 +111,7 @@ interview-branches:
     target: "about twenty questions: the two first questions, the eight surface questions and the asks those answers make eligible, then one 'anything else?' question for every other row and surface (listed under not-asked), with the negative guards batched into one line. Measured by route.py's questions-asked: 23 on fixtures/small-org-short, 23 on fixtures/small-org-renter. No time is claimed, because nothing measures it."
   full:
     selected-when: "any other combination"
-    target: "every eligible interview row, one surface family at a time, plus a follow-up for each escalation input of a selected row. Measured by route.py's questions-asked: 77 on fixtures/mid-size-mixed and 65 on fixtures/own-heavy-regulated, so the count grows with the surfaces present."
+    target: "every eligible interview row, one surface family at a time, plus a follow-up for each escalation input of a selected row. Measured by route.py's questions-asked: 80 on fixtures/mid-size-mixed and 68 on fixtures/own-heavy-regulated, so the count grows with the surfaces present."
   top-actions: {small-org: 5, full: 7}
 
 # The role a Question Packet is addressed to, per routing family. A row's
@@ -1115,6 +1115,39 @@ signals:
     docs: [analysis/incumbent-tool-coverage.md]
     evidence: {tier: "B facts, D grades", convergence: single-source}
     why: "Mapping tooling onto the CoSAI component map shows where coverage sits; low priority because it informs rather than protects."
+  - key: coverage-model-absent
+    family: governance
+    question: "Is there a record of the security controls the organization holds against its AI systems, one row per control with a state and the evidence behind it? (No selects this key.)"
+    method: [I]
+    weight: REVIEW
+    priority:
+      band: Low
+      factors: {reach: 0, stakes: 0, reversibility: 0, blast: 2}
+    docs: [analysis/coverage-model.md]
+    evidence: {tier: "A for the CoSAI component IDs, D for the grades and states", convergence: single-source}
+    why: "Category grades say what a tool class could see; only a per-control record with dated evidence says what this organization has read, and low priority because it informs rather than protects."
+  - key: reach-measures-absent
+    family: governance
+    question: "Has anyone counted what the organization's AI tools, agents and gateways can actually reach? (No selects this key.)"
+    method: [I]
+    weight: REVIEW
+    priority:
+      band: Low
+      factors: {reach: 0, stakes: 0, reversibility: 0, blast: 2}
+    docs: [analysis/stubs/reach-measures.md]
+    evidence: {tier: "D", convergence: single-source}
+    why: "A declared gap: the reach definitions are an author's judgement and nothing is measured; low priority because it informs rather than protects."
+  - key: usage-tiers-absent
+    family: governance
+    question: "Does the organization know how many people use AI, extend it for others or run code with it? (No selects this key.)"
+    method: [I]
+    weight: REVIEW
+    priority:
+      band: Low
+      factors: {reach: 0, stakes: 0, reversibility: 0, blast: 2}
+    docs: [analysis/stubs/usage-tiers.md]
+    evidence: {tier: "D", convergence: single-source}
+    why: "A declared gap: the tier cutoffs are uncalibrated starting values; low priority because it informs rather than protects."
 
   # --- frameworks ---
   - key: framework-claimed-atlas

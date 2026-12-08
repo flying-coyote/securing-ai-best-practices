@@ -14,12 +14,14 @@ Render coverage tables from data/coverage/ so the published grid is rebuildable.
              per surface and tool, the team stoplight, and the configuration
              review. A cell with no row renders as "not read", never as absent.
 
-The team stoplight weighs each control by its phase (quick 3, w1 3, w2 2,
-w3 1) and compares the weight of verified controls with the weight of every
-control the team holds: green at two thirds or above, amber at one fifth or
-above, red below. It prints the counts and the colour and never a percentage,
-because a percentage of rows held reads as a percentage of risk covered, which
-it is not.
+The team stoplight counts only the controls a team holds (verified,
+unverified and config; a gap row is something it does not hold) and compares
+the verified count with the held count: green at two thirds or above, amber at
+one fifth or above, red below. Phase weight (quick 3, w1 3, w2 2, w3 1) orders
+each team's open rows, then the number of surfaces the control reaches; it
+does not weight the score. The stoplight prints the counts and the colour and
+never a percentage, because a percentage of rows held reads as a percentage of
+risk covered, which it is not.
 
 Usage:
     python scripts/render-coverage.py reference [--grades 2026_11_09|current] [--check DOC]
@@ -96,20 +98,28 @@ def org_views(org: Path, ref: Path) -> list[str]:
            "| Tool | " + " | ".join(used) + " |", "| --- |" + " --- |" * len(used)]
     for tid in tools:
         out.append(f"| {tools[tid]['short']} | " + " | ".join(best.get((tid, s), "not read") for s in used) + " |")
-    held, verified, count, vcount = defaultdict(int), defaultdict(int), defaultdict(int), defaultdict(int)
+    held, verified, gaps = defaultdict(int), defaultdict(int), defaultdict(int)
     for c in controls:
-        w = PHASE_WEIGHT[c["phase"]]
-        held[c["team"]] += w
-        count[c["team"]] += 1
-        if c["state"] == "verified":
-            verified[c["team"]] += w
-            vcount[c["team"]] += 1
-    out += ["", "Team stoplight (phase-weighted verified against held):", "",
-            "| Team | Controls held | Verified | Weighted verified / held | Light |", "| --- | --- | --- | --- | --- |"]
-    for team in sorted(held):
-        ratio = Fraction(verified[team], held[team])
-        light = "green" if ratio >= Fraction(2, 3) else "amber" if ratio >= Fraction(1, 5) else "red"
-        out.append(f"| {team} | {count[team]} | {vcount[team]} | {verified[team]} / {held[team]} | {light} |")
+        if c["state"] == "gap":
+            gaps[c["team"]] += 1
+            continue
+        held[c["team"]] += 1
+        verified[c["team"]] += c["state"] == "verified"
+    out += ["", "Team stoplight (verified against held; gap rows are not held):", "",
+            "| Team | Held | Verified | Gaps (not scored) | Light |", "| --- | --- | --- | --- | --- |"]
+    for team in sorted(set(held) | set(gaps)):
+        if not held[team]:
+            light = "no controls held"
+        else:
+            ratio = Fraction(verified[team], held[team])
+            light = "green" if ratio >= Fraction(2, 3) else "amber" if ratio >= Fraction(1, 5) else "red"
+        out.append(f"| {team} | {held[team]} | {verified[team]} | {gaps[team]} | {light} |")
+    open_rows = sorted((c for c in controls if c["state"] != "verified"),
+                       key=lambda c: (c["team"], -PHASE_WEIGHT[c["phase"]], -len([x for x in c["applies"].split(";") if x])))
+    out += ["", "Open rows per team, by phase weight then surfaces reached:", "",
+            "| Team | Control | State | Phase | Next |", "| --- | --- | --- | --- | --- |"]
+    for c in open_rows:
+        out.append(f"| {c['team']} | {c['control_id']} | {c['state']} | {c['phase']} | {c['next']} |")
     states = ["enabled", "scoped", "exported", "alerted", "owned"]
     out += ["", "Configuration review:", "", "| Control | Setting | " + " | ".join(states) + " | Question class |",
             "| --- | --- |" + " --- |" * (len(states) + 1)]

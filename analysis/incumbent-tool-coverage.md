@@ -167,6 +167,7 @@ And the view dates quickly, since Tenable published its agent-skills plugins on 
 
 ## Notes
 
+- 2026-12-08: the two count tables below are rebuilt from `data/coverage/reference/` by `python3 scripts/render-coverage.py reference --check analysis/incumbent-tool-coverage.md`, which fails on any row that differs, and `analysis/coverage-model.md` explains how an organization grades its own controls on the same schema. No grade or count in this document changed with the note.
 - 2026-11-24: the Sees column total (16 grades on 11 components) is stated beside the component count, the partial grade no longer assumes what most teams meet by default, and the shortcut through the published tables in the first Summary action is my judgement (Tier D).
 - 2026-11-10: the component and surface counts were re-derived from the full grading grid, and the 42-component count from `components.yaml` at `622605a1`; every count matched the 2026-11-09 reading.
 - 2026-11-10: five defaults were re-read against their pages (Bedrock invocation logging, Defender AI threat protection, Defender AI-SPM, Okta Cross App Access and Netskope certificate-pinned apps), and each matched.

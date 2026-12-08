@@ -108,6 +108,17 @@ def main() -> int:
         expect("render: a changed baseline cell fails the document check",
                run(render, "--root", str(root), "reference", "--check",
                    str(root / "analysis" / "incumbent-tool-coverage.md")), False, "DIFF")
+        # Gap rows are not held, so piling them onto a team must not move its light.
+        root = fresh(tmp)
+        ex = root / "data" / "coverage" / "example"
+
+        def more_gaps(rows):
+            gap = next(r for r in rows if r["state"] == "gap")
+            for i in range(3):
+                rows.append({**gap, "control_id": f"{gap['control_id']}-{i}"})
+        edit_csv(ex / "controls.csv", more_gaps)
+        expect("render: gap rows leave the stoplight unchanged",
+               run(render, "--root", str(root), "org"), True, "| network | 1 | 1 | 4 | green |")
     for ok, name in results:
         print(("PASS " if ok else "FAIL ") + name)
     failed = sum(not ok for ok, _ in results)

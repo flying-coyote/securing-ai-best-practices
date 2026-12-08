@@ -20,7 +20,7 @@ not-run:
 - S13
 surfaces-not-checked:
 - S3
-questions-asked: 77
+questions-asked: 80
 derived:
 - profile-own-heavy
 - own-heavy-small-org
@@ -397,6 +397,13 @@ question-packets:
   - key: shipped-feature-tool-scope-unreviewed
     why: not checked
   - key: shipped-feature-tenant-isolation-unknown
+    why: not checked
+  risk or compliance owner:
+  - key: coverage-model-absent
+    why: not checked
+  - key: reach-measures-absent
+    why: not checked
+  - key: usage-tiers-absent
     why: not checked
   security lead:
   - key: how-do-you-know
