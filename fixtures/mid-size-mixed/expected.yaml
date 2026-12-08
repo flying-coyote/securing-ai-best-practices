@@ -309,10 +309,12 @@ review:
   confidence: owner-stated
   docs:
   - analysis/incumbent-tool-coverage.md
+  - analysis/stubs/adjacent-tool-categories.md
   evidence-tier: B facts, D grades
   convergence: single-source
   frozen-docs:
   - analysis/incumbent-tool-coverage.md (not revalidated since 2026-11-10)
+  - analysis/stubs/adjacent-tool-categories.md (not revalidated since 2026-12-08)
 - key: delegation-record-absent
   weight: REVIEW
   band: Low
@@ -369,6 +371,7 @@ docs:
 - analysis/build-buy-and-the-high-priest.md
 - analysis/models-you-hold.md
 - analysis/incumbent-tool-coverage.md
+- analysis/stubs/adjacent-tool-categories.md
 question-packets:
   IT administrator:
   - key: surface-S3

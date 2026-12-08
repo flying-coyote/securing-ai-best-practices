@@ -235,7 +235,7 @@ Question Packets for this family go to: risk or compliance owner.
 | 83 | `vendor-evaluation-in-progress` | I | REVIEW, Medium (0+1+1+1=3) | Tier D for the ask; Tier B for why sensor position decides reach (single-source) |  | `analysis/reading-vendor-claims.md`, `analysis/build-buy-and-the-high-priest.md` |
 | 84 | `custom-build-planned` | I | REVIEW, Medium (0+1+1+1=3) | Tier D, resting on Tier A debt and truck-factor evidence (single-source) |  | `analysis/build-buy-and-the-high-priest.md` |
 | 85 | `vendor-terms-unknown` | I | REVIEW, Medium (1+1+1+1=4) | Tier B (single-source) |  | `analysis/saas-embedded-ai-and-vendor-terms.md` |
-| 86 | `coverage-view-absent` | I | REVIEW, Low (0+0+0+2=2) | Tier B facts, D grades (single-source) |  | `analysis/incumbent-tool-coverage.md` |
+| 86 | `coverage-view-absent` | I | REVIEW, Low (0+0+0+2=2) | Tier B facts, D grades (single-source) |  | `analysis/incumbent-tool-coverage.md`, `analysis/stubs/adjacent-tool-categories.md` |
 | 87 | `coverage-model-absent` | I | REVIEW, Low (0+0+0+2=2) | Tier A for the CoSAI component IDs, D for the grades and states (single-source) |  | `analysis/coverage-model.md` |
 | 88 | `reach-measures-absent` | I | REVIEW, Low (0+0+0+2=2) | Tier D (single-source) |  | `analysis/stubs/reach-measures.md` |
 | 89 | `usage-tiers-absent` | I | REVIEW, Low (0+0+0+2=2) | Tier D (single-source) |  | `analysis/stubs/usage-tiers.md` |

@@ -1112,7 +1112,7 @@ signals:
     priority:
       band: Low
       factors: {reach: 0, stakes: 0, reversibility: 0, blast: 2}
-    docs: [analysis/incumbent-tool-coverage.md]
+    docs: [analysis/incumbent-tool-coverage.md, analysis/stubs/adjacent-tool-categories.md]
     evidence: {tier: "B facts, D grades", convergence: single-source}
     why: "Mapping tooling onto the CoSAI component map shows where coverage sits; low priority because it informs rather than protects."
   - key: coverage-model-absent
