@@ -84,6 +84,12 @@ LOCAL_PATHS = [
     "02" + "-projects/",
     "01" + "-knowledge-base/",
 ]
+# Licensed frameworks (the CSA AI Controls Matrix, AIUC-1, the crosswalk above) appear in
+# this repo as IDs only. Google's Secure AI Framework follows the same rule until its terms
+# are read: a SAIF-to-CoSAI bridge may carry component IDs, short names and this repo's own
+# wording, never SAIF's descriptions, and belongs in its own file under data/coverage/ (see
+# analysis/coverage-model.md, Gaps). No file exists yet and no mechanical check is added,
+# because a SAIF component name is plain English a grep cannot tell from a copied description.
 CROSSWALK = "scf" + "-mapping/ai-frameworks"
 OWASP_2025 = re.compile(r"\bLLM\d{2}" + ":" + r"2025\b")
 SOURCE_LINE = re.compile(r"^\s*-?\s*source\s*:", re.I)

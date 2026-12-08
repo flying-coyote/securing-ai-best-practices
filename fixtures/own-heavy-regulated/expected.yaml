@@ -19,7 +19,7 @@ not-run:
 - S8
 - S12
 surfaces-not-checked: []
-questions-asked: 65
+questions-asked: 68
 derived:
 - profile-own-heavy
 top-actions:
@@ -220,10 +220,12 @@ review:
   confidence: owner-stated
   docs:
   - analysis/incumbent-tool-coverage.md
+  - analysis/stubs/adjacent-tool-categories.md
   evidence-tier: B facts, D grades
   convergence: single-source
   frozen-docs:
   - analysis/incumbent-tool-coverage.md (not revalidated since 2026-11-10)
+  - analysis/stubs/adjacent-tool-categories.md (not revalidated since 2026-12-08)
 - key: delegation-record-absent
   weight: REVIEW
   band: Low
@@ -271,6 +273,7 @@ docs:
 - analysis/build-buy-and-the-high-priest.md
 - analysis/rent-or-own-sized-to-the-org.md
 - analysis/incumbent-tool-coverage.md
+- analysis/stubs/adjacent-tool-categories.md
 - analysis/agent-identity-and-delegation.md
 - analysis/telemetry-by-surface.md
 - analysis/what-to-log-and-what-it-costs.md
@@ -295,6 +298,13 @@ question-packets:
   - key: shipped-feature-tool-scope-unreviewed
     why: not checked
   - key: shipped-feature-tenant-isolation-unknown
+    why: not checked
+  risk or compliance owner:
+  - key: coverage-model-absent
+    why: not checked
+  - key: reach-measures-absent
+    why: not checked
+  - key: usage-tiers-absent
     why: not checked
   security lead:
   - key: how-do-you-know

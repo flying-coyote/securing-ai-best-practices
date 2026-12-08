@@ -1,0 +1,3 @@
+source_id,product_category,record_type,fields,content_captured,latency,retention_days,completeness_check,surfaces,tool_id,access,cost_class
+src-001,SSE,web transaction,user;host;url;bytes,partial,minutes,90,daily row count against licence seats,S2,tool-a,self,low
+src-002,EDR,process start,host;process;parent;cmdline,no,seconds,30,not checked,S5;S10,tool-b,ask,medium

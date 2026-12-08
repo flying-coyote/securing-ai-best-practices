@@ -50,7 +50,7 @@ The question and document counts below are what `scripts/route.py` gives for the
 | Interview branch | Questions | Practitioner minutes | Docs routed | Context used |
 |---|---|---|---|---|
 | Small-org (under about 1,000 people with no sector regulator, and no self-hosted models, fine-tunes or RAG stores) | 23 and 23 on the two small-org fixtures | not measured | 12 and 18 | not measured |
-| Full (any other profile) | 77 and 65 on the two full-branch fixtures; it grows with the surfaces present | not measured | 24 and 18 | not measured |
+| Full (any other profile) | 80 and 68 on the two full-branch fixtures; it grows with the surfaces present | not measured | 24 and 18 | not measured |
 
 ## Structured Output Format
 

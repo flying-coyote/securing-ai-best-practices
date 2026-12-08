@@ -1,0 +1,3 @@
+control_id,setting,expected,observed,enabled,scoped,exported,alerted,owned,evidence_type,evidence_ref,read_on,question_class,question
+tool-a:componentApplication:prompt-capture,assistant inspection policy,inspect and log prompt text,inspect and log prompt text,yes,yes,yes,no,yes,own_read,example-ticket-1,2026-12-02,self-serve,Is the inspection policy applied to the assistant domain?
+tool-b:componentToolServer:stdio-process,build-host enrolment,all build hosts enrolled,Windows only,no,not_checked,not_checked,not_checked,not_checked,none,,,attestation,Which host groups carry the sensor?

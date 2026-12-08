@@ -198,6 +198,15 @@ jobs:
       - name: Test the remaining scripts against planted cases
         run: python scripts/test-scripts.py
 
+      # The coverage data: foreign keys, enums, evidence behind every verified
+      # state, whole-number counts, and the published count tables rebuilt from
+      # the grade CSVs row for row; then the same checks against planted defects.
+      - name: Check the coverage data and rebuild the published tables
+        run: |
+          python scripts/check-coverage-data.py
+          python scripts/render-coverage.py reference --check analysis/incumbent-tool-coverage.md
+          python scripts/test-coverage-data.py
+
       # Scoped expiry. On a pull request it fails only when an expired
       # measurement claim sits in a doc that PR touches, so the gate never
       # blocks the PR that fixes an expiry or any unrelated work. On every

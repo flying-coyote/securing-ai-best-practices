@@ -140,7 +140,7 @@ question-packets:
     why: believed only
   security lead:
   - key: anything-else
-    why: one question covering the 40 rows and surfaces this branch does not ask, listed under not-asked
+    why: one question covering the 43 rows and surfaces this branch does not ask, listed under not-asked
   - key: how-do-you-know
     why: 'one question for everything answered as not run: S3, S6, S8, S9, S10, S11, S12'
 clean:
@@ -179,6 +179,9 @@ not-asked:
 - custom-build-planned
 - vendor-terms-unknown
 - coverage-view-absent
+- coverage-model-absent
+- reach-measures-absent
+- usage-tiers-absent
 - mapping-treated-as-coverage
 - sensitivity-labels-absent
 - restricted-search-unset

@@ -1,0 +1,15 @@
+category_id,name
+SSE,"SSE, CASB and SWG"
+DLP,DLP
+EDR,EDR and XDR
+BRW,Enterprise browser and browser management
+EML,Email security
+IAM,"IAM, IGA and PAM"
+CNAPP,"CNAPP, CSPM and DSPM, including AI-SPM"
+APIGW,"API gateway, WAAP and AI gateway"
+SIEM,SIEM and SOAR
+SCA,SCA and SBOM
+SEC,Secrets scanning
+MDM,MDM and UEM
+NDR,NDR
+VM,Vulnerability and exposure management

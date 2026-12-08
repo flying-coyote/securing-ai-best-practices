@@ -268,7 +268,7 @@ question-packets:
     why: not checked
   security lead:
   - key: anything-else
-    why: one question covering the 15 rows and surfaces this branch does not ask, listed under not-asked
+    why: one question covering the 18 rows and surfaces this branch does not ask, listed under not-asked
   - key: how-do-you-know
     why: 'one question for everything answered as not run: S5, S6, S7, S9, S10, S11, S12, S13'
 clean:
@@ -301,6 +301,9 @@ not-asked:
 - mcp-remote
 - tenant-restriction-absent
 - coverage-view-absent
+- coverage-model-absent
+- reach-measures-absent
+- usage-tiers-absent
 - restricted-search-unset
 - shipped-feature-tool-scope-unreviewed
 - shipped-feature-tenant-isolation-unknown

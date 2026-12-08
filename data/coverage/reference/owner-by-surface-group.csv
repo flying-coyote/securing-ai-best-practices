@@ -1,0 +1,10 @@
+component_group,sanctioned_platform,ide_coding,org_built,unsanctioned,oauth_consent,saas_embedded
+application,split,split,org,vendor,vendor,vendor
+agent identity and access,split,split,org,vendor,split,split
+agent orchestration and tools,split,split,org,vendor,vendor,vendor
+input and output handling,vendor,split,org,vendor,vendor,vendor
+the model,vendor,vendor,org-if-self-host,vendor,vendor,vendor
+infrastructure,vendor,split,org-if-self-host,vendor,vendor,vendor
+data sources,org,org,org,org,org,split
+data filtering and training data,vendor,vendor,org-if-self-host,vendor,vendor,vendor
+governance and assurance,org,org,org,org,org,org
