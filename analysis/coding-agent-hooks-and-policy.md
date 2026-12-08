@@ -115,6 +115,19 @@ Two record-keeping results follow from the same run. With hooks disabled, the OT
 
 The project tier is a file in the repository, so whoever can commit to a repository can ship hooks, permission rules, MCP server entries and instruction files to every developer who opens it with an agent. In T9 a hook committed to `.claude/settings.json` ran as configured in each cell where nothing switched it off, and the hooks reference says command hooks run with the user's full permissions, so a hook in a repository someone cloned from outside is that outsider's shell command on the developer's laptop (Tier B for both; Tier D for reading it as an execution vector). Instruction files such as `CLAUDE.md` or a rules directory are not executed, but they are read into the model's context and are an injection channel of the same kind `telemetry-is-an-injection-surface.md` describes for telemetry, and an MCP server entry in a project file names a command for the client to start as a local stdio server (Tier B, the configuration shape the `mcp_config` reducer reads; Tier D for the risk reading). The managed-only locks in step 1 below stop repository hooks and rules from taking effect where the product has such a lock, which is the main reason I put the lock first. Whether each product asks the developer before trusting a new repository's settings, and what that prompt covers, is a per-product default I have not tabulated (see Gaps). What the lock does not cover is what the agent can reach once a repository's text has steered it, which is why the second half of the action above is about the credentials in the session: an agent that holds no long-lived cloud keys, registry tokens or publish rights has less to lose to a repository it should not have trusted (Tier D).
 
+## A harness with one tool
+
+Freehand, a research harness Microsoft published under the MIT licence in November 2026, gives the model a single tool, `bash`, a system prompt of about 200 words and a transcript file the model may prune itself, and the model writes whatever further tools it wants. The authors report that it outscored the vendors' own harnesses (Codex, Claude Code and Gemini CLI) in all 11 settings they ran, by 5.1 points on average at 49% lower cost, and that the vendors' harnesses win again with lower-tier models (Tier B preprint, arXiv 2612.02442 v1, with the authors measuring their own harness, so I read the comparison with that interest in mind).
+
+It belongs in this document because of what one tool does to the enforcement shapes above. Every action is a shell string, so a tool-name rule or a per-tool hook has little to match, and the controls that still hold are the ones that sit below the command text, which are the container or VM, the sandbox and the credentials in the session. The paper says much the same, that "safety boundaries such as permissions and sandboxing are best enforced by the execution environment rather than by prompt-level rules", and every run it evaluated sat inside an isolated Docker container or QEMU/KVM virtual machine (Tier B). The repository is plain about the default outside that setting. Its README says "Freehand has no sandbox: the model's commands run with your permissions and nothing asks first", and its security page adds four details (Tier B, microsoft/FreeHand README and `docs/security.md` at commit 67dfee3, read 2026-12-08):
+
+- the one hook, `pre_bash` in `~/.freehand/config.json`, sees each command first and can refuse it;
+- the model's commands inherit the environment unless a `shell_environment_policy` drops names matching `*KEY*`, `*SECRET*` and `*TOKEN*`;
+- session files under `~/.freehand/sessions/` are plain text and hold any secret a command printed;
+- `AGENTS.md` and `CLAUDE.md` load only in trusted folders.
+
+My reading is that a `pre_bash` hook has the same weakness as the prefix rules discussed under "What this does not mean", because it judges the command as written, so for a harness of this shape I would move step 4 and the credential half of step 2 ahead of any hook work and treat the hook as a tripwire that logs rather than the boundary (Tier D). Two risks the paper does not discuss seem worth carrying as well. The transcript is a file the model edits and that holds tool output, so text from a hostile repository or web page that lands in it can persist into later turns, and the tools the model writes for itself do not exist until the session runs, so there is nothing to vet ahead of time and the review has to fall on what the environment lets those tools reach (Tier D for both). The paper has no limitations section and does not cover prompt injection, egress or destructive commands, which is a reason to treat its safety sentences as design intent rather than as tested claims.
+
 ## A policy order, product-neutral
 
 This is my ordering (Tier D for the order), and it assumes nothing about which products an organization runs. The order follows a simple dependency: the first step is what makes the rest enforceable, and the telemetry steps are what make verification possible.
@@ -161,6 +174,7 @@ The lab run is one version of one product. Cursor, Copilot CLI, Gemini CLI and C
 - 2026-11-29: three Claude Code rows dated 2026-11-29 were added from the changelog sections for 2.1.325, 2.1.326 and 2.1.331, read at the publisher that day; they change no Summary action and no routing row. Three October 2026 advisories in the Claude Code repository (GHSA-5j29-h97v-84ch, GHSA-4p2j-qj3c-6x84, GHSA-5xjx-9qx6-jcrv) are not added yet: their patched versions were read through the repository advisory API on 2026-11-29 (2.1.129, 1.8089.0 and 2.1.251), and the advisory fixed in 1.8089.0 names the Claude Desktop package rather than `@anthropic-ai/claude-code`, so placing them in the version-floor caveat waits for a decision on whether this table covers that product.
 - 2026-11-17: the sentence on deny rules matching the command as written was added from the Claude Code security page, read at the publisher that day; it changes no row, grade or lab number.
 - 2026-12-07: the section on agents in CI and honeytokens was added from the GitHub, Claude Code action, Copilot, Aikido and Anthropic pages read at each publisher on that date; no default-state row, lab number or signal changed, so `last-verified` does not move.
+- 2026-12-08: the section on a harness with one tool was added from arXiv 2612.02442 v1 and the microsoft/FreeHand README and security page at 67dfee3, each read at the publisher that day; no default-state row, lab number, Summary action or signal changed, so `last-verified` does not move.
 - 2026-11-10: the policy order and the three-shape grouping are my judgement (Tier D) and are expected to move as the gaps above close.
 - 2026-11-10: the GitLab Duo row describes what the MCP clients page says about approvals; the page "doesn't describe allowlisting specific servers", so I have recorded the absence rather than inferred a feature.
 - The canon for the Claude Code mechanism, MCP vetting and the credential-boundary hook is [safety-and-sandboxing.md](https://github.com/flying-coyote/claude-code-project-best-practices/blob/master/analysis/safety-and-sandboxing.md) and [ai-tool-vetting.md](https://github.com/flying-coyote/claude-code-project-best-practices/blob/master/analysis/ai-tool-vetting.md) in claude-code-project-best-practices; this document keeps the cross-vendor comparison and the lab result those do not carry.
@@ -186,6 +200,7 @@ Tier B, vendor documentation of what a feature does (all read 2026-11-09)
 - GitHub Docs, workflow syntax (`permissions`), https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions, and "OpenID Connect", https://docs.github.com/en/actions/concepts/security/openid-connect.
 - anthropics/claude-code-action, `docs/security.md`, https://github.com/anthropics/claude-code-action/blob/main/docs/security.md.
 - GitHub Docs, Copilot cloud agent "Risks and mitigations", https://docs.github.com/en/copilot/concepts/agents/coding-agent/risks-and-mitigations.
+- microsoft/FreeHand, README and `docs/security.md` at commit 67dfee3, https://github.com/microsoft/FreeHand (read 2026-12-08).
 
 Tier B, measured and preprints
 
@@ -195,6 +210,7 @@ Tier B, measured and preprints
 - Sharma et al., Ajar, arXiv 2609.26900
 - Davidovich et al., Permission Denied, arXiv 2608.02670
 - Yan, security rules in CLAUDE.md versus built-in controls, arXiv 2608.23550
+- Zeng et al., "Freehand", arXiv 2612.02442 v1 (submitted 2026-12-01, read 2026-12-08), the authors comparing their own harness
 
 Tier C, vendor studies (bias flagged)
 
