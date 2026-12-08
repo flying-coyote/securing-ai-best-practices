@@ -1,0 +1,5 @@
+control_id,name,tool_id,component,state,gap_origin,mode,applies,systems,team,next,phase,evidence_type,evidence_ref,read_on,grader,second_read,src
+tool-a:componentApplication:prompt-capture,Prompt capture for the assistant web app,tool-a,componentApplication,verified,,inline,S2,sys-001,network,keep,quick,own_read,example-ticket-1,2026-12-02,reader-1,reader-2,example console read
+tool-b:componentToolServer:stdio-process,Process events for stdio tool servers,tool-b,componentToolServer,config,,neither,S5,sys-002,endpoint,enrol build hosts,w1,none,,,reader-1,,
+tool-c:componentIdentityProvider:agent-identities,Agent identities in the IdP,tool-c,componentIdentityProvider,unverified,,toolcall,S2;S4,sys-001;sys-002,iam,ask owner for agent object export,w2,none,,,reader-1,,
+tool-a:componentModelServing:local-runtime,Local model runtime traffic,tool-a,componentModelServing,gap,suite,neither,S10,sys-003,network,needs endpoint view,w3,none,,,reader-1,,

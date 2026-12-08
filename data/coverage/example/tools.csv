@@ -1,0 +1,4 @@
+tool_id,short,name,category,owner,operator,access,licence,licence_state,enabled_state,actual_scope
+tool-a,SSE-A,Example SSE product A,SSE,team-network,vendor-managed,self,example-sse-licence,owned,enabled,egress for managed laptops only
+tool-b,EDR-B,Example EDR product B,EDR,team-endpoint,in-house,ask,example-edr-licence,owned,partial,Windows fleet; Linux build hosts not enrolled
+tool-c,IAM-C,Example identity provider C,IAM,team-iam,in-house,none,example-idp-licence,owned,enabled,workforce identities

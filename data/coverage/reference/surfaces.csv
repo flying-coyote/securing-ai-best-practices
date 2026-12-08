@@ -1,0 +1,14 @@
+surface_id,name,best_view_2026_11_09
+S1,AI in SaaS apps,"SSE, DLP, browser; the AI call shares a host with the app"
+S2,enterprise assistants,"SSE, DLP, browser and IAM, through vendor connectors"
+S3,browser AI,Browser management for extensions; MDM or EDR for a second browser
+S4,IDE and coding agents,Scanner and EDR inventory; secrets and SCA in repositories
+S5,MCP servers and agent tools,EDR for stdio servers; gateway for routed remote ones
+S6,low-code agent builders,IAM for platform agents; scanner for self-hosted instances
+S7,managed AI build platforms,"CNAPP and AI-SPM, plus cloud audit logs"
+S8,direct model API use,AI gateway and secrets scanning
+S9,self-hosted serving,"Scanner, EDR, NDR, partially"
+S10,local open-weight models,"EDR, MDM and scanner on the endpoint, partially"
+S11,fine-tuned models,"CNAPP, cloud logs, SCA, partially"
+S12,RAG and vector stores,"DLP, CNAPP, email as retrieval content"
+S13,AI inside security tools,The security vendor's own audit log

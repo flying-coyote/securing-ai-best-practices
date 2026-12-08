@@ -1,0 +1,4 @@
+system_id,name,surfaces,status,status_src,status_tier,owner,owner_on,public
+sys-001,Example enterprise assistant,S2,sanctioned,procurement record,B,team-platform,2026-12-01,no
+sys-002,Example coding agent,S4;S5,pilot,owner interview,D,team-appsec,2026-12-01,no
+sys-003,Example local model runner,S10,unknown,SSE domain log,C,,,no
