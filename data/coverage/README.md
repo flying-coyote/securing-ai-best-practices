@@ -14,7 +14,7 @@ There are two grains, and they are kept apart because a category grade cannot ca
 | `surface-grades.csv` | 182 | Each category against each surface |
 | `owner-by-surface-group.csv` | 9 | Who owns each component group on each of six deployment groups: org, vendor, split or org-if-self-host |
 
-Each grade is S (sees), P (partially) or B (blind), under the grading rules in `incumbent-tool-coverage.md`, "How the grades were made". Two grade columns are kept. `grade_2026_11_09` is the grading the published document carries, and `render-coverage.py reference --check` rebuilds its two count tables from this column row for row. `grade_current` applies six regrades from a second agent pass on 2026-11-16, each from S to P and each with its reason in `regrade_note`: four component cells (IAM on the authorization decision point, the API gateway on model serving, MDM on the application, vulnerability management on runtime hosting) and two surface cells (the API gateway and secrets scanning on S8). The published document has not taken those regrades yet, and neither column has had a second human reader (`incumbent-tool-coverage.md`, "Gaps"). Every grade is one author's judgement (Tier D) over vendor documentation of what a feature does (Tier B).
+Each grade is S (sees), P (partially) or B (blind), under the grading rules in `incumbent-tool-coverage.md`, "How the grades were made". Two grade columns are kept. `grade_current` is the grading the published document carries since 2026-12-08, and `render-coverage.py reference --grades current --check` rebuilds its two count tables from this column row for row. `grade_2026_11_09` is the first grading, kept as history so the change stays auditable. `grade_current` differs from it in seven cells, each from S to P and each with its reason in `regrade_note`: six from a second agent pass on 2026-11-16, which are four component cells (IAM on the authorization decision point, the API gateway on model serving, MDM on the application, vulnerability management on runtime hosting) and two surface cells (the API gateway and secrets scanning on S8), and one component cell from an agent re-test on 2026-12-08 against the partial rule as reworded on 2026-11-24 (SSE on the application, where prompt visibility depends on TLS inspection). Neither column has had a second human reader (`incumbent-tool-coverage.md`, "Gaps"). Every grade is one author's judgement (Tier D) over vendor documentation of what a feature does (Tier B).
 
 The owner-by-surface table came in as outside feedback on 2026-12-08 and is a starting point for an organisation to edit, Tier D. Its component groups are SAIF-style labels (the agent component split into identity and access, and orchestration and tools, plus a governance and assurance row) and its six columns are deployment groups rather than S1 to S13. A crosswalk from those groups to CoSAI components and surfaces is a declared gap in `coverage-model.md`, because SAIF's component list has not yet been read at its publisher.
 
@@ -37,8 +37,8 @@ List columns (`surfaces`, `applies`, `systems`) separate values with a semicolon
 ```bash
 python3 scripts/check-coverage-data.py                      # reference + example
 python3 scripts/check-coverage-data.py --org ../my-coverage # reference + your rows
-python3 scripts/render-coverage.py reference --check analysis/incumbent-tool-coverage.md
-python3 scripts/render-coverage.py reference --grades current
+python3 scripts/render-coverage.py reference --grades current --check analysis/incumbent-tool-coverage.md
+python3 scripts/render-coverage.py reference --grades 2026_11_09   # the first grading, kept as history
 python3 scripts/render-coverage.py org --org ../my-coverage
 python3 scripts/test-coverage-data.py
 ```

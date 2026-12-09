@@ -94,19 +94,22 @@ def main() -> int:
         root = fresh(tmp)
         expect("check: clean tree passes", run(check, "--root", str(root)), True, "0 problem(s)")
         doc = str(root / "analysis" / "incumbent-tool-coverage.md")
-        expect("render: baseline reproduces the published tables",
+        expect("render: current grades reproduce the published tables",
+               run(render, "--root", str(root), "reference", "--grades", "current", "--check", doc), True,
+               "0 row(s) differ")
+        expect("render: the default is the current grades",
                run(render, "--root", str(root), "reference", "--check", doc), True, "0 row(s) differ")
-        expect("render: current grades differ from the published tables",
-               run(render, "--root", str(root), "reference", "--grades", "current", "--check", doc), False, "DIFF")
+        expect("render: the 2026-11-09 history column differs from the published tables",
+               run(render, "--root", str(root), "reference", "--grades", "2026_11_09", "--check", doc), False, "DIFF")
         for name, rel, fn, needle in PLANTS:
             root = fresh(tmp)
             edit_csv(root / "data" / "coverage" / rel, fn)
             expect(f"check: {name} fails", run(check, "--root", str(root)), False, needle)
         root = fresh(tmp)
         edit_csv(root / "data" / "coverage" / "reference" / "component-grades.csv",
-                 set_where("grade_2026_11_09", lambda r: r["grade_2026_11_09"] == "B", None, "P"))
-        expect("render: a changed baseline cell fails the document check",
-               run(render, "--root", str(root), "reference", "--check",
+                 set_where("grade_current", lambda r: r["grade_current"] == "B", None, "P"))
+        expect("render: a changed published cell fails the document check",
+               run(render, "--root", str(root), "reference", "--grades", "current", "--check",
                    str(root / "analysis" / "incumbent-tool-coverage.md")), False, "DIFF")
         # Gap rows are not held, so piling them onto a team must not move its light.
         root = fresh(tmp)
