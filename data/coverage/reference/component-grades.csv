@@ -97,7 +97,7 @@ componentAgentUserQuery,componentsApplication,componentsAgent,SEC,B,B,
 componentAgentUserQuery,componentsApplication,componentsAgent,MDM,B,B,
 componentAgentUserQuery,componentsApplication,componentsAgent,NDR,B,B,
 componentAgentUserQuery,componentsApplication,componentsAgent,VM,B,B,
-componentApplication,componentsApplication,componentsApplicationCore,SSE,S,S,
+componentApplication,componentsApplication,componentsApplicationCore,SSE,S,P,2026-12-08 agent re-test under the reworded rule (incumbent-tool-coverage.md:56): prompt visibility depends on TLS inspection (:103 and the Netskope row at :119)
 componentApplication,componentsApplication,componentsApplicationCore,DLP,P,P,
 componentApplication,componentsApplication,componentsApplicationCore,EDR,P,P,
 componentApplication,componentsApplication,componentsApplicationCore,BRW,S,S,

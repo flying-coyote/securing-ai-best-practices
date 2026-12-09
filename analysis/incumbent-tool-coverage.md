@@ -35,7 +35,7 @@ Evidence tier: Mixed, with the CoSAI component map at A, vendor documentation of
 
 Frozen reference: not revalidated since 2026-11-10. This document is outside the maintained core (`analysis/revalidation-and-pins.md`, "Maintained and frozen documents"), so the weekly review does not re-check it; read its defaults, figures and pins as of that date and check any you act on against the current source.
 
-The security tools an organization above the small-org band (the `small-org` row in `routing.yaml`: under about 1,000 people and no sector regulator) usually already runs see the identity plane, the cloud resources a managed AI platform creates, and the traffic someone routed through their own enforcement points. Network tools are blind by position to local models and stdio tool servers, where endpoint tools see the process and the install but not what it sends, and every category is blind to the agent-to-tool hop inside managed platforms and to the stages that run inside an agent's process. Graded against CoSAI's 42 components, fourteen incumbent categories give 16 sees grades between them, which land on 11 distinct components because some components are seen by more than one category, so 11 components are seen in full by at least one category, 30 partially at best, and one, `componentModelEvaluation`, not at all, so a coverage view is mostly a map of partial views that only become useful once they are joined.
+The security tools an organization above the small-org band (the `small-org` row in `routing.yaml`: under about 1,000 people and no sector regulator) usually already runs see the identity plane, the cloud resources a managed AI platform creates, and the traffic someone routed through their own enforcement points. Network tools are blind by position to local models and stdio tool servers, where endpoint tools see the process and the install but not what it sends, and every category is blind to the agent-to-tool hop inside managed platforms and to the stages that run inside an agent's process. Graded against CoSAI's 42 components, fourteen incumbent categories give 11 sees grades between them, which land on 9 distinct components because two components are seen by more than one category, so 9 components are seen in full by at least one category, 32 partially at best, and one, `componentModelEvaluation`, not at all, so a coverage view is mostly a map of partial views that only become useful once they are joined.
 
 - Draw the coverage view: start from the category tables below, mark the categories the organization owns, and check only the deployment conditions behind each sees grade, which is an afternoon's work for a small team; re-grade cells against the 42 CoSAI components and the 13 surfaces only where an owned product departs from its category. Effort S from the published tables, M for a full re-grade. Tier B facts, D grades (one author, no second reader).
 - List the structural misses separately, so nobody buys a better product in the same category to close a gap that comes from where the category sits. Effort S. Tier D on B facts.
@@ -59,24 +59,24 @@ A cell is graded sees when the category's documented features observe or control
 
 | Category | Sees (of 42) | Partial | Blind |
 |---|---|---|---|
-| SSE, CASB and SWG | 2 | 15 | 25 |
+| SSE, CASB and SWG | 1 | 16 | 25 |
 | DLP | 0 | 12 | 30 |
 | EDR and XDR | 1 | 16 | 25 |
 | Enterprise browser and browser management | 1 | 7 | 34 |
 | Email security | 0 | 2 | 40 |
-| IAM, IGA and PAM | 2 | 13 | 27 |
+| IAM, IGA and PAM | 1 | 14 | 27 |
 | CNAPP, CSPM and DSPM, including AI-SPM | 2 | 19 | 21 |
-| API gateway, WAAP and AI gateway | 4 | 25 | 13 |
+| API gateway, WAAP and AI gateway | 3 | 26 | 13 |
 | SIEM and SOAR | 1 | 39 | 2 |
 | SCA and SBOM | 1 | 7 | 34 |
 | Secrets scanning | 0 | 5 | 37 |
-| MDM and UEM | 1 | 1 | 40 |
+| MDM and UEM | 0 | 2 | 40 |
 | NDR | 0 | 10 | 32 |
-| Vulnerability and exposure management | 1 | 6 | 35 |
+| Vulnerability and exposure management | 0 | 7 | 35 |
 
-All grades Tier D over Tier B vendor documentation read 2026-11-09; totals re-derived from the full grid on 2026-11-10. The Sees column sums to 16 grades, which fall on 11 distinct components because some components are seen by more than one category; those 11 components cluster in the identity plane (identity provider, decision point), the cloud platform (data storage, serving, runtime hosting) and the enforcement points, while none of the 14 in-process components is seen by any category, so the best available there is the content those stages handle, caught at the wire by an inline proxy, a browser control or an AI gateway, or whatever the application writes to a log.
+All grades Tier D over Tier B vendor documentation read 2026-11-09; the tables carry the regrades of 2026-11-16 and 2026-12-08 (see Notes), and the totals were re-derived from the grade CSVs on 2026-12-08. The Sees column sums to 11 grades, which fall on 9 distinct components because two components (the application's network enforcement point and runtime hosting) are seen by more than one category; those 9 components cluster in the identity plane (identity provider), the cloud platform (data storage, runtime hosting) and the enforcement points, with the audit record repository, model frameworks and code, and the application as a managed browser sees it making up the rest, while none of the 14 in-process components is seen by any category, so the best available there is the content those stages handle, caught at the wire by an inline proxy, a browser control or an AI gateway, or whatever the application writes to a log.
 
-Two rows need care. The AI gateway collects the most sees grades because it sits on the hop between application and model where the composed prompt (user query, system instruction and retrieved context together) passes, and Azure API Management documents logging "prompts and completions to Azure Monitor" (Tier B, Microsoft Learn, read 2026-11-09), but a gateway sees only traffic someone pointed at it, and in my experience the traffic nobody routed is where shadow AI lives, which is why [ai-apis-and-the-gateway.md](ai-apis-and-the-gateway.md) treats it as a control for sanctioned traffic. The SIEM is partial on 39 components because it can hold any record someone sends it, which makes its grade a producer-by-producer question that [telemetry-by-surface.md](telemetry-by-surface.md) answers.
+Two rows need care. The AI gateway collects the most sees grades (three, each on an enforcement point that the gateway itself is) because it sits on the hop between application and model where the composed prompt (user query, system instruction and retrieved context together) passes, and Azure API Management documents logging "prompts and completions to Azure Monitor" (Tier B, Microsoft Learn, read 2026-11-09), but a gateway sees only traffic someone pointed at it, which is why its grades on model serving and on S8 are partial, and in my experience the traffic nobody routed is where shadow AI lives, which is why [ai-apis-and-the-gateway.md](ai-apis-and-the-gateway.md) treats it as a control for sanctioned traffic. The SIEM is partial on 39 components because it can hold any record someone sends it, which makes its grade a producer-by-producer question that [telemetry-by-surface.md](telemetry-by-surface.md) answers.
 
 ## Where surface coverage sits
 
@@ -89,14 +89,14 @@ Two rows need care. The AI gateway collects the most sees grades because it sits
 | S5 MCP servers and agent tools | 0 | 4 | EDR for stdio servers; gateway for routed remote ones |
 | S6 low-code agent builders | 0 | 2 | IAM for platform agents; scanner for self-hosted instances |
 | S7 managed AI build platforms | 1 | 7 | CNAPP and AI-SPM, plus cloud audit logs |
-| S8 direct model API use | 2 | 3 | AI gateway and secrets scanning |
+| S8 direct model API use | 0 | 3 | AI gateway and secrets scanning |
 | S9 self-hosted serving | 0 | 7 | Scanner, EDR, NDR, partially |
 | S10 local open-weight models | 0 | 7 | EDR, MDM and scanner on the endpoint, partially |
 | S11 fine-tuned models | 0 | 9 | CNAPP, cloud logs, SCA, partially |
 | S12 RAG and vector stores | 0 | 6 | DLP, CNAPP, email as retrieval content |
 | S13 AI inside security tools | 0 | 12 | The security vendor's own audit log |
 
-All grades Tier D over Tier B, counts re-derived 2026-11-10. S2 is best covered because the large vendors built connectors and audit records for that case, though its DLP and browser grades each rest on one vendor's feature (Purview and Chrome Enterprise Premium), and S13 is worst, which leaves a team trusting the security vendor to audit its own agent.
+All grades Tier D over Tier B, counts re-derived from the grade CSVs on 2026-12-08 after the regrades in the Notes. S2 is best covered because the large vendors built connectors and audit records for that case, though its DLP and browser grades each rest on one vendor's feature (Purview and Chrome Enterprise Premium), and S13 is worst, which leaves a team trusting the security vendor to audit its own agent.
 
 ## What each category sees, and the condition behind it
 
@@ -168,6 +168,7 @@ And the view dates quickly, since Tenable published its agent-skills plugins on 
 ## Notes
 
 - 2026-12-08: the two count tables below are rebuilt from `data/coverage/reference/` by `python3 scripts/render-coverage.py reference --check analysis/incumbent-tool-coverage.md`, which fails on any row that differs, and `analysis/coverage-model.md` explains how an organization grades its own controls on the same schema. No grade or count in this document changed with the note.
+- 2026-12-08: a second change the same day did move grades, where the note above did not. The published grades are now the `grade_current` column of `data/coverage/reference/`, which carries the six regrades of the 2026-11-16 second agent pass (IAM on the authorization decision point, the API gateway on model serving, MDM on the application and vulnerability management on runtime hosting among the components, and the API gateway and secrets scanning on S8 among the surfaces) and one more from an agent re-test of the remaining sees cells against the partial rule as reworded on 2026-11-24, which moved SSE on `componentApplication` to partial because its prompt visibility depends on TLS inspection, a condition the rule names. Each of the seven is S to P with its reason in `regrade_note`. The Sees column went from 16 grades on 11 distinct components to 11 grades on 9, the components partial at best from 30 to 32, the blind count stayed at one, and S8 went from two seeing categories to none, which leaves five surface sees grades (four on S2, one on S7). The re-test kept the other 11 component cells and the 5 surface cells, and its closest calls, each a judgement a second reader should take first, were CNAPP on S7 (kept on resource discovery, though one vendor's agent discovery needs an add-on licence), SSE on S2 (kept because the surface table gives that view as "through vendor connectors", though the prompt-scanning sentence it shares with the downgraded cell depends on TLS inspection) and the three gateway enforcement-point cells (kept because the gateway is the component where it is deployed). No vendor page was re-read, so `last-verified` did not move; all seven regrades are agent passes with no second human reader; and the first grading stays in the `grade_2026_11_09` column, which `render-coverage.py reference --grades 2026_11_09` rebuilds.
 - 2026-11-24: the Sees column total (16 grades on 11 components) is stated beside the component count, the partial grade no longer assumes what most teams meet by default, and the shortcut through the published tables in the first Summary action is my judgement (Tier D).
 - 2026-11-10: the component and surface counts were re-derived from the full grading grid, and the 42-component count from `components.yaml` at `622605a1`; every count matched the 2026-11-09 reading.
 - 2026-11-10: five defaults were re-read against their pages (Bedrock invocation logging, Defender AI threat protection, Defender AI-SPM, Okta Cross App Access and Netskope certificate-pinned apps), and each matched.

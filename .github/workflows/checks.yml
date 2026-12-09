@@ -204,7 +204,7 @@ jobs:
       - name: Check the coverage data and rebuild the published tables
         run: |
           python scripts/check-coverage-data.py
-          python scripts/render-coverage.py reference --check analysis/incumbent-tool-coverage.md
+          python scripts/render-coverage.py reference --grades current --check analysis/incumbent-tool-coverage.md
           python scripts/test-coverage-data.py
 
       # Scoped expiry. On a pull request it fails only when an expired

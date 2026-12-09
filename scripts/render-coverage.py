@@ -5,8 +5,9 @@ Render coverage tables from data/coverage/ so the published grid is rebuildable.
   reference  the two count tables in analysis/incumbent-tool-coverage.md
              ("Where component coverage sits", "Where surface coverage sits"),
              from reference/component-grades.csv and reference/surface-grades.csv.
-             --grades 2026_11_09 (the default) reproduces the published tables;
-             --grades current applies the 2026-11-16 regrades.
+             --grades current (the default) reproduces the published tables,
+             which carry the 2026-11-16 and 2026-12-08 regrades;
+             --grades 2026_11_09 rebuilds the first grading, kept as history.
              --check DOC compares each rendered row with the row of the same
              label in DOC and fails on any difference.
   org        three views of an organisation's own rows (default
@@ -24,7 +25,7 @@ never a percentage, because a percentage of rows held reads as a percentage of
 risk covered, which it is not.
 
 Usage:
-    python scripts/render-coverage.py reference [--grades 2026_11_09|current] [--check DOC]
+    python scripts/render-coverage.py reference [--grades current|2026_11_09] [--check DOC]
     python scripts/render-coverage.py org [--org DIR]
 """
 
@@ -133,7 +134,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="mode", required=True)
     r = sub.add_parser("reference")
-    r.add_argument("--grades", choices=["2026_11_09", "current"], default="2026_11_09")
+    r.add_argument("--grades", choices=["current", "2026_11_09"], default="current")
     r.add_argument("--check", metavar="DOC")
     o = sub.add_parser("org")
     o.add_argument("--org")
