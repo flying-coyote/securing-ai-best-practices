@@ -93,6 +93,7 @@ The repo concerns no employer, and no organization is named or assumed to run an
 - [RELEASES.md](RELEASES.md) records each release's tag, commit SHA, bundle checksum, pins and tested agents.
 - [SOURCES.md](SOURCES.md) holds the source dossiers.
 - [CONTRIBUTING.md](CONTRIBUTING.md) carries the integration checklist, the tier rules, the anonymization rule and the exclusions.
+- [OPEN-PROBLEMS.md](OPEN-PROBLEMS.md) lists the unsolved problems in securing AI (prompt injection, hook and guardrail enforcement, vetting skills and plugins, honeypots and others), with the best current answer, the signals to watch and what tracks each.
 - [ABSORPTION-MAP.md](ABSORPTION-MAP.md) says, per document, which standard or project could carry its load instead.
 - [GLOSSARY.md](GLOSSARY.md) defines the terms the repo uses in a specific sense, each with the document that owns the definition.
 - [SECURITY.md](SECURITY.md) says how to report a weakness in the prompt block, the reducers or the checks, and [CITATION.cff](CITATION.cff) says how to cite a release.

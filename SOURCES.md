@@ -551,6 +551,7 @@ Every row here is Tier B for what the product does, read on the date given, and 
 | Anthropic, honeytokens research (https://www.anthropic.com/research/honeytokens) | coding-agent-hooks-and-policy | 2026-12-07 | model vendor evaluating its own sandbox, replayed against deliberately weakened sandboxes; counts 1,209 of 1,294, split 1,112, 86 and 11 |
 | Aikido Security, "PromptPwnd" (2025-12-04) | coding-agent-hooks-and-policy | 2026-12-07 | security vendor with an interest in the finding |
 | Snyk, postmark-mcp write-up (2025-09-25) | mcp-servers-and-manifest-drift | 2026-12-07 | hedges the BCC as alleged; vendor and OSV are the firmer sources |
+| The Hacker News, postmark-mcp report (https://thehackernews.com/2025/09/first-malicious-mcp-server-found.html) | mcp-servers-and-manifest-drift | 2026-12-14 | press report of Koi Security's vendor analysis; dates 1.0.16 to 17 September 2025 |
 | GAICC, ISO 42001 Annex A controls (https://gaicc.org/blog/iso-42001-annex-a-controls/) | frameworks-and-what-they-reach | 2026-12-07 | secondary description of a paywalled standard; held at B although it sits in this table as a vendor-adjacent secondary source |
 
 ## Tier D, the author's judgement
