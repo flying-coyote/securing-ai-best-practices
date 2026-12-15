@@ -501,6 +501,7 @@ Every row here is Tier B for what the product does, read on the date given, and 
 | Netskope | AI Guardrails; certificate-pinned applications (re-read 2026-11-10) | 2026-11-09 and 2026-11-10 | incumbent-tool-coverage |
 | Palo Alto Networks | AI discovery with Cortex AISPM (updated 2026-10-05) | 2026-11-09 | incumbent-tool-coverage |
 | Tenable | Nessus plugin family "Artificial Intelligence" and plugin pages 302134, 324116 and 377737 | 2026-11-09 | incumbent-tool-coverage |
+| Trail of Bits | trailofbits/skills marketplace (fp-check, agentic-actions-auditor; CC-BY-SA-4.0) at c8b8821; trailofbits/claude-code-config README at 2109be9 (no licence file detected) | 2026-12-15 | coding-agent-hooks-and-policy |
 | Cognition | Windsurf guide for enterprise admins | 2026-11-09 | mcp-servers-and-manifest-drift |
 | LiteLLM | MCP; proxy virtual keys and logging | 2026-11-09 | mcp-servers-and-manifest-drift, ai-apis-and-the-gateway |
 | Cloudflare | detecting MCP traffic in Gateway logs; AI Gateway logging; "MCP security updates" blog (2026-08-14, read 2026-11-10); `security-audit` skill README (github.com/cloudflare/security-audit-skill at 8304034, read 2026-12-15) | 2026-11-09, 2026-11-10 and 2026-12-15 | ai-apis-and-the-gateway, coding-agent-hooks-and-policy |
