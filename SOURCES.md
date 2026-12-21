@@ -325,15 +325,15 @@ This is not legal advice; these dossiers record what was read, not what it means
 - Last checked: 2026-11-10
 - Notes: MIT licence. Shares a maintainer with this repo, so it is cited as methodology and as the follow-lane canon for the Claude Code mechanism, never as independent corroboration.
 
-### The forthcoming ai-config-pointers set
+### Vendor documentation behind the product settings rows
 
-- Publisher: the author; a separate repository that serves as this repo's platforms layer (Decision 12)
-- Tier: not graded here, because it is not public and no document cites it as evidence
-- Pinned: none
-- URL: none until it is public
-- Cited by: configure-before-you-buy, rent-or-own-sized-to-the-org, telemetry-by-surface, saas-embedded-ai-and-vendor-terms, stubs/agent-builders, stubs/assistant-oversharing, all as forthcoming
-- Last checked: 2026-11-10
-- Notes: the vendor admin pages behind its rows were read on 2026-11-09, and the documents cite the vendor pages directly wherever they rely on them, except the retention and default-state rows in rent-or-own-sized-to-the-org, whose row-level URLs wait for that set to publish.
+- Publisher: each vendor named in the rows (Microsoft, CrowdStrike, Okta, Zscaler, Netskope, Splunk, GitHub, Google)
+- Tier: B for what a feature does; efficacy figures on those pages are C and are not carried
+- Pinned: none; each row carries its read date
+- URL: one per row, in `analysis/configure-before-you-buy.md` under "Product settings as read 2026-12-20"
+- Cited by: configure-before-you-buy; README, Decision 12 and the documents that once named the separate set point to it
+- Last checked: 2026-12-20
+- Notes: replaces the entry for the separate ai-config-pointers set, which Decision 12 dropped on 2026-12-21 before it was published. The pages were read by research agents working for the author and have had no second reader. The retention and default-state rows in rent-or-own-sized-to-the-org still cite vendor admin pages read 2026-11-09 without row-level URLs.
 
 ## Practitioner talks (Tier B)
 
@@ -620,7 +620,7 @@ Claims or sources that could not be confirmed against a primary on the last pass
 | Song et al., "Beyond the Protocol" (IEEE TSE 2026) | mcp-servers-and-manifest-drift | 2026-11-24 | its row records the abstract only |
 | Bhatt, Narajala and Habler, "ETDI" (CARS 2025) | mcp-servers-and-manifest-drift | 2026-11-24 | its row records the abstract only |
 | Greshake et al. (ACM AISec 2023), Dietrich et al. (CCS 2018) and Boucher et al., "Bad Characters" | stubs/rag-stores, telemetry-is-an-injection-surface, configure-before-you-buy | 2026-11-24 | neither the row nor the citing document records how much was read, so these are listed until a read is recorded |
-| Plan-tier, retention and default-state rows in rent-or-own-sized-to-the-org | rent-or-own-sized-to-the-org | 2026-11-24 | the document cites vendor admin documentation read 2026-11-09 but gives no row-level URL until ai-config-pointers is public, so the rows cannot be re-checked from this repo |
+| Plan-tier, retention and default-state rows in rent-or-own-sized-to-the-org | rent-or-own-sized-to-the-org | 2026-11-24 | the document cites vendor admin documentation read 2026-11-09 but gives no row-level URL, so the rows cannot be re-checked from this repo until they carry one |
 | ISO/IEC 27090:2026 text | none beyond the 2026-11-27 Note in frameworks-and-what-they-reach, which cites BSI's press release for the title and date | 2026-11-29 | the standard's text was not read; BSI's release is dated 27 October 2026 and BSI's catalogue page gives "Published: 31 Oct 2026" for the standard, both read 2026-11-29 |
 | European Commission Code of Practice on AI-generated content (text) and the draft Article 50 guidelines | revalidation-and-pins cites the policy page only | 2026-11-29 | the Code's text and the draft guidelines were not read |
 | Each browser-agent vendor's audit-log documentation | stubs/browser-agents names the gap | 2026-11-29 | not read; the admin pages in the stub's table were read, and an audit page elsewhere could change its last column |
