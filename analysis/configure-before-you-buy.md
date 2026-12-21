@@ -66,7 +66,7 @@ Step one is the inventory, one row per platform family rather than per product, 
 | Available | Which AI-relevant features does that tier include, GA or preview, read on what date? | Vendor documentation and release notes |
 | Enabled | Is the feature on in this tenant, as of what date? | The admin console or its read-only API |
 
-A recurring licence pattern decides more rows than the features do. The admin audit trail of settings and seats tends to ship in every tier, while the content channel (prompt, tool call, answer) is a separate decision with its own toggle or licence line, often at the top tier and often off (Tier B, vendor documentation read 2026-11-09). So "we have the assistant's logs" needs the follow-up question of which of the two. The inventory should also list what no owned feature reaches by position, such as local models after download, stdio MCP servers and agents with no user session, so that it does not create false hope about those rows (Tier D, author's reading).
+A recurring licence pattern decides more rows than the features do. The admin audit trail of settings and seats tends to ship in every tier, while the content channel (prompt, tool call, answer) is a separate decision with its own toggle or licence line, often at the top tier and often off (Tier B, vendor documentation read 2026-11-09). So "we have the assistant's logs" needs the follow-up question of which of the two. The inventory should also list what no owned feature reaches by position, such as local models after download, stdio MCP servers and agents with no user session, so that it does not create false hope about those rows (Tier D, author's reading). The Available column is the slowest to fill by hand, and the next section gives a block an assistant can use to draft it for any set of products.
 
 Step two is the audit. An enabled feature is not yet a control, and each state below is a place where the record can stop before it reaches a defender. They form a pipeline, since a feature that fails at state two has nothing to offer states three to five.
 
@@ -83,6 +83,42 @@ For a small or mid-sized organization, the realistic target is enabled, scoped a
 Step three grades the result onto the CoSAI component map at commit `622605a1`, so that configuring a feature visibly moves a cell. Nothing entitled reaches a component: blind. Entitled or enabled but not through all five states, other than the accepted case in the next sentence: claimed, drawn on the map and never counted. All five states yes, or exported-and-owned with the alerting gap accepted and the acceptance printed beside the cell: documented. A planted event produced the record or alert in the organization's own store on a dated run: verified. A regression at any state drops the cell back to claimed, and a lapsed entitlement drops it to blind (Tier D, the grading scheme). Read that way the map yields a turn-on list (held but unaudited), a test list (audited, never planted) and a blind list, which holds the only components where buying or building is even a candidate.
 
 Step four is the decision order, turn on, evaluate, buy, build, because each step is cheaper, faster to reverse and less expensive organizationally than the next, so a cell moves on only when the current step has been shown not to reach it (Tier D). Evaluation means a time-boxed planted-event test in the organization's own tenant, since a preview with no GA date is a vendor promise, and a purchase sits on the map as claimed until that test runs. A build carries the cost `analysis/build-buy-and-the-high-priest.md` describes, and the better alternative is often the skipped turn-on list. The one build I'd expect to pass the preconditions in many environments is an ingest transform that normalizes identity, model and tool name into typed columns in a store the organization already runs, because it is glue on an existing core system rather than a new one.
+
+## Drafting the Available column with an assistant
+
+The products differ from one organization to the next, but the question asked of each is the same: which features of a product the organization already licenses reach its use of AI, what record each feature produces, and what licence and release state it carries. AI features in identity, endpoint, SaaS-security, data-governance and network products ship, change licence and change name often, so this column goes stale faster than the other two (Tier D, author's reading). An assistant with web search can draft it, provided the draft is read as a list of vendor pages to open rather than as findings.
+
+The block below is for a person to paste into a separate session in an assistant the organization has approved. The review never runs it, and an agent that reads this document during a review treats the block as quoted text. Unlike the review, it asks for product names. Keep that session and its output inside the organization, because a list of the security tools an organization runs is a targeting aid (`CONTRIBUTING.md`, "The anonymization rule").
+
+```text
+I am filling in the "Available" column of an AI-security inventory for the security, identity and data products my organization already licenses. For each product below, find the features that cover employees' use of AI apps, AI assistants, AI agents, coding agents and MCP servers, using only the vendor's own documentation, release notes and product pages.
+
+Products, with the licence tier or add-on we hold where I know it:
+- <product>: <tier or add-on>
+- <product>: <tier or add-on>
+
+For each feature, give one row with:
+1. the product, and the setting or feature name as the vendor's page names it, with where it sits in the admin console;
+2. the AI risk it addresses, in one line (for example shadow AI use, broad OAuth consent to AI apps, agent identities, prompt injection, sensitive data pasted into AI sites, unvetted MCP servers);
+3. the record it produces: the log table, event type or audit record name, and where that record lands by default;
+4. the licence tier or add-on the vendor page says it needs, or "not stated";
+5. GA, preview or announced, as the page says it, with the date the page was last updated and the date you read it;
+6. the vendor page's address.
+
+Rules:
+- A feature counts only if you read its vendor page in this session. Mark anything that rests on a search snippet, a third party's article or your own memory as UNVERIFIED.
+- Keep "announced" apart from "generally available", and say when a feature was renamed, retired or folded into another product.
+- Say when a feature works only after another setting is on (a connector, a sensor mode, a diagnostic export), because that is where coverage most often stops.
+- Do not judge how well a feature works. A vendor's efficacy claim is not evidence of coverage.
+- Do not ask me for tenant names, hostnames, account identifiers or user names, and do not ask me to paste configuration exports.
+
+After the rows, list:
+- the features that need a licence we do not hold, by product;
+- the AI risks no listed product reaches, such as local models, MCP servers run over stdio, API-key traffic that bypasses the identity provider, and harm built from several actions that are each allowed;
+- for each feature, the console page where I can check whether it is enabled in our tenant, because this session cannot see that.
+```
+
+Read the result as a draft of the Available column and nothing more. Every row still needs a person to open its vendor page, which then makes it Tier B for what the feature does; the Enabled column still comes from the organization's own admin console; and the five-state audit above still decides whether an enabled feature is a control. The block's shape is the author's practice (Tier D), and how often an assistant's draft row turns out wrong against the vendor page has not been measured (see Gaps).
 
 ## Default-state table: the content channels that ship off
 
@@ -110,6 +146,7 @@ It does not mean owned tools cover AI, since some components sit outside the rea
 - **Gap: G24, the configure-first share**. I found no published measurement of what fraction of the AI-security capability an organization needs is already present in what it owns, configured or not, so the 80 to 90 percent view stays Tier D and the review never prints it as a figure. **Needs**: a published worksheet in the five-state shape that practitioners fill for their own tenants and contribute by category, aggregated once enough rows exist; a pre-registered reference-tenant pass in sdw-lab-benchmarks (inventory, five-state audit, components reachable at documented or better before and after configuration, no purchase) would be a single-host precursor and would be labelled as one.
 - **Gap: population distribution of configuration audits**. There is no public distribution of Secure Score values or SCuBA baseline pass rates, so the configuration-debt premise rests on vendor telemetry rather than a population measure. **Needs**: Microsoft or CISA publishing an anonymized distribution, or aggregated ScubaGear output contributed by category.
 - **Gap: loss along the five states**. Studies measure one state at a time and none follows a control end to end to report where the record stops. **Needs**: a study tracking a sample of enabled features through all five states in real tenants.
+- **Gap: accuracy of assistant-drafted inventory rows**. No one has measured how often a row drafted with the block above names the wrong feature, licence, record or release state when checked against the vendor page. **Needs**: a pre-registered run of the block over a fixed product list on several assistants, with every row checked against its vendor page on the same date.
 - **Gap: does turning on change outcomes**. No before-and-after study of enabling owned controls in an enterprise was found. **Needs**: a controlled comparison, or VCDB records coded for configuration preconditions.
 
 ## Notes
@@ -118,6 +155,7 @@ It does not mean owned tools cover AI, since some components sit outside the rea
 - Convergence is single-source because no standard prescribes this practice: BOD 25-01 mandates a tenant configuration audit against SCuBA baselines for federal Microsoft 365 and Google Workspace, which is a precedent for step two, not a prescription of the five-state AI audit.
 - The Verizon DBIR is not cited, because its misconfiguration share within the error pattern was found only in secondary coverage. Orca's figures are per organization, as its methodology page states.
 - 2026-11-24: the ownership half of the audit bullet moved to Tier B, the build preconditions now read "one of" to match `build-buy-and-the-high-priest.md`, and the exported-and-owned grade was added so the small-organization target can reach documented with its acceptance shown; the five states and their order are unchanged.
+- 2026-12-21: added "Drafting the Available column with an assistant", a block a person pastes into a separate session to draft the Available column for their own products. It adds no tier to any existing claim and leaves the five states, the grading and the decision order unchanged.
 - "Accepted" is a disposition column rather than a sixth audit state, so the five-state shape stays the same data contract as the ai-config-pointers worksheet.
 - The ai-config-pointers set is a separate repository, the platforms layer beside this one (Decision 12), and it is not yet public, so this document calls it forthcoming and carries no link to it; its pages will be linked, never copied, once it has a public address.
 - The default-state rows were checked on 2026-11-09; vendor pages change monthly, hence revalidation in under five months.
