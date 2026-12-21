@@ -136,17 +136,17 @@ What would prove it wrong: expiries still clustering into one fortnight, or expi
 
 Amended 2026-11-24 by maintainer ruling (PR #3): an outside review counted 24 of 31 documents due in five weeks, which is this decision's own falsifier, and one maintainer cannot revalidate 31 documents on any stagger. Six of the nine ATLAS-pinned documents are now frozen, so the three-month rule binds `revalidation-and-pins.md`, `surface-ownability.md` and `decision-sequence.md`. The schedule lives in `analysis/revalidation-and-pins.md` ("Maintained and frozen documents").
 
-## Decision 12: Platform settings pages stay a separate, linked set
+## Decision 12: Platform settings live in this repo
 
-- date: 2026-11-09
-- status: Active (staged default, see below)
-- executed: pending (ai-config-pointers is not public, so no document links a settings page yet; the rule is in force for when one does)
+- date: 2026-11-09, revised 2026-12-21
+- status: Active
+- executed: 2026-12-21 (first product rows in `analysis/configure-before-you-buy.md`)
 
-The per-product configuration pages (the setting, its default, the licence tier, the log it produces and where it lands) are a companion set, ai-config-pointers, linked from the documents that need them rather than folded into this repo, because they change on vendor release cycles, they run their own one-line worksheet over tenant APIs, and someone who wants only the settings pages should not need this repo's routing to use them.
+The per-product configuration rows (the setting, the AI risk it covers, the record it produces and where it lands, the licence tier and its release state) live in this repo, in `analysis/configure-before-you-buy.md` under "Product settings as read 2026-12-20", and the documents that need a product's detail point there. Until 2026-12-21 this decision kept them in a separate companion repository, ai-config-pointers, because they change on vendor release cycles; at the maintainer's direction they were folded into this repo, and the separate repository was never published. Each row carries its read date, and a row is never a grade, a comparison or a statement that any organization runs the product.
 
-What would prove it wrong: practitioners routinely needing both sets in one review and the cross-links failing them, which would argue for one repo and one release train.
+What would prove it wrong: the product rows going stale faster than they are re-read, or their volume crowding the method out of the documents the review fetches, either of which would argue for a separate file or release train.
 
-How the evidence would arrive: not at all until ai-config-pointers is public. Before then, the observable proxy is the number of documents that have to call a settings page forthcoming, which a grep counts.
+How the evidence would arrive: the read dates on the rows against each release date, and the share of each fetched document that the product rows take up.
 
 ## Decision 13: Figures live on the site
 

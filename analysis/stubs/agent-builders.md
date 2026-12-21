@@ -43,7 +43,7 @@ That record is why the self-hosted row asks three plain questions before any gov
 
 ## What the platforms ship (as of 2026-11-09)
 
-Each row is the vendor's published default for the product, not any tenant's configuration. The fuller rows, with console path and licence, will sit in the forthcoming ai-config-pointers set (Decision 12).
+Each row is the vendor's published default for the product, not any tenant's configuration. Console paths and licence wording for these rows are not yet written (Decision 12).
 
 | Platform family | Setting | Default | Where the record lands | last-checked |
 |---|---|---|---|---|
@@ -80,7 +80,7 @@ A blocked connector or an authenticated channel does not make an agent safe to r
 - The turn-on order stated in the summary (sharing first because it is cheap, then connectors, then credentials) is my practitioner judgement, Tier D, dated 2026-11-10; the bullet list itself follows the signal order in `routing.yaml`.
 - 2026-11-24: an outside review noted that the maker-credential rationale ("the agent cannot exceed the caller's authority") was false for the dedicated-user option and undercut for the invoking-user one, and that the summary tier labels skipped the C rows; the action now states each option's trade, and the labels name C where a row behind the action is C.
 - The `agent-builder-self-hosted-exposed` row and its action were added on 2026-11-24 after an outside review noted that the KEV entries cited here had no routed action. Its factor scores (reach 1, stakes 2, reversibility 1, blast 1, Medium, rising to High when the builder is internet-reachable) are my judgement, Tier D: stakes are 2 because the builder's store holds credentials, reversibility is 1 because rotating them takes effort, and blast is 1 because a builder is usually one team's surface. The KEV counts it rests on are the pinned 2026.11.09 counts already in this stub; the feed was read again on 2026-11-24 for the vulnerability names only, and the pin was not moved.
-- The ai-config-pointers set is a separate repository, the platforms layer beside this one (Decision 12), and it is not yet public, so this document calls it forthcoming and carries no link to it; its pages will be linked, never copied, once it has a public address.
+- 2026-12-21: per-product settings rows live in this repo, in `analysis/configure-before-you-buy.md` (Decision 12, revised that day); the agent-builder platforms are not yet among them.
 - The CoSAI control descriptions are paraphrased, and the KEV count was re-derived from catalogue 2026.11.09 on 2026-11-10.
 - 2026-11-24: this document is frozen reference under the maintained-core split proposed in `revalidation-and-pins.md` ("Maintained and frozen documents"), so it no longer carries `revalidate-by` and its `measurement-claims` dates are reported rather than gated; any offset reasoning above applies again if it rejoins the maintained core.
 - 2026-11-30: case studies CS0070 and CS0057 are identical, field for field, in the v2026.10 and v2026.11 ATLAS YAML release assets, so the incident paragraph holds on v2026.11; this document is frozen, so its pin stays at v2026.10 and `last-verified` does not move.
