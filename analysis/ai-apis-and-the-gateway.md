@@ -47,6 +47,7 @@ An enforcement point the organization owns, a gateway or proxy on the path betwe
 - Bind every gateway key to an owner and a budget, and stop trusting client-supplied identity headers. Effort S to M. Tier B.
 - Treat the gateway's credential store, admin API and own logs as a crown-jewel system: patch it on the KEV cadence, keep its admin surface off the internet, switch off or block at the reverse proxy the test, playground and custom-code endpoints you do not use, keep secrets out of its logs, decide who holds the upstream keys it stores (a hosted gateway holds them on the vendor's side), and alert on its admin actions. Effort M. Tier A for the KEV record, B for the controls, D for the custody question.
 - Make the gateway log the tool name and the error inside the body (`isError`, the JSON-RPC error, the `Mcp-Method` and `Mcp-Name` headers) as typed fields, since anomaly rules keyed on 4xx rates would see a stream of 200s. Effort M. Tier B for the SDK result, measured on one host over stdio; Tier D for the gateway, since no gateway was run.
+- Decide separately whether prompts and responses are redacted before they leave the gateway, since masking sensitive values on the request path and not logging them are different controls, and test the masking on your own data. Effort M. Tier B for what LiteLLM and Kong document, D for the test.
 - Alert on per-key spend, not fleet volume, for stolen-key abuse, because the token counts already exist and storing them costs almost nothing. Effort S. Tier B for the storage, D for the detection choice.
 
 ## Why this matters
@@ -130,6 +131,10 @@ An organization that already runs an integration platform holding delegated OAut
 
 Bottom line: an owned gateway is where AI API traffic becomes legible and governable, provided the organization routes its sanctioned traffic through it, reads the body as well as the status code, binds keys to people, and protects the gateway itself as carefully as it protects its identity provider.
 
+## Prompt and response redaction as its own control
+
+Redaction changes what the model provider and the model's own logs receive, which body-logging settings do not, so it belongs beside the capture-tier decision and not inside it. LiteLLM's Presidio guardrail replaces detected PII with placeholders such as `<PERSON>` before the request reaches the model, can restore the original values in the response when `output_parse_pii` is set, applies only to requests that name the guardrail unless `default_on` is true, and has modes for before the call, after the call and `logging_only`, where the last masks only what is written to the logs and leaves the real request and response untouched (Tier B, LiteLLM documentation, PII masking v2, read 2026-12-21). Kong's AI PII Sanitizer scans request bodies before the upstream AI service in placeholder or synthetic mode, can sanitize responses from 3.12, restores originals only for input sanitization, and needs a separate PII anonymizer service plus AI Proxy or AI Proxy Advanced under an Enterprise licence (Tier B, Kong documentation, read 2026-12-21). Two readings follow, both mine (Tier D): a `logging_only` setting is a logging control and not redaction, so a team that wants the provider to see no sensitive value needs a pre-call mode switched on for the routes that carry it, and a masking rule that is opt-in per request protects only the clients that remember to ask. I did not run either product, so detection recall on real prompts, the effect of masking on answer quality and the cost of the extra service are unmeasured (see Gaps).
+
 ## What this does not mean
 
 It does not mean a gateway finds shadow AI. The traffic that avoided the gateway is exactly the traffic it cannot see, and discovery stays a separate job.
@@ -146,11 +151,13 @@ It does not mean a KEV-listed product should be avoided as a category, since the
 - **Gap: direct-provider audit APIs**. Whether OpenAI's organization audit-log API records per-request events could not be read (the fetch was refused). **Needs**: the provider's audit-log reference read and dated.
 - **Gap: spend-anomaly detection**. The claim that per-key spend outperforms fleet volume as an LLMjacking signal is reasoning, not measurement. **Needs**: a labelled replay of stolen-key usage against a baseline fleet, scoring both rules.
 - **Gap: API-security efficacy on AI traffic**. No labelled corpus measures how well API-security products detect prompt or tool abuse. **Needs**: a public or lab corpus of AI API traffic with labelled abuse and a scored run.
+- **Gap: redaction in practice**. Neither the recall of the PII detectors on a team's own prompts nor the answer-quality cost of masking was measured, and the Kong pages were read without the anonymizer service running. **Needs**: a run that sends planted sensitive values through a pre-call mask on each product and counts what reaches the provider, with and without `default_on`.
 - **Gap: wire-level accounting for agent clients**. Whether a command-line agent client's actual request can be recorded by a base-URL forwarder without changing its behaviour is untested here. **Needs**: a lab run with a recording forwarder and a regression of reported input tokens on message bytes.
 - **Gap: typed egress in practice**. The typed-boundary pattern is one practitioner's unpublished harness. **Needs**: a published run with canaries, a positive control and a negative control.
 
 ## Notes
 
+- 2026-12-21: external practitioner review, 2026-12-21. The redaction section, its Summary bullet and its gap were added from the LiteLLM and Kong pages read that day; no lab number, signal or grade changed, so `last-verified` does not move.
 - KEV counts, dated 2026-11-10. A re-query of the CISA KEV feed on 2026-11-10 returned catalogVersion 2026.11.09 (released 2026-11-09T19:54Z, 1,773 entries), the pinned version. Langflow has six entries in the catalogue in total and five added in 2026 (CVE-2026-33017, CVE-2025-34291, CVE-2026-55255, CVE-2026-0770, and CVE-2026-9198 listed under IBM as vendor), plus CVE-2025-3248 added 2025-05-05; the earlier "six versus five" discrepancy in the source research was a whole-catalogue count against a 2026 count, and both are stated with their windows here. LiteLLM three, n8n one, MLflow one (CVE-2026-64849, added 2026-08-19) and Ray one (CVE-2025-62593, added 2026-08-17) in the same catalogue.
 - The R6 dollar range for retaining full prompt text is deliberately not used here; `what-to-log-and-what-it-costs.md` carries it under Decision 16 (the pre-registered grid, with the headline range in its notes).
 - No gateway product was run in either bench, so the R2 findings describe the protocol and the reference SDK and the R6 figure describes storage; neither grades a gateway, and nothing here assumes any organization runs any product named.
@@ -187,6 +194,7 @@ Tier B, vendor documentation of what a feature does (all read 2026-11-09 unless 
 - Cloudflare blog, "MCP security updates", 2026-08-14 (modified 2026-08-18), the vendor's own statement of what its MCP detection needs and cannot see, read 2026-11-10, https://blog.cloudflare.com/mcp-security-updates/
 - Anthropic, "Compliance API", https://platform.claude.com/docs/en/manage-claude/compliance-api
 - BerriAI LiteLLM, security advisory GHSA-wxxx-gvqv-xp7p, "Sandbox escape in custom-code guardrail", CVE-2026-40217, https://github.com/BerriAI/litellm/security/advisories/GHSA-wxxx-gvqv-xp7p, read 2026-11-29 through the GitHub advisory API.
+- LiteLLM, PII masking v2 (Presidio guardrail), https://docs.litellm.ai/docs/proxy/guardrails/pii_masking_v2, and Kong, AI Sanitizer plugin, https://developer.konghq.com/plugins/ai-sanitizer/, read 2026-12-21.
 
 Tier B, incident and threat reporting
 

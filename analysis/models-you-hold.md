@@ -141,6 +141,14 @@ In the CoSAI risk map at commit 622605a1 the relevant risks are `riskModelSource
 
 It does not mean SBOM tooling is useless for AI, since in R4 it handled MCP servers as packages well, matched every listed advisory on the two servers chosen for having them, and kept a digest-bound identity for named GGUF and safetensors files, which is most of what the inventory needs once someone hashes the stores it skips. It does not rank the scanners, since the fixtures came mostly from picklescan's suite and fickling's breadth came with flags on every real model. It does not mean a loopback runtime is safe, since a browser page can reach a loopback listener that reflects any origin with credentials, so the llama.cpp row matters on a laptop too (my reasoning, Tier D). And it does not mean safetensors solves provenance, since a safe format holding the wrong weights passes every format check. The lab runs used one host and one version of each tool, so I would not generalize the counts beyond the shape of the finding.
 
+## Where to watch runtime CVEs, and a signing roadmap
+
+This section was added 2026-12-21 from an external practitioner review, 2026-12-21, with its own read dates because the document is frozen.
+
+A standing watch for the self-hosted runtimes needs four feeds, since no single one covers them. For vLLM and llama.cpp the maintainers publish GitHub Security Advisories on their repositories (https://github.com/vllm-project/vllm/security/advisories and https://github.com/ggml-org/llama.cpp/security/advisories, both read 2026-12-21, Tier B), and the lists were active that day: two vLLM advisories dated 2026-12-08, and llama.cpp entries such as GHSA-j8rj-fmpv-wcxw (an unauthenticated remote code execution in the RPC backend, rated Critical, 2026-03-26) and GHSA-96jg-mvhq-q7q7 (a heap overflow in GGUF tensor parsing, rated High, 2026-03-18). Ollama has a `SECURITY.md` and published no GitHub advisories on 2026-12-21, so for Ollama the watch has to be NVD keyword searches and the release notes, which I did not set up (Tier D for the plan). The CISA Known Exploited Vulnerabilities catalogue is the fourth feed and the one that says a flaw is being used, with the dated no-entry reading in note (c) below as the baseline to diff against, and OSV (https://google.github.io/osv.dev/api/) can be queried by version or commit, though I did not test whether it carries these three projects' advisories, so I would treat it as a cross-check until a query returns one. My suggestion is a weekly diff of the four against the runtime versions in the inventory, which is a routine to build and not one that exists here (Tier D).
+
+On signing, the open specification to watch is the OpenSSF Model Signing (OMS) specification at https://github.com/ossf/model-signing-spec, which describes a detached signature file kept with the model folder, does not fix a key infrastructure (bare keys, certificate chains and Sigstore keyless signing are all allowed), and follows the Sigstore bundle format, a DSSE envelope around an in-toto statement carrying file hashes (Tier A until the maintainers state a standing for it, README read 2026-12-21; the page states no version or status, and the repository holds a conformance suite of 79 tests and no signing software). Implementations are separate, and the Sigstore `model-transparency` tool this document already names is one; a search result said its v1.0 library was announced in April 2025, which I did not read at the publisher and so do not rely on. A roadmap I would hold, as my judgement (Tier D): record whether each publisher in the inventory ships a signature at all, verify it where one exists, hold a hash for the ones that do not, and revisit when a model hub or runtime verifies signatures on pull. No run here has done any of this, so the signing and attestation gap below stands.
+
 ## Gaps
 
 - **Gap: benign corpus size**. T5's false positives rest on 18 benign files with 6 real models, so they are counts, not rates. **Needs**: a larger benign corpus of real models across formats, and unsafe fixtures from a source independent of all three scanners' suites.
@@ -155,6 +163,7 @@ It does not mean SBOM tooling is useless for AI, since in R4 it handled MCP serv
 
 ## Notes
 
+- 2026-12-21: the runtime-CVE and signing section was added from the runtimes' advisory pages and the OMS specification README, read that day; the Summary, pins and `last-verified` do not move.
 - 2026-11-10: lab citations use the master form `sdw-lab-benchmarks@91e44df`, where R4, R8 and T5 are merged (their RESULTS files last changed at `7301388`, `7301388` and `e0aaadc`); do not change them back to the pre-merge branch form some shipped docs still use.
 - 2026-11-10: the KEV paragraph is a dated reading of catalogVersion 2026.11.09, re-pulled on 2026-11-10, and reopens when an inference engine is added, a trigger `revalidation-and-pins.md` lists.
 - 2026-11-10: lab numbers were re-derived from the RESULTS files at 91e44df, CVEs from the NVD API, runtime rows from each project's page, ATLAS IDs from the v2026.10 release file and CoSAI statements from the YAML at 622605a1.
@@ -171,6 +180,7 @@ It does not mean SBOM tooling is useless for AI, since in R4 it handled MCP serv
 
 Tier A
 
+- OpenSSF, Model Signing (OMS) specification, https://github.com/ossf/model-signing-spec (README), read 2026-12-21.
 - CISA, Known Exploited Vulnerabilities catalog, JSON feed, catalogVersion 2026.11.09, https://www.cisa.gov/known-exploited-vulnerabilities-catalog, re-pulled 2026-11-10.
 - NVD records for CVE-2025-32434, CVE-2025-1716, CVE-2025-10155, CVE-2024-3660, CVE-2024-34359, CVE-2026-7482 and CVE-2026-22778, https://nvd.nist.gov/vuln/detail/<CVE-ID>, read 2026-11-10.
 - MITRE ATLAS v2026.10, https://github.com/mitre-atlas/atlas-data `dist/v6/ATLAS-2026.10.yaml`, read 2026-11-10.
@@ -193,6 +203,7 @@ Tier B, project and vendor documentation of what a feature does (read 2026-11-10
 - sigstore/model-transparency README, https://github.com/sigstore/model-transparency, read 2026-11-24
 - GitHub advisory GHSA-7972-pg2x-xr59 (vLLM, CVE-2026-27893), https://github.com/advisories/GHSA-7972-pg2x-xr59, read 2026-11-27 (Notes only)
 - CERT/CC Vulnerability Note VU#915947 (SGLang, CVE-2026-5760), https://kb.cert.org/vuls/id/915947, read 2026-11-27 (Notes only)
+- vLLM and llama.cpp GitHub security advisory pages, https://github.com/vllm-project/vllm/security/advisories and https://github.com/ggml-org/llama.cpp/security/advisories; Ollama SECURITY.md, https://github.com/ollama/ollama/blob/main/SECURITY.md (existence only, advisories page empty); OSV API documentation, https://google.github.io/osv.dev/api/; all read 2026-12-21.
 
 Tier B, first-party lab work and practitioner research
 
