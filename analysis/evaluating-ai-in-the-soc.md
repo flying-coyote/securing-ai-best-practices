@@ -169,6 +169,7 @@ None of this says AI analysts are bad at the job, and the doc deliberately carri
 - Dated marker: the containment line and the evaluation ordering are my judgement as of 2026-11-10 and move once R3 runs.
 - 2026-11-24: this document is frozen reference under the maintained-core split proposed in `revalidation-and-pins.md` ("Maintained and frozen documents"), so it no longer carries `revalidate-by` and its `measurement-claims` dates are reported rather than gated; any offset reasoning above applies again if it rejoins the maintained core.
 - 2026-11-29: the two Summary actions and the section "A result that cannot fail" were added from the lab methodology's section 11 at 028280f, read at the public lab repository; no lab number, grade or routing row changed, and `last-verified` does not move.
+- 2026-12-30: pointer note from primary verification (frozen reference; no `last-verified`, Summary or Gap changed; Decision 16 rule against quoting SOC-agent percentages as repo rates kept): the body of OpenSec `arXiv:2601.21083v3` (`2026-02-06`) was checked via arXiv HTML, confirming the time-to-first-containment unit is episode steps and flagging that external summaries citing 90-97% false positives reflect stale v1 rather than v3 (where GPT-5.2 is the sole uncalibrated model). New unread leads for future lab review: `arXiv:2610.10608v1` (ALERT-BENCH companion), `arXiv:2607.28460v2`, `arXiv:2507.14201v3` (ExCyTIn-Bench), and `arXiv:2612.06948v1` (SoK).
 
 ## Appendix: spend estimates for the unrun designs
 

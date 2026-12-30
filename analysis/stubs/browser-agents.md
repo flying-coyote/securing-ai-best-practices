@@ -56,6 +56,7 @@ It does not mean these products keep no record of agent actions. It means the ad
 - Any vendor statement about telling human sessions from agent sessions, or about how well a product resists prompt injection, is a vendor efficacy claim (Tier C, bias flagged) and is not used here.
 - The choice to record "not available" where no action log is documented is my judgement (Tier D, 2026-11-29).
 - Each page was read as full page text on 2026-11-29, and each was checked for any mention of logging, auditing or exporting the agent's actions before its last column was written.
+- 2026-12-30: pointer note from primary verification (frozen stub; no `last-verified`, Summary, table or Gap changed): OpenAI ChatGPT Atlas sunset on 2026-08-09; `claude.com` Compliance API docs now include `claude_in_chrome` beta local session transcripts (`read:compliance_user_data`, Enterprise; standard Audit Log CSV/console exports and full browser activity logs/images remain excluded); Perplexity `comet_agent_action` is gated to `>= 50` Enterprise Pro or `>= 1` Max seats (webhook-only `url`/`action_params`); Microsoft Learn documents `EdgeEntraCopilotPageContext`; `CVE-2025-9611` (Playwright MCP `< 0.0.40`, CVSS v4.0 `7.2`, DNS rebinding) is verified in MITRE CVE API; and Roesner & Kohlbrenner (ICLR 2026 Agents in the Wild) tested 7 agentic browsers against Same-Origin Policy assumptions.
 
 ## Sources
 
