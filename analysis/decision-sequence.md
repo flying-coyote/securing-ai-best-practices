@@ -53,7 +53,7 @@ Speakers are cited by surname from the two 2026 [un]prompted practitioner confer
 | 4 | Configure what you own first: turn on, evaluate, buy, then build | My second perspective; Wood; Iqbal; Woodruff | B; D for how much is present | Every custom build carries the high-priest cost |
 | 5 | Force model traffic through a gateway you own and treat it as tier 0 | Woodruff; Sima and Eckmann; Bursztein | B | It counts only if nothing routes around it, and its logs are what an attacker reaches first |
 | 6 | Give every agent its own identity, tiered by the data it touches, with approvals and credentials bound per action | Woodruff; Garg; Finol; Agrawal | B; D for Garg, whose talk is not on the public agenda | An approval proves a human clicked, not that they understood (McMillin) |
-| 7 | No long-lived agent credentials; mint per call through a broker the agent never sees | Grinstead; Finol; Zimmerle | B | The broker becomes the prize; LiteLLM, an open-source AI gateway, had four vulnerabilities added to the CISA KEV catalog in 2026 as of catalogVersion 2026.11.27 |
+| 7 | No long-lived agent credentials; mint per call through a broker the agent never sees | Grinstead; Finol; Zimmerle | B | The broker becomes the prize; LiteLLM, an open-source AI gateway, had four vulnerabilities added to the CISA KEV catalog in 2026 as of catalogVersion 2026.12.30 |
 | 8 | Log before you buy: pick the record tier, land content in storage you own, send metadata to the SIEM | `what-to-log-and-what-it-costs.md`; Schneier; Finol | B | Content logs serve investigation more than detection, and EU law decides whether capture is viable |
 | 9 | Deterministic first; the model is never the final authority | Six March talks; Deshpande; Garg | B for Deshpande; D for the six March talks and Garg, which are not traced to a title here | Prescriptive rules belong in the enforcement layer and descriptive ones in the reasoning layer (Yu), and descriptive skills transfer across models while prescriptive ones break (Dye) |
 | 10 | Pick one end-to-end outcome metric before buying an AI finding tool | Molnar; Kim; Ravipati | B; D for Ravipati, whose talk is not on the public agenda | Speed moves to wherever the human gate sits |
@@ -177,7 +177,7 @@ The dated rows go on a calendar now; the signal rows are short enough for one pe
 | Each build's sunset (at most twelve months) and each contract renewal | Build re-decision; export schema as a contract term | 1, 4, 10 |
 | A preview feature goes generally available, or a platform changes a logging default or the tier of its audit record | Content logging on by default; an audit log at a lower tier | 1, 4, 6, 8 |
 | A MITRE ATLAS release adds a case study on a surface you run | ATLAS has shipped monthly | 1, 10 |
-| A KEV entry for a gateway, agent builder or inference engine you run or rent | A further LiteLLM entry beyond the four in catalogVersion 2026.11.27; a first for an inference server | 1, 5, 14 |
+| A KEV entry for a gateway, agent builder or inference engine you run or rent | A further LiteLLM entry beyond the four in catalogVersion 2026.12.30; a first for an inference server | 1, 5, 14 |
 | An acquisition of a vendor you hold in a sensor family | As in the NHI churn above | 6, 10 |
 | An OCSF or MCP specification release, or a coding agent changing a lock or failure default | An AI agent activity class; a protocol revision past 2026-07-28 | 5, 6, 8, 9 |
 | A model change behind any evaluated system, or a new named need to own | Version, quantization or fine-tune; a regulator expectation | 1, 11, 14 |

@@ -175,7 +175,7 @@ It does not mean a KEV-listed product should be avoided as a category, since the
 Tier A
 
 - CISA, Known Exploited Vulnerabilities catalog, JSON feed, catalogVersion 2026.11.09, re-queried 2026-11-10, https://www.cisa.gov/known-exploited-vulnerabilities-catalog
-- CISA, Known Exploited Vulnerabilities catalog, JSON feed, catalogVersion 2026.11.27 (released 2026-11-27T18:03Z, 1,808 entries), read 2026-11-29 for the LiteLLM entries only, same URL.
+- CISA, Known Exploited Vulnerabilities catalog, JSON feed, catalogVersion 2026.11.27 (released 2026-11-27T18:03Z, 1,808 entries), read 2026-11-29 for the LiteLLM entries only, same URL; re-queried 2026-12-31 at catalogVersion 2026.12.30 (released 2026-12-30T15:51:05.4745Z, 1,882 entries), all cited counts unchanged.
 - Model Context Protocol specification 2026-07-28, changelog and basic/authorization, read 2026-11-09, https://modelcontextprotocol.io/specification/2026-07-28
 - OWASP API Security Top 10 2023, read 2026-11-09, https://api-security.owasp.org/editions/2023/en/0x11-t10
 - CoSAI, secure-ai-tooling risk map, commit 622605a1, `risk-map/yaml/components.yaml`, `risks.yaml`, `controls.yaml`, read 2026-11-09, https://github.com/cosai-oasis/secure-ai-tooling

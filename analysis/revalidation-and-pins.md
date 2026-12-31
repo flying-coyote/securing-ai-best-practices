@@ -21,7 +21,7 @@ pins:
   - "CSA AI Controls Matrix v1.1"
   - "AIUC-1 2026-10-15"
   - "EU AI Act consolidated CELEX-02024R1689-20260727"
-  - "CISA KEV catalog 2026.11.27"
+  - "CISA KEV catalog 2026.12.30"
 summary-section: "Summary for the review"
 last-verified: 2026-11-10
 revalidate-by: 2027-01-04
@@ -43,10 +43,10 @@ measurement-claims:
     date: 2026-11-10
     revalidate: 2027-04-10
     replication: same-host
-  - claim: "CISA KEV catalogVersion 2026.11.27 (1,808 entries) lists, among entries added during 2026, four BerriAI LiteLLM entries (2026-05-08, 2026-06-08, 2026-09-02, 2026-11-18), one MLflow entry (2026-08-19), one Ray entry (2026-08-17), five Langflow entries (a sixth dates from 2025-05-05) and one n8n entry, and no entry for vLLM or Ollama"
-    source: "CISA KEV kev.json catalogVersion 2026.11.27, released 2026-11-27T18:03Z"
-    date: 2026-11-27
-    revalidate: 2027-01-10
+  - claim: "CISA KEV catalogVersion 2026.12.30 (1,882 entries) lists, among entries added during 2026, four BerriAI LiteLLM entries (2026-05-08, 2026-06-08, 2026-09-02, 2026-11-18), one MLflow entry (2026-08-19), one Ray entry (2026-08-17), five Langflow entries (a sixth dates from 2025-05-05) and one n8n entry, and no entry for vLLM or Ollama"
+    source: "CISA KEV kev.json catalogVersion 2026.12.30, released 2026-12-30T15:51:05.4745Z"
+    date: 2026-12-31
+    revalidate: 2027-03-30
     replication: none
 ---
 
@@ -96,7 +96,7 @@ Checked 2026-11-09 and 2026-11-10, 2026-11-17 for the NIST AI 600-1 and AI 100-2
 | CSA AI Controls Matrix | v1.1, 247 control objectives in 18 domains | 2026-06-22 | link-out only, because its licence allows internal reference and no derivatives | CSA artifacts page | 2026-11-09 |
 | AIUC-1 | 2026-10-15 quarterly release | 2026-10-15 | link-out only (all rights reserved) | AIUC-1 changelog | 2026-11-09 |
 | EU AI Act | consolidated text CELEX 02024R1689-20260727, as amended by Regulation (EU) 2026/1744 | in force 2026-07-27 | `prompt-capture-and-the-law.md` | EUR-Lex | 2026-11-09 |
-| CISA KEV | catalogVersion 2026.11.27, 1,808 entries | 2026-11-27 | dated footnotes in `models-you-hold.md` and `ai-apis-and-the-gateway.md` | CISA feed | 2026-11-27 |
+| CISA KEV | catalogVersion 2026.12.30, 1,882 entries | 2026-12-30 | dated footnotes in `models-you-hold.md` and `ai-apis-and-the-gateway.md` | CISA feed | 2026-12-31 |
 
 ## How each upstream moves, and what that does to a pin
 
@@ -112,7 +112,7 @@ OCSF, CoSAI and the OWASP lists change less often but in ways that rename what a
 
 The NIST rows pin three different things, and only one of them is an absence. The SP 800-53 overlay row pins "none published", because the project, renamed on 2026-10-20 from COSAiS to Control Overlays for Super Intelligence Systems (COSIS), has put out only a concept paper and an annotated outline (Tier A, CSRC). The IR 8596 row pins a draft, the initial preliminary draft of 2025-12-16, and the AI RMF row pins a final publication, 1.0 of January 2023, which nist.gov says "is being revised" with no draft of the revision out (Tier A, CSRC and nist.gov). So I would not spend on a mapping to the overlays until a public draft exists, and the repo will not write an overlay explainer before then, while a mapping to IR 8596 is a mapping to a draft that has to be redone when the next one lands, and a mapping to AI RMF 1.0 is a mapping to a final text that the revision will reopen (Tier D for the advice). The AI 600-1 (July 2024) and adversarial machine learning taxonomy AI 100-2 E2025 (final 2025-03-24) rows, like CSF 2.0 and AI RMF 1.0, pin final publications, and the second already has a successor in draft, NIST SP 2400-102 E2026, published as an initial public draft on 2026-11-09 with comments due 2026-12-18, which CSRC says "builds on the historical NIST AI 100-2 series" (Tier A, CSRC, read 2026-11-17), so the pin stays on the final edition until the draft is final.
 
-KEV is pinned for the record rather than as a standard. The catalogue changes several times a week, so the pin says which snapshot a release read, and it matters for one kind of claim: in the 2026.11.27 snapshot the exploited AI-adjacent entries added during 2026 sit in orchestration and gateway software (four LiteLLM entries, five Langflow, one n8n, one MLflow, one Ray) and none names an inference engine such as vLLM or Ollama (Tier A). The fourth LiteLLM entry, CVE-2026-40217, added 2026-11-18, names the gateway's guardrail custom-code test endpoint (`/guardrails/test_custom_code`) as the vulnerable path (Tier A), and the vendor advisory behind it was published in the vendor's repository on 2026-05-07 and in the GitHub Advisory Database on 2026-05-11 and gives the affected range as >= 1.81.8 and < 1.83.10 (Tier B, vendor advisory GHSA-wxxx-gvqv-xp7p, read 2026-11-27). Any sentence in this repo that says "no KEV entries for" a product class carries the catalogue version beside it, because a "zero 2026 entries" sentence in my own earlier research was true on its date and false a day later, when MLflow entered the catalogue.
+KEV is pinned for the record rather than as a standard. The catalogue changes several times a week, so the pin says which snapshot a release read, and it matters for one kind of claim: in the 2026.12.30 snapshot the exploited AI-adjacent entries added during 2026 sit in orchestration and gateway software (four LiteLLM entries, five Langflow, one n8n, one MLflow, one Ray) and none names an inference engine such as vLLM or Ollama (Tier A). The fourth LiteLLM entry, CVE-2026-40217, added 2026-11-18, names the gateway's guardrail custom-code test endpoint (`/guardrails/test_custom_code`) as the vulnerable path (Tier A), and the vendor advisory behind it was published in the vendor's repository on 2026-05-07 and in the GitHub Advisory Database on 2026-05-11 and gives the affected range as >= 1.81.8 and < 1.83.10 (Tier B, vendor advisory GHSA-wxxx-gvqv-xp7p, read 2026-11-27). Any sentence in this repo that says "no KEV entries for" a product class carries the catalogue version beside it, because a "zero 2026 entries" sentence in my own earlier research was true on its date and false a day later, when MLflow entered the catalogue.
 
 ## Triggers that reopen a decision
 
@@ -194,6 +194,7 @@ Pinning is also not a substitute for reading. The pins say which version the rep
 ## Notes
 
 - 2026-11-24: an outside review counted 24 of the 31 documents' `revalidate-by` dates inside the five weeks from 2027-02-10 to 2027-03-17, which is the clustering Decision 11 names as the thing that would prove the stagger wrong. A first respread across January to June still left one maintainer revalidating every document, so the dates now follow the maintained and frozen split above: 18 maintained documents at no more than three in any 30 days, each due on or before its earliest measurement-claim date, and 13 frozen documents with no `revalidate-by`. No per-claim `revalidate` date was moved, and none was moved later, since that would extend a measurement nobody re-ran; 16 claims in four maintained documents still fall on 2027-05-09 and 2027-05-10, which their documents' earlier `revalidate-by` dates cover.
+- 2026-12-31: the CISA KEV pin and measurement claim moved from catalogVersion `2026.11.27` (1,808 entries) to `2026.12.30` (1,882 entries, released `2026-12-30T15:51:05.4745Z`) after re-querying `known_exploited_vulnerabilities.json` across every cited product keyword (four LiteLLM, five Langflow, one n8n, one MLflow, one Ray, GPUStack `CVE-2026-102895`, MONAI Label `CVE-2026-133968`, zero vLLM/Ollama/Triton/TorchServe/llama.cpp/LM Studio/LMDeploy/PyTorch/Hugging Face/SGLang/NVIDIA). All cited counts held unchanged; `revalidate` moved to `2027-03-30`. No other pin was re-read, so `last-verified` stays `2026-11-10`.
 - 2026-11-27: the ATLAS pin moved to MITRE ATLAS v2026.11 and the KEV pin to catalogVersion 2026.11.27 after both were read at the publisher that day; no other pin was re-read by this edit, so `last-verified` stays 2026-11-10 under this document's own rule, and the Summary sentence giving that date stays as written. `surface-ownability.md` and `decision-sequence.md`, both maintained and ATLAS-pinned, were not re-read and stay pinned at v2026.10; neither they nor `routing.yaml` cite an AML technique or mitigation ID, checked by grep. The ATLAS counts in the new measurement claim were derived twice, once from the STIX bundles and once from the YAML assets, and agree; the replication field stays `none` because both derivations came from the same pass.
 - 2026-11-29: the two ATLAS Summary actions now count nine removals in the five releases after v2026.06 (v2026.07 to v2026.11) and ask the diff to compare names and definition text for surviving IDs, and the signal table names a changed name or definition as a trigger; the nine was re-derived on 2026-11-29 from the `stix-atlas.json` release assets of v2026.06 to v2026.11 (three removals at v2026.07, five at v2026.10, one at v2026.11). Both tier labels are unchanged, no routing row moves, and the pins and `last-verified` do not move.
 - 2026-11-27: BSI's catalogue entry for BS EN ISO/IEC 42001:2026, published 31 Mar 2026, says "There are no technical differences between BS ISO/IEC 42001:2023 and BS EN ISO/IEC 42001:2026. The 2026 version is the European and UK adoption of the same standard, with no changes to its requirements or guidance," and lists it as "Identical to: ISO/IEC 42001:2023". iso.org is still unread (it returned 403), so the adoption note stays Tier C.
