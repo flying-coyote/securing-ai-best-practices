@@ -131,6 +131,7 @@ It does not mean a capture is lawful because it matches the conditions above, wh
 - 2026-11-24: EDPB Guidelines 1/2024 paragraphs 126 to 127 were checked on 2026-11-10 only by a second model and have not been read at the primary.
 - 2026-11-24: `revalidate-by` moved to 2027-06-03 so that no more than three maintained documents fall due in any 30 days (`revalidation-and-pins.md`, "Maintained and frozen documents"); the reasons above still decide where this document sits in that order.
 - 2026-11-27: the classifier gap now names the Commission's draft guidelines on high-risk classification, read at the library page only; the downloadable Annex III section was not read, and `last-verified` does not move for this note.
+- 2026-12-30: DR-41 second-run pointer (`last-verified` unchanged; Tier B arXiv preprint, abstract HTTP 200): `arXiv:2607.05479v2` (`2026-11-11`, Privilege and confidentiality in generative AI workflows) frames GenAI data persistence across weights, context, and RAG.
 
 ## Sources
 
